@@ -39,6 +39,7 @@ We warmly welcome contributions from the community! Whether you're fixing bugs, 
 - **Setting Up Development Environment**: Follow the steps outlined above to set up your development environment. If you're contributing code, make sure to run tests and adhere to the coding standards mentioned.
 - **First-Time Contributors**: If you're new to open source, have a look at the reported [issues](https://github.com/scania-digital-design-system/tegel/issues) and see if there is something you can help out with. If you find something, assign your name to it and add a comment to keep everyone updated on its status. 
 - **Questions or Discussions**: Join our [Teams](https://teams.microsoft.com/l/team/19%3a1257007a64d44c64954acca27a9d4b46%40thread.skype/conversations?groupId=79f9bfeb-73e2-424d-9477-b236191ece5e&tenantId=3bc062e4-ac9d-4c17-b4dd-3aad637ff1ac) channel for discussions, questions, or getting in touch with the team and community.
+- **Office Hours available**: Bring your questions, clarify your needs, and share the challenges you're facing. Office Hours are a space to talk through your request and get support from the Tegel Design System team. Find out [how to book a session here](https://bookings.cloud.microsoft/book/TegelSupportChannelOfficeHours@scaniaazureservices.onmicrosoft.com/?ismsaljsauthenabled).
 
 Your contributions, big or small, make a significant impact on the project. Thank you for your support!
 
@@ -87,12 +88,6 @@ export VITE_STORYBOOK_ENV=dev
 Get in touch with the team and the community:
 
 - [Teams](https://teams.microsoft.com/l/team/19%3a1257007a64d44c64954acca27a9d4b46%40thread.skype/conversations?groupId=79f9bfeb-73e2-424d-9477-b236191ece5e&tenantId=3bc062e4-ac9d-4c17-b4dd-3aad637ff1ac)
-
-### Office Hours
-
-Bring your questions, clarify your needs, and share the challenges you’re facing. Office Hours are a space to talk through your request and get support from the Tegel Design System team.
-
-[Find out how to book a session here](https://bookings.cloud.microsoft/book/TegelSupportChannelOfficeHours@scaniaazureservices.onmicrosoft.com/?ismsaljsauthenabled)
 
 ## Static assets
 
