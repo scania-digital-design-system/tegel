@@ -88,6 +88,12 @@ Get in touch with the team and the community:
 
 - [Teams](https://teams.microsoft.com/l/team/19%3a1257007a64d44c64954acca27a9d4b46%40thread.skype/conversations?groupId=79f9bfeb-73e2-424d-9477-b236191ece5e&tenantId=3bc062e4-ac9d-4c17-b4dd-3aad637ff1ac)
 
+### Office Hours
+
+Bring your questions, clarify your needs, and share the challenges you’re facing. Office Hours are a space to talk through your request and get support from the Tegel Design System team.
+
+[Find out how to book a session here](https://bookings.cloud.microsoft/book/TegelSupportChannelOfficeHours@scaniaazureservices.onmicrosoft.com/?ismsaljsauthenabled)
+
 ## Static assets
 
 For users that can't access our CDN there is a [script](https://github.com/scania-digital-design-system/tegel/blob/develop/packages/core/static-assets-copying.md) for copying over static assets(fonts, logos).
