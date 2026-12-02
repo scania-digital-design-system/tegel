@@ -88,11 +88,11 @@ const Template = () =>
       <tds-side-panel
           collapsed
           header="Table Side Panel"
-          subheader="Edit the data related to the table row clicked"
+          subheader="Displays data related to the table row clicked"
           top="64"
           >
           <div id="side-panel-content" style="display: flex; flex-direction: column; gap: 12px;" slot="content">
-              
+              <p>Click on a row to see the content changing.</p>
           </div>
       </tds-side-panel>
     </div>
@@ -103,13 +103,15 @@ const Template = () =>
      <!-- The script below is just for demo purposes -->
   <script>
     (function() {
+    const table = document.querySelector('tds-table')
     const sidePanel = document.querySelector('tds-side-panel');
     sidePanel.bottom = window.innerHeight - 133;
     window.addEventListener('resize', (event) => {
       sidePanel.bottom = window.innerHeight - 133;
     });
-    document.addEventListener('tdsClick', (event) => {
+    table.addEventListener('tdsClick', async (event) => {
         const sidePanel = document.querySelector('tds-side-panel');
+        await sidePanel.closeSidePanel();
         const content = document.querySelector('#side-panel-content');
         sidePanel.openSidePanel();
         sidePanel.header = "Clicked row " + event.target.id;
@@ -119,10 +121,16 @@ const Template = () =>
     });
       if (sidePanel) {
         sidePanel.addEventListener('tdsOpen', (event) => {
-          console.log(event)
+          console.log(event);
         })
         sidePanel.addEventListener('tdsClose', (event) => {
-          console.log(event)
+          console.log(event);
+          // reset innerHTML:
+          const sidePanel = document.querySelector('tds-side-panel');
+          const content = document.querySelector('#side-panel-content');
+          sidePanel.header = "Table Side Panel";
+          sidePanel.subheader = "Displays data related to the table row clicked";
+          content.innerHTML = '<p>Click on a row to see the content changing.</p>';
         })
       }
     })();
