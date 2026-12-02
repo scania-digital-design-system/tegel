@@ -41,7 +41,12 @@
     width: 48px;
     background-color: var(--side-panel-background);
     box-shadow: var(--side-panel-box-shadow);
-    color: var(--side-panel-text-color);
+    color: var(--side-panel-icon-color);
+
+    &:hover,
+    &:active {
+      background-color: var(--side-panel-collapse-button-hover);
+    }
 
     &:focus {
       @include tds-focus-state;
@@ -79,7 +84,7 @@
         top: 16px;
         right: 16px;
         cursor: pointer;
-        color: var(--side-panel-text-color);
+        color: var(--side-panel-icon-color);
 
         .tl-icon {
           display: flex;
@@ -93,17 +98,21 @@
       .tl-side-panel__header {
         @include headline-05;
 
+        color: var(--side-panel-header-text-color);
         margin: 0;
       }
 
       .tl-side-panel__subheader {
         @include label-01;
+
+        color: var(--side-panel-subheader-text-color);
       }
     }
 
     .tl-side-panel__content {
       display: flex;
       white-space: wrap;
+      color: var(--side-panel-body-text-color);
     }
   }
 

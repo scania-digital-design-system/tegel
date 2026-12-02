@@ -58,7 +58,7 @@ export default {
     headerText: 'Header text',
     subheaderText: 'This is subheader text',
     bodyContent:
-      '"I beg your pardon, Dr. Lanyon," he replied civilly enough. "What you say is very well founded; and my impatience has shown its heels to my politeness. I come here at the instance of your colleague, Dr. Henry Jekyll, on a piece of business of some moment; and I understood..."',
+      '<div style="display: flex; gap: 8px"><button class="tl-button tl-button--primary tl-button--xs">Button text</button><button class="tl-button tl-button--secondary tl-button--xs">Button text</button></div>',
     collapsed: false,
     top: undefined,
     bottom: undefined,
@@ -75,8 +75,8 @@ const SidePanelTemplate = ({
   top,
   bottom,
 }) => {
-  const collapsedClass = collapsed ? 'tl-side-panel__wrapper--collapsed' : '';
-  const overlayClass = collapsed ? 'tl-side-panel__overlay--collapsed' : '';
+  const collapsedClass = collapsed ? ' tl-side-panel__wrapper--collapsed' : '';
+  const overlayClass = collapsed ? ' tl-side-panel__overlay--collapsed' : '';
   const topPosition = top ?? '0';
   const height = bottom ? `calc(${bottom}px - ${topPosition}px)` : '100%';
   const arrowDirection = collapsed ? 'left' : 'right';
@@ -87,13 +87,12 @@ const SidePanelTemplate = ({
     -->
 
     <!-- Optional stylesheet
-      "@scania/tegel-lite/tl-button.css"
       "@scania/tegel-lite/tl-icon.css"
     -->
     <!-- Overlay -->
-    ${showOverlay ? `<div class="tl-side-panel__overlay ${overlayClass}"></div>` : ''}
+    ${showOverlay ? `<div class="tl-side-panel__overlay${overlayClass}"></div>` : ''}
 
-    <div class="tl-side-panel__wrapper ${collapsedClass}" style="top: ${topPosition}px; height: ${height};">
+    <aside class="tl-side-panel__wrapper${collapsedClass}" style="top: ${topPosition}px; height: ${height};">
         <button class="tl-side-panel__collapse-button">
           <span class="tl-icon tl-icon--arrow_${arrowDirection} tl-icon--20" aria-hidden="true"></span>
         </button>
@@ -111,7 +110,7 @@ const SidePanelTemplate = ({
             ${bodyContent}
           </div>
         </div>
-      </div>
+      </aside>
 
     <script>
     (function() {
