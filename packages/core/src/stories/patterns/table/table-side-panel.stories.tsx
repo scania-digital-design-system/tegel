@@ -110,14 +110,19 @@ const Template = () =>
       sidePanel.bottom = window.innerHeight - 133;
     });
     table.addEventListener('tdsClick', async (event) => {
-        const sidePanel = document.querySelector('tds-side-panel');
-        await sidePanel.closeSidePanel();
+      const sidePanel = document.querySelector('tds-side-panel');
+      const isSameRow = sidePanel.header.endsWith("row " + event.target.id);
+      
+      if(await sidePanel.checkCollapsed() || !isSameRow) {
         const content = document.querySelector('#side-panel-content');
-        sidePanel.openSidePanel();
+        await sidePanel.openSidePanel();
         sidePanel.header = "Clicked row " + event.target.id;
         sidePanel.subheader = "This is a side panel to show information about row with ID " + event.target.id;
         const rowData = { firstname: event.target.children[1].cellValue, lastname: event.target.children[2].cellValue, country: event.target.children[3].cellValue, age: event.target.children[4].cellValue };
         content.innerHTML = '<div><tds-card><div slot="header">' + rowData.firstname + ' ' + rowData.lastname + '</div>' + '<div slot="subheader">' + rowData.country + '</div>' + '<div slot="body">' + rowData.firstname + ' ' + rowData.lastname + ' is ' + rowData.age + ' years old</div>' + '</tds-card></div>';
+      } else if(isSameRow) {
+        await sidePanel.closeSidePanel();  
+      }
     });
       if (sidePanel) {
         sidePanel.addEventListener('tdsOpen', (event) => {
