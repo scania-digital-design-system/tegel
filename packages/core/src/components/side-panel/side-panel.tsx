@@ -10,7 +10,6 @@ import {
   State,
   Watch,
 } from '@stencil/core';
-// import hasSlot from '../../utils/hasSlot';
 import generateUniqueId from '../../utils/generateUniqueId';
 
 /**
@@ -90,6 +89,12 @@ export class TdsSidePanel {
   @Method()
   async closeSidePanel() {
     this.handleClose();
+  }
+
+  /** Returns Side Panel collapsed state. */
+  @Method()
+  async checkCollapsed() {
+    return this.isCollapsed;
   }
 
   @Watch('collapsed')
@@ -259,7 +264,7 @@ export class TdsSidePanel {
     return (
       <Host onClick={(event: PointerEvent) => this.handleOverlayClick(event)}>
         {this.hasOverlay && !this.isCollapsed && <div class="tds-side-panel__overlay" />}
-        <div
+        <aside
           class={{
             'tds-side-panel__wrapper': true,
             'tds-side-panel__wrapper--collapsed': this.isCollapsed,
@@ -278,8 +283,7 @@ export class TdsSidePanel {
             ></tds-icon>
           </button>
           <div
-            role="dialog"
-            aria-modal={this.hasOverlay && this.prevent ? true : false}
+            aria-modal={this.hasOverlay && this.prevent}
             class={{
               'tds-side-panel': true,
             }}
@@ -287,9 +291,9 @@ export class TdsSidePanel {
           >
             <div class="tds-side-panel__top-content">
               {this.header && (
-                <h1 id={this.headerId} class="header-text">
+                <h2 id={this.headerId} class="header-text">
                   {this.header}
-                </h1>
+                </h2>
               )}
               {this.subheader && (
                 <span id={this.subheaderId} class="subheader-text">
@@ -307,7 +311,7 @@ export class TdsSidePanel {
             </div>
             <slot name="content"></slot>
           </div>
-        </div>
+        </aside>
       </Host>
     );
   }

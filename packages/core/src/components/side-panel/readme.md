@@ -29,6 +29,16 @@
 
 ## Methods
 
+### `checkCollapsed() => Promise<boolean>`
+
+Returns Side Panel collapsed state.
+
+#### Returns
+
+Type: `Promise<boolean>`
+
+
+
 ### `closeSidePanel() => Promise<void>`
 
 Closes the Side Panel.

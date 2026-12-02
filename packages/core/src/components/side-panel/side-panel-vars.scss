@@ -5,8 +5,10 @@ tds-side-panel {
     transparent
   );
   --tds-side-panel-background: var(--component-modal-background-default);
-  --tds-side-panel-text-color: var(--component-modal-text-title-default);
+  --tds-side-panel-collapse-button-hover: var(--color-background-layer-01);
+  --tds-side-panel-header-text-color: var(--component-modal-text-title-default);
   --tds-side-panel-body-text-color: var(--component-modal-text-body-default);
+  --tds-side-panel-subheader-text-color: var(--color-text-defined);
   --tds-side-panel-icon-color: var(--component-modal-icon-dismiss-default);
   --tds-side-panel-box-shadow:
     0 3px 3px 0 var(--component-shadow-default, rgb(0, 0, 0, 0.15)),

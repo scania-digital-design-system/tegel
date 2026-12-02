@@ -48,7 +48,12 @@
       width: 48px;
       background-color: var(--tds-side-panel-background);
       box-shadow: var(--tds-side-panel-box-shadow);
-      color: var(--tds-side-panel-text-color);
+      color: var(--tds-side-panel-icon-color);
+
+      &:hover,
+      &:active {
+        background-color: var(--tds-side-panel-collapse-button-hover);
+      }
 
       &:focus {
         @include tds-focus-state;
@@ -91,7 +96,7 @@
           top: 16px;
           right: 16px;
           cursor: pointer;
-          color: var(--tds-side-panel-text-color);
+          color: var(--tds-side-panel-icon-color);
 
           &:focus {
             @include tds-focus-state;
@@ -101,12 +106,19 @@
         .header-text {
           @include headline-05;
 
+          color: var(--tds-side-panel-header-text-color);
           margin: 0;
         }
 
         .subheader-text {
           @include label-01;
+
+          color: var(--tds-side-panel-subheader-text-color);
         }
+      }
+
+      slot[name='content'] {
+        color: var(--tds-side-panel-body-text-color);
       }
     }
 
