@@ -21,17 +21,17 @@
 
 ## Events
 
-| Event      | Description                             | Type                 |
-| ---------- | --------------------------------------- | -------------------- |
-| `tdsClose` | Emits when the Side Panel is closed.    | `CustomEvent<Event>` |
-| `tdsOpen`  | Emits just before Side Panel is opened. | `CustomEvent<void>`  |
+| Event      | Description                             | Type                |
+| ---------- | --------------------------------------- | ------------------- |
+| `tdsClose` | Emits when the Side Panel is closed.    | `CustomEvent<void>` |
+| `tdsOpen`  | Emits just before Side Panel is opened. | `CustomEvent<void>` |
 
 
 ## Methods
 
 ### `closeSidePanel() => Promise<void>`
 
-Closes the Modal.
+Closes the Side Panel.
 
 #### Returns
 
@@ -41,7 +41,7 @@ Type: `Promise<void>`
 
 ### `openSidePanel() => Promise<void>`
 
-Shows the Modal.
+Opens the Side Panel.
 
 #### Returns
 

@@ -19,7 +19,7 @@ export default {
     collapsed: {
       name: 'Side panel is collapsed',
       description:
-        'Allows the consumer of Tegel to control the open/close interaction or set the side panel visibility. If it is not set, then the modal has a fallback state for that interaction, defaulting to false.',
+        'Allows the consumer of Tegel to control the open/close interaction or set the side panel visibility. If it is not set, then the side panel has a fallback state for that interaction, defaulting to false.',
       control: {
         type: 'boolean',
       },

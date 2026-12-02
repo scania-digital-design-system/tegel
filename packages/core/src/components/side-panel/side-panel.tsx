@@ -56,7 +56,8 @@ export class TdsSidePanel {
 
   @State() bottomPosition: number = 0;
 
-  // private overlayRef: HTMLDivElement | undefined;
+  /** The element that had focus when the side panel opened, used to restore focus on close. */
+  private focusOrigin: HTMLElement | null = null;
 
   private headerId = `tds-side-panel-header-${generateUniqueId()}`;
   private subheaderId = `tds-side-panel-subheader-${generateUniqueId()}`;
@@ -68,7 +69,7 @@ export class TdsSidePanel {
     cancelable: true,
     bubbles: true,
   })
-  tdsClose!: EventEmitter<globalThis.Event>;
+  tdsClose!: EventEmitter<void>;
 
   /** Emits just before Side Panel is opened. */
   @Event({
@@ -79,22 +80,29 @@ export class TdsSidePanel {
   })
   tdsOpen!: EventEmitter<void>;
 
-  /** Shows the Modal.  */
+  /** Opens the Side Panel.  */
   @Method()
   async openSidePanel() {
-    this.isCollapsed = false;
-    this.focusOnCollapseButton();
+    this.handleOpen();
   }
 
-  /** Closes the Modal. */
+  /** Closes the Side Panel. */
   @Method()
   async closeSidePanel() {
-    this.isCollapsed = true;
+    this.handleClose();
   }
 
   @Watch('collapsed')
-  collapsedChanged(newValue: boolean) {
+  collapsedChanged(newValue: boolean, oldValue: boolean) {
+    if (newValue === oldValue || newValue === undefined) return;
+
     this.isCollapsed = newValue;
+
+    if (newValue) {
+      this.onOpen();
+    } else {
+      this.returnFocusOnClose();
+    }
   }
 
   @Watch('top')
@@ -107,11 +115,12 @@ export class TdsSidePanel {
     this.bottomPosition = newValue;
   }
 
-  private handleClose = (event: Event) => {
-    const closeEvent = this.tdsClose.emit(event);
+  private handleClose = () => {
+    const closeEvent = this.tdsClose.emit();
     if (closeEvent.defaultPrevented) return;
 
     this.isCollapsed = true;
+    this.returnFocusOnClose();
   };
 
   private handleOpen = () => {
@@ -119,6 +128,7 @@ export class TdsSidePanel {
     if (showEvent.defaultPrevented) return;
 
     this.isCollapsed = false;
+    this.onOpen();
     this.focusOnCollapseButton();
   };
 
@@ -130,9 +140,51 @@ export class TdsSidePanel {
     if (focusableCollapseButton) focusableCollapseButton.focus();
   }
 
-  private handleReferenceElementClick = (event: PointerEvent | KeyboardEvent) => {
+  /** Runs whenever the side panel is opened and updates it. */
+  private onOpen() {
+    const active = (this.host.getRootNode() as Document | ShadowRoot).activeElement;
+    this.focusOrigin =
+      (this.selector ? document.querySelector<HTMLElement>(this.selector) : null) ??
+      (active instanceof HTMLElement ? active : null);
+  }
+
+  private returnFocusOnClose() {
+    const referenceElement = this.focusOrigin;
+    if (!referenceElement) {
+      this.focusOnCollapseButton();
+      return;
+    }
+
+    const potentialReferenceElements = [
+      'a[href]',
+      'area[href]',
+      'input:not([disabled])',
+      'select:not([disabled])',
+      'textarea:not([disabled])',
+      'button:not([disabled])',
+      'iframe',
+      'object',
+      'embed',
+      '[contenteditable]',
+      '[tabindex]:not([tabindex="-1"])',
+    ];
+    const isNativeFocusable = referenceElement.matches(potentialReferenceElements.join(','));
+
+    const interactiveElement = isNativeFocusable
+      ? referenceElement
+      : referenceElement.querySelector<HTMLElement>(potentialReferenceElements.join(','));
+
+    if (!interactiveElement) {
+      this.focusOnCollapseButton();
+      return;
+    }
+
+    interactiveElement.focus();
+  }
+
+  private handleReferenceElementClick = () => {
     if (!this.isCollapsed) {
-      this.handleClose(event);
+      this.handleClose();
     } else {
       this.handleOpen();
     }
@@ -161,7 +213,7 @@ export class TdsSidePanel {
       const targetList = event.composedPath();
       const target = targetList[0] as HTMLElement;
       if (target.classList[0] === 'tds-side-panel__overlay') {
-        this.handleClose(event);
+        this.handleClose();
       }
     }
   };
@@ -209,14 +261,15 @@ export class TdsSidePanel {
         {this.hasOverlay && !this.isCollapsed && <div class="tds-side-panel__overlay" />}
         <div
           class={{
-            'tds-side-panel__arrow': true,
-            'tds-side-panel__arrow--collapsed': this.isCollapsed,
+            'tds-side-panel__wrapper': true,
+            'tds-side-panel__wrapper--collapsed': this.isCollapsed,
           }}
         >
           <button
             class="tds-side-panel__collapse-button"
             type="button"
-            onClick={(event: PointerEvent) => this.handleReferenceElementClick(event)}
+            aria-expanded={!this.isCollapsed ? 'true' : 'false'}
+            onClick={() => this.handleReferenceElementClick()}
           >
             <tds-icon
               slot="icon"
@@ -224,38 +277,36 @@ export class TdsSidePanel {
               name={`${this.isCollapsed ? 'arrow_left' : 'arrow_right'}`}
             ></tds-icon>
           </button>
-          {this.isCollapsed && <div class="tds-collapsed-side-panel" />}
-        </div>
-        <div
-          role="dialog"
-          aria-modal={this.hasOverlay && this.prevent ? true : false}
-          class={{
-            'tds-side-panel--collapsed': this.isCollapsed,
-            'tds-side-panel': true,
-          }}
-          tabindex="-1"
-        >
-          <div class="tds-side-panel__top-content">
-            {this.header && (
-              <h1 id={this.headerId} class="header-text">
-                {this.header}
-              </h1>
-            )}
-            {this.subheader && (
-              <span id={this.subheaderId} class="subheader-text">
-                {this.subheader}
-              </span>
-            )}
+          <div
+            role="dialog"
+            aria-modal={this.hasOverlay && this.prevent ? true : false}
+            class={{
+              'tds-side-panel': true,
+            }}
+            tabindex="-1"
+          >
+            <div class="tds-side-panel__top-content">
+              {this.header && (
+                <h1 id={this.headerId} class="header-text">
+                  {this.header}
+                </h1>
+              )}
+              {this.subheader && (
+                <span id={this.subheaderId} class="subheader-text">
+                  {this.subheader}
+                </span>
+              )}
 
-            <button
-              class="tds-side-panel__close"
-              aria-label="close"
-              onClick={(event: PointerEvent) => this.handleClose(event)}
-            >
-              <tds-icon name="cross" size="16px" />
-            </button>
+              <button
+                class="tds-side-panel__close"
+                aria-label="side-panel-close"
+                onClick={() => this.handleClose()}
+              >
+                <tds-icon name="cross" size="16px" />
+              </button>
+            </div>
+            <slot name="content"></slot>
           </div>
-          <slot name="content"></slot>
         </div>
       </Host>
     );
