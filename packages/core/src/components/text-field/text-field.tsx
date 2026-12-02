@@ -1,4 +1,14 @@
-import { Component, Element, Event, EventEmitter, h, Method, Prop, State } from '@stencil/core';
+import {
+  Component,
+  Element,
+  Event,
+  EventEmitter,
+  h,
+  Method,
+  Prop,
+  State,
+  Watch,
+} from '@stencil/core';
 import hasSlot from '../../utils/hasSlot';
 import generateUniqueId from '../../utils/generateUniqueId';
 import { getAriaInvalid } from '../../utils/getAriaInvalid';
@@ -95,6 +105,11 @@ export class TdsTextField {
 
   /** Listen to the focus state of the input */
   @State() focusInput: boolean = false;
+
+  @Watch('value')
+  handleValueChange(value: string) {
+    if (this.textInput) this.textInput.value = value;
+  }
 
   /** Change event for the Text Field */
   @Event({

@@ -71,6 +71,7 @@ Type: `Promise<void>`
 
 ### Used by
 
+ - [tds-header-cell](../table/table-header-cell)
  - [tds-slider](../slider)
  - [tds-table-toolbar](../table/table-toolbar)
 
@@ -85,6 +86,7 @@ graph TD;
   tds-text-field --> tds-tooltip
   tds-text-field --> tds-icon
   tds-tooltip --> tds-popover-core
+  tds-header-cell --> tds-text-field
   tds-slider --> tds-text-field
   tds-table-toolbar --> tds-text-field
   style tds-text-field fill:#f9f,stroke:#333,stroke-width:4px
