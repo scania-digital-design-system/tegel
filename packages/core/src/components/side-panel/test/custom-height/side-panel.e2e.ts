@@ -17,8 +17,8 @@ testConfigurations.basicWithBrandVariants.forEach((config) => {
     });
 
     test('renders custom height side panel correctly', async ({ page }) => {
-      const sidePanel = page.getByRole('dialog');
-      await expect(sidePanel).toHaveCount(1);
+      const sidePanelWrapper = page.getByRole('complementary');
+      await expect(sidePanelWrapper).toHaveCount(1);
 
       /* Check diff on screenshot */
       await expect(page).toHaveScreenshot({ maxDiffPixels: 0 });
@@ -33,8 +33,8 @@ test.describe.parallel(componentName, () => {
 
   test('side panel is collapsed', async ({ page }) => {
     const sidePanelComponent = page.locator('tds-side-panel');
-    const sidePanelWrapper = page.locator('.tds-side-panel__wrapper');
-    const sidePanel = sidePanelComponent.getByRole('dialog');
+    const sidePanelWrapper = page.getByRole('complementary');
+    const sidePanel = sidePanelComponent.locator('.tds-side-panel');
     const collapseButton = sidePanelComponent.locator('.tds-side-panel__collapse-button');
 
     await expect(sidePanelWrapper).toHaveClass(
@@ -46,7 +46,7 @@ test.describe.parallel(componentName, () => {
 
   test('side panel has no overlay upon opening', async ({ page }) => {
     const sidePanelComponent = page.locator('tds-side-panel');
-    const sidePanel = sidePanelComponent.getByRole('dialog');
+    const sidePanel = sidePanelComponent.locator('.tds-side-panel');
 
     await expect(sidePanel).toHaveCSS('width', '8px');
 
@@ -56,13 +56,13 @@ test.describe.parallel(componentName, () => {
 
     // confirm overlay does not exist
     const overlay = sidePanelComponent.locator('.tds-side-panel__overlay');
-    expect(overlay).not.toBeInViewport(); // TODO make sure this makes sense
+    await expect(overlay).not.toBeInViewport();
   });
 
   test('interacting with page is possible with side panel open', async ({ page }) => {
     const sidePanelComponent = page.locator('tds-side-panel');
-    const sidePanelWrapper = page.locator('.tds-side-panel__wrapper');
-    const sidePanel = sidePanelComponent.getByRole('dialog');
+    const sidePanelWrapper = page.getByRole('complementary');
+    const sidePanel = sidePanelComponent.locator('.tds-side-panel');
     const textField = page.getByLabel('Type to test');
     const text = 'It is possible to type here having the side panel open';
 
@@ -83,7 +83,7 @@ test.describe.parallel(componentName, () => {
 
   test('focus returns to selector button upon closing side panel', async ({ page }) => {
     const sidePanelComponent = page.locator('tds-side-panel');
-    const sidePanel = sidePanelComponent.getByRole('dialog');
+    const sidePanel = sidePanelComponent.locator('.tds-side-panel');
     const collapseButton = sidePanelComponent.locator('.tds-side-panel__collapse-button');
 
     // open side panel

@@ -17,8 +17,8 @@ testConfigurations.basicWithBrandVariants.forEach((config) => {
     });
 
     test('renders full height side panel correctly', async ({ page }) => {
-      const sidePanel = page.getByRole('dialog');
-      await expect(sidePanel).toHaveCount(1);
+      const sidePanelWrapper = page.getByRole('complementary');
+      await expect(sidePanelWrapper).toHaveCount(1);
 
       /* Check diff on screenshot */
       await expect(page).toHaveScreenshot({ maxDiffPixels: 0 });
@@ -33,7 +33,7 @@ test.describe.parallel(componentName, () => {
 
   test('side panel and overlay are visible', async ({ page }) => {
     const sidePanelComponent = page.locator('tds-side-panel');
-    const sidePanel = sidePanelComponent.getByRole('dialog');
+    const sidePanel = sidePanelComponent.locator('.tds-side-panel');
     const overlay = sidePanelComponent.locator('.tds-side-panel__overlay');
     const collapseButton = sidePanelComponent.locator('.tds-side-panel__collapse-button');
 
@@ -44,7 +44,7 @@ test.describe.parallel(componentName, () => {
 
   test('clicking overlay area closes side panel', async ({ page }) => {
     const sidePanelComponent = page.locator('tds-side-panel');
-    const sidePanel = sidePanelComponent.getByRole('dialog');
+    const sidePanel = sidePanelComponent.locator('.tds-side-panel');
     const overlay = sidePanelComponent.locator('.tds-side-panel__overlay');
     const collapseButton = sidePanelComponent.locator('.tds-side-panel__collapse-button');
     const arrowIcon = collapseButton.locator('tds-icon');
@@ -62,7 +62,7 @@ test.describe.parallel(componentName, () => {
 
   test('clicking collapsed button closes and opens side panel', async ({ page }) => {
     const sidePanelComponent = page.locator('tds-side-panel');
-    const sidePanel = sidePanelComponent.getByRole('dialog');
+    const sidePanel = sidePanelComponent.locator('.tds-side-panel');
     const collapseButton = sidePanelComponent.locator('.tds-side-panel__collapse-button');
 
     await expect(sidePanel).toBeVisible();
@@ -83,7 +83,7 @@ test.describe.parallel(componentName, () => {
 
   test('clicking selector button toggles side panel', async ({ page }) => {
     const sidePanelComponent = page.locator('tds-side-panel');
-    const sidePanel = sidePanelComponent.getByRole('dialog');
+    const sidePanel = sidePanelComponent.locator('.tds-side-panel');
 
     const overlay = sidePanelComponent.locator('.tds-side-panel__overlay');
 
@@ -102,7 +102,7 @@ test.describe.parallel(componentName, () => {
 
   test('clicking close button closes side panel', async ({ page }) => {
     const sidePanelComponent = page.locator('tds-side-panel');
-    const sidePanel = sidePanelComponent.getByRole('dialog');
+    const sidePanel = sidePanelComponent.locator('.tds-side-panel');
     const closeButton = sidePanel.locator('.tds-side-panel__close');
 
     await expect(sidePanel).toHaveCSS('width', '360px');
