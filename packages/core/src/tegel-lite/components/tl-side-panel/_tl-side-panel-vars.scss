@@ -1,0 +1,15 @@
+.tl-side-panel__wrapper,
+.tl-side-panel__overlay {
+  --side-panel-overlay-background: color-mix(
+    in srgb,
+    var(--component-overlay-background-default) calc(var(--component-overlay-opacity-default) * 1%),
+    transparent
+  );
+  --side-panel-background: var(--component-modal-background-default);
+  --side-panel-text-color: var(--component-modal-text-title-default);
+  --side-panel-body-text-color: var(--component-modal-text-body-default);
+  --side-panel-icon-color: var(--component-modal-icon-dismiss-default);
+  --side-panel-box-shadow:
+    0 3px 3px 0 var(--component-shadow-default, rgb(0, 0, 0, 0.15)),
+    0 -1px 1px 0 var(--component-shadow-base-modifier, rgb(0, 0, 0, 0.1));
+}
