@@ -78,20 +78,21 @@ Use the filter text and accessible-label properties below to localize the popup.
 
 ### Depends on
 
-- [tds-popover-canvas](../../popover-canvas)
-- [tds-text-field](../../text-field)
 - [tds-icon](../../icon)
-- [tds-checkbox](../../checkbox)
+- tds-table-header-filter
 - [tds-button](../../button)
 
 ### Graph
 ```mermaid
 graph TD;
-  tds-header-cell --> tds-popover-canvas
-  tds-header-cell --> tds-text-field
   tds-header-cell --> tds-icon
-  tds-header-cell --> tds-checkbox
+  tds-header-cell --> tds-table-header-filter
   tds-header-cell --> tds-button
+  tds-table-header-filter --> tds-button
+  tds-table-header-filter --> tds-icon
+  tds-table-header-filter --> tds-popover-canvas
+  tds-table-header-filter --> tds-text-field
+  tds-table-header-filter --> tds-checkbox
   tds-popover-canvas --> tds-popover-core
   tds-text-field --> tds-tooltip
   tds-text-field --> tds-icon

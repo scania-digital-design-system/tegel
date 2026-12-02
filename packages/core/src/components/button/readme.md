@@ -59,6 +59,7 @@ Type: `Promise<void>`
  - [tds-card](../card)
  - [tds-header-cell](../table/table-header-cell)
  - [tds-table-footer](../table/table-footer)
+ - tds-table-header-filter
  - [tds-table-toolbar](../table/table-toolbar)
 
 ### Graph
@@ -67,6 +68,7 @@ graph TD;
   tds-card --> tds-button
   tds-header-cell --> tds-button
   tds-table-footer --> tds-button
+  tds-table-header-filter --> tds-button
   tds-table-toolbar --> tds-button
   style tds-button fill:#f9f,stroke:#333,stroke-width:4px
 ```

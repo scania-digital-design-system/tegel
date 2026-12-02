@@ -42,6 +42,7 @@
  - [tds-table-body-input-wrapper](../table/table-body-input-wrapper)
  - [tds-table-body-row-expandable](../table/table-body-row-expandable)
  - [tds-table-footer](../table/table-footer)
+ - tds-table-header-filter
  - [tds-table-header-input-wrapper](../table/table-header-input-wrapper)
  - [tds-table-toolbar](../table/table-toolbar)
  - [tds-text-field](../text-field)
@@ -75,6 +76,7 @@ graph TD;
   tds-table-body-input-wrapper --> tds-icon
   tds-table-body-row-expandable --> tds-icon
   tds-table-footer --> tds-icon
+  tds-table-header-filter --> tds-icon
   tds-table-header-input-wrapper --> tds-icon
   tds-table-toolbar --> tds-icon
   tds-text-field --> tds-icon

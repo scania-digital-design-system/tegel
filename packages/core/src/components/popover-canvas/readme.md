@@ -111,9 +111,9 @@ Type: `Promise<void>`
 
 ### Used by
 
- - [tds-header-cell](../table/table-header-cell)
  - [tds-header-dropdown](../header/header-dropdown)
  - [tds-header-launcher](../header/header-launcher)
+ - tds-table-header-filter
 
 ### Depends on
 
@@ -123,9 +123,9 @@ Type: `Promise<void>`
 ```mermaid
 graph TD;
   tds-popover-canvas --> tds-popover-core
-  tds-header-cell --> tds-popover-canvas
   tds-header-dropdown --> tds-popover-canvas
   tds-header-launcher --> tds-popover-canvas
+  tds-table-header-filter --> tds-popover-canvas
   style tds-popover-canvas fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

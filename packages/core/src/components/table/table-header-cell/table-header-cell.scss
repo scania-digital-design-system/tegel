@@ -1,11 +1,7 @@
 @use '../../../mixins/box-sizing' as *;
 @use '../../../../../../typography/mixins/type-styles' as *;
 @use '../../../mixins/focus-state' as *;
-@use '../../../mixins/z-index' as *;
 @use '../../button/button-vars' as *;
-@use '../../checkbox/checkbox-vars' as *;
-@use '../../text-field/text-field-vars' as *;
-@use '../../popover-canvas/popover-canvas-vars' as *;
 
 :host {
   display: contents;
@@ -141,77 +137,13 @@
     gap: var(--unit-4);
   }
 
-  .tds-table__filter-trigger,
   .tds-table__filter-sort {
     display: block;
     color: var(--tds-table-sort-icon-color);
   }
 
-  .tds-table__filter-trigger.active {
-    --tds-btn-ghost-background: var(--tds-table-header-background-hover);
-  }
-
   .tds-table__filter-sort-ascending {
     transform: rotate(180deg);
-  }
-
-  .tds-table__filter-popover {
-    z-index: tds-z-index(overlay);
-    width: min(240px, calc(100vw - 32px));
-    max-height: calc(100dvh - 32px);
-    overflow: auto;
-    border-radius: 4px;
-    background: var(--component-dropdown-background-primary);
-    box-shadow: 0 2px 3px 0 rgb(0, 0, 0, 0.1);
-  }
-
-  .tds-table__filter-panel {
-    @include body-01;
-
-    position: static;
-    width: auto;
-    max-width: none;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--tds-table-header-text-color);
-    font-weight: normal;
-    white-space: normal;
-  }
-
-  .tds-table__filter-search {
-    display: block;
-    padding: var(--unit-8);
-  }
-
-  .tds-table__filter-options {
-    min-width: 0;
-    max-height: min(240px, 40dvh);
-    overflow-y: auto;
-    margin: 0;
-    border: 0;
-    padding: 0 var(--unit-8) var(--unit-8);
-
-    tds-checkbox {
-      display: block;
-      padding: var(--unit-8) 0;
-      overflow-wrap: anywhere;
-    }
-  }
-
-  .tds-table__filter-label {
-    @include detail-02;
-
-    margin-bottom: var(--unit-4);
-  }
-
-  .tds-table__filter-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    padding: var(--unit-8);
-    border-top: 1px solid var(--tds-table-divider);
   }
 }
 

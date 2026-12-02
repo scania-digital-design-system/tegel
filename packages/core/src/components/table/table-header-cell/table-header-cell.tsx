@@ -8,10 +8,8 @@ import {
   State,
   Listen,
   Element,
-  Watch,
 } from '@stencil/core';
 import { InternalTdsTablePropChange, SortDirection, TextAlign } from '../table/table';
-import generateUniqueId from '../../../utils/generateUniqueId';
 
 export interface TableFilterOption {
   value: string;
@@ -113,21 +111,9 @@ export class TdsTableHeaderCell {
 
   @State() sortColumnKey?: string;
 
-  @State() private filterOpen: boolean = false;
-
-  @State() private filterQuery: string = '';
-
-  @State() private filterTrigger?: HTMLTdsButtonElement;
-
   @Element() host!: HTMLElement;
 
   tableEl!: HTMLTdsTableElement | null;
-
-  private filterSearch?: HTMLTdsTextFieldElement;
-
-  private readonly filterPanelId: string = `table-filter-${generateUniqueId()}`;
-
-  private focusFilterSearch: boolean = false;
 
   /** Requests a filter selection change. The consumer updates filterValues, rows and pagination. */
   @Event({ eventName: 'tdsFilter', composed: true, cancelable: false, bubbles: true })
@@ -185,31 +171,6 @@ export class TdsTableHeaderCell {
     tableId: string | undefined;
     key: string;
   }>;
-
-  @Watch('filterable')
-  onFilterableChange() {
-    if (!this.filterable) this.closeFilter();
-  }
-
-  @Listen('click', { target: 'window' })
-  onFilterOutsideClick(event: MouseEvent) {
-    if (!this.filterOpen) return;
-    const path = event.composedPath();
-    const popover = this.host.shadowRoot?.querySelector('.tds-table__filter-popover');
-    if (
-      (!this.filterTrigger || !path.includes(this.filterTrigger)) &&
-      (!popover || !path.includes(popover))
-    ) {
-      this.closeFilter();
-    }
-  }
-
-  @Listen('keydown')
-  onFilterKeydown(event: KeyboardEvent) {
-    if (this.filterOpen && event.key === 'Escape') {
-      this.closeFilter(true);
-    }
-  }
 
   @Listen('internalTdsTablePropChange', { target: 'body' })
   internalTdsPropChangeListener(event: CustomEvent<InternalTdsTablePropChange>) {
@@ -315,160 +276,14 @@ export class TdsTableHeaderCell {
     });
   };
 
-  componentDidRender() {
-    this.syncFilterCheckboxes();
-    if (this.filterOpen && this.focusFilterSearch && this.filterSearch) {
-      this.focusFilterSearch = false;
-      requestAnimationFrame(() => {
-        if (this.filterOpen) void this.filterSearch?.focusElement();
-      });
-    }
-  }
-
-  private closeFilter(restoreFocus: boolean = false) {
-    this.filterOpen = false;
-    this.filterQuery = '';
-
-    if (this.filterSearch) this.filterSearch.value = '';
-
-    this.focusFilterSearch = false;
-    if (restoreFocus) this.filterTrigger?.focusElement();
-  }
-
-  private readonly toggleFilter = () => {
-    if (this.filterOpen) {
-      this.closeFilter();
-    } else {
-      this.focusFilterSearch = true;
-      this.filterOpen = true;
-    }
-  };
-
-  private syncFilterCheckboxes() {
-    const panel = this.host.shadowRoot?.getElementById(this.filterPanelId);
-    panel?.querySelectorAll('tds-checkbox').forEach((checkbox) => {
-      const checked = this.filterValues.includes(checkbox.value ?? '');
-      checkbox.checked = checked;
-    });
-  }
-
-  private emitFilter(selectedValues: string[]) {
+  private readonly emitFilter = (selectedValues: string[]): string[] => {
     this.tdsFilter.emit({
       tableId: this.tableId,
       columnKey: this.cellKey,
-      selectedValues: [...new Set(selectedValues)],
+      selectedValues,
     });
-    this.syncFilterCheckboxes();
-  }
-
-  private onFilterOptionChange(
-    event: CustomEvent<{ checked: boolean }>,
-    option: TableFilterOption,
-  ) {
-    const selected = new Set(this.filterValues);
-
-    if (event.detail.checked) {
-      selected.add(option.value);
-    } else {
-      selected.delete(option.value);
-    }
-
-    const optionValues = new Set(this.filterOptions.map((filterOption) => filterOption.value));
-    this.emitFilter([
-      ...this.filterOptions
-        .filter((filterOption) => selected.has(filterOption.value))
-        .map((filterOption) => filterOption.value),
-      ...[...selected].filter((value) => !optionValues.has(value)),
-    ]);
-  }
-
-  private readonly onFilterFocusOut = (event: FocusEvent) => {
-    const nextElement = event.relatedTarget as Node | null;
-    const panel = this.host.shadowRoot?.getElementById(this.filterPanelId);
-
-    if (
-      this.filterOpen &&
-      nextElement &&
-      !panel?.contains(nextElement) &&
-      !this.filterTrigger?.contains(nextElement)
-    ) {
-      this.closeFilter();
-    }
+    return this.filterValues;
   };
-
-  private renderFilterMenu(columnTitle: string) {
-    const options = this.filterOptions.filter((option) =>
-      option.label.toLocaleLowerCase().includes(this.filterQuery.toLocaleLowerCase()),
-    );
-
-    return (
-      <tds-popover-canvas
-        class="tds-table__filter-popover"
-        referenceEl={this.filterTrigger}
-        show={this.filterOpen}
-        placement="bottom-end"
-        offsetDistance={4}
-        popoverId={this.filterPanelId}
-        tdsAriaLabel={columnTitle}
-        onTdsClose={(event) => {
-          if (event.target === event.currentTarget) {
-            this.closeFilter();
-          }
-        }}
-      >
-        <div class="tds-table__filter-panel">
-          <tds-text-field
-            class="tds-table__filter-search"
-            size="sm"
-            noMinWidth
-            value={this.filterQuery}
-            placeholder={this.filterSearchPlaceholder}
-            tdsAriaLabel={this.tdsAriaLabelFilterSearch}
-            ref={(element) => {
-              this.filterSearch = element;
-            }}
-            onTdsInput={(event) => {
-              this.filterQuery = (event.detail.target as HTMLInputElement).value;
-            }}
-          >
-            <tds-icon slot="prefix" name="search" size="20px" tdsAriaHidden />
-          </tds-text-field>
-          <fieldset class="tds-table__filter-options">
-            <legend class="tds-table__filter-label">{columnTitle}</legend>
-            {options.map((option) => (
-              <tds-checkbox
-                key={option.value}
-                value={option.value}
-                checked={this.filterValues.includes(option.value)}
-                onTdsChange={(event) => this.onFilterOptionChange(event, option)}
-              >
-                <span slot="label">{option.label}</span>
-              </tds-checkbox>
-            ))}
-            {options.length === 0 && <output>{this.filterNoResultText}</output>}
-          </fieldset>
-          <div class="tds-table__filter-actions">
-            <tds-button
-              text={this.filterSelectAllText}
-              variant="ghost"
-              size="xs"
-              disabled={this.filterOptions.every((option) =>
-                this.filterValues.includes(option.value),
-              )}
-              onClick={() => this.emitFilter(this.filterOptions.map((option) => option.value))}
-            />
-            <tds-button
-              text={this.filterClearAllText}
-              variant="ghost"
-              size="xs"
-              disabled={this.filterValues.length === 0}
-              onClick={() => this.emitFilter([])}
-            />
-          </div>
-        </div>
-      </tds-popover-canvas>
-    );
-  }
 
   headerCellContent = () => {
     const columnTitle = this.cellValue || this.host.textContent?.trim() || 'Column';
@@ -497,7 +312,6 @@ export class TdsTableHeaderCell {
             !this.filterable && !this.sortable && this.disablePadding,
         }}
         style={!this.filterable && !this.sortable ? { textAlign: this.textAlignState } : undefined}
-        onFocusout={this.filterable ? this.onFilterFocusOut : undefined}
       >
         {sortOnly ? (
           <button
@@ -522,26 +336,19 @@ export class TdsTableHeaderCell {
         )}
         {this.filterable && (
           <div class="tds-table__header-actions">
-            <tds-button
-              class={{
-                'tds-table__filter-trigger': true,
-                'active': this.filterOpen || this.filterValues.length > 0,
-              }}
-              variant="ghost"
-              size="xs"
-              tdsAriaLabel={this.tdsAriaLabelFilterButton || `Filter ${columnTitle}`}
-              tdsAriaHasPopup="dialog"
-              tdsAriaExpanded={this.filterOpen}
-              tdsAriaControls={this.filterPanelId}
-              title={this.tdsAriaLabelFilterButton || `Filter ${columnTitle}`}
+            <tds-table-header-filter
+              columnTitle={columnTitle}
               disabled={!this.cellKey}
-              ref={(element) => {
-                this.filterTrigger = element;
-              }}
-              onClick={this.toggleFilter}
-            >
-              <tds-icon slot="icon" name="filters" size="16px" tdsAriaHidden />
-            </tds-button>
+              filterOptions={this.filterOptions}
+              filterValues={this.filterValues}
+              filterButtonLabel={this.tdsAriaLabelFilterButton}
+              filterSearchLabel={this.tdsAriaLabelFilterSearch}
+              searchPlaceholder={this.filterSearchPlaceholder}
+              selectAllText={this.filterSelectAllText}
+              clearAllText={this.filterClearAllText}
+              noResultText={this.filterNoResultText}
+              selectionChange={this.emitFilter}
+            />
             {this.sortable && (
               <tds-button
                 class="tds-table__filter-sort"
@@ -562,7 +369,6 @@ export class TdsTableHeaderCell {
             )}
           </div>
         )}
-        {this.filterable && this.renderFilterMenu(columnTitle)}
       </div>
     );
   };
