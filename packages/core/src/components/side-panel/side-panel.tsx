@@ -280,6 +280,7 @@ export class TdsSidePanel {
               slot="icon"
               size="20px"
               name={`${this.isCollapsed ? 'arrow_left' : 'arrow_right'}`}
+              svgTitle={`${this.isCollapsed ? 'arrow left' : 'arrow right'}`}
             ></tds-icon>
           </button>
           <div
@@ -306,7 +307,7 @@ export class TdsSidePanel {
                 aria-label="side-panel-close"
                 onClick={() => this.handleClose()}
               >
-                <tds-icon name="cross" size="16px" />
+                <tds-icon name="cross" size="16px" svgTitle="close side panel" />
               </button>
             </div>
             <slot name="content"></slot>
