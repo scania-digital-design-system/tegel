@@ -1,5 +1,5 @@
 import { test } from '@stencil/playwright';
-import { expect, type Locator } from '@playwright/test';
+import { expect } from '@playwright/test';
 import {
   getTestDescribeText,
   setupPage,
