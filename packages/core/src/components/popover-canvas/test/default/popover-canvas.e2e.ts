@@ -40,6 +40,30 @@ test.describe.parallel(componentName, () => {
     await waitForHydration(page);
   });
 
+  test('labels and identifies the dialog and emits close only after opening', async ({ page }) => {
+    const canvas = page.locator('tds-popover-canvas');
+    const closeEvents = await page.spyOnEvent('tdsClose');
+
+    await canvas.evaluate((element: HTMLTdsPopoverCanvasElement) => {
+      element.tdsAriaLabel = 'Filter options';
+      element.popoverId = 'filter-dialog';
+    });
+    expect(closeEvents).toHaveReceivedEventTimes(0);
+
+    await page.getByRole('button', { name: 'menu' }).click();
+
+    const dialog = page.getByRole('dialog', { name: 'Filter options' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAttribute('id', 'filter-dialog');
+
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    expect(closeEvents).toHaveReceivedEventTimes(1);
+
+    await canvas.evaluate((element: HTMLTdsPopoverCanvasElement) => element.close());
+    expect(closeEvents).toHaveReceivedEventTimes(1);
+  });
+
   test('make sure popover canvas shows after trigger button is pressed and content is displayed', async ({
     page,
   }) => {
