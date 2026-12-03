@@ -112,7 +112,7 @@ const Template = () =>
       const sidePanel = document.querySelector('tds-side-panel');
       const isSameRow = sidePanel.header.endsWith("row " + event.target.id);
       
-      if(await sidePanel.checkCollapsed() || !isSameRow) {
+      if(!(await sidePanel.checkActive()) || !isSameRow) {
         const content = document.querySelector('#side-panel-content');
         await sidePanel.openSidePanel();
         sidePanel.header = "Clicked row " + event.target.id;
