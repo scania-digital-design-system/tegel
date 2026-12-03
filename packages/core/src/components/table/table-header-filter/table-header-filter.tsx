@@ -18,6 +18,8 @@ export class TdsTableHeaderFilter {
 
   @Prop({ reflect: true }) columnTitle: string = '';
 
+  @Prop({ reflect: true }) modeVariant: 'primary' | 'secondary' | null = null;
+
   @Prop({ reflect: true }) disabled: boolean = false;
 
   @Prop() filterOptions: TableFilterOption[] = [];
@@ -134,14 +136,21 @@ export class TdsTableHeaderFilter {
     const buttonLabel = this.filterButtonLabel || `Filter ${this.columnTitle}`;
 
     return (
-      <Host onFocusout={this.onFocusOut}>
+      <Host
+        class={{
+          'tds-mode-variant-primary': this.modeVariant === 'primary',
+          'tds-mode-variant-secondary': this.modeVariant === 'secondary',
+        }}
+        onFocusout={this.onFocusOut}
+      >
         <tds-button
           class={{
             'tds-table__filter-trigger': true,
             'active': this.filterOpen || this.filterValues.length > 0,
           }}
           variant="ghost"
-          size="xs"
+          size="sm"
+          modeVariant={this.modeVariant}
           tdsAriaLabel={buttonLabel}
           tdsAriaHasPopup="dialog"
           tdsAriaExpanded={this.filterOpen}
@@ -153,11 +162,14 @@ export class TdsTableHeaderFilter {
           }}
           onClick={this.toggleFilter}
         >
-          <tds-icon slot="icon" name="filters" size="16px" tdsAriaHidden />
+          <tds-icon slot="icon" name="doner" size="16px" tdsAriaHidden />
         </tds-button>
         <tds-popover-canvas
           class="tds-table__filter-popover"
           referenceEl={this.filterTrigger}
+          modeVariant={
+            this.modeVariant && (this.modeVariant === 'primary' ? 'secondary' : 'primary')
+          }
           show={this.filterOpen}
           placement="bottom-end"
           offsetDistance={4}
@@ -172,6 +184,7 @@ export class TdsTableHeaderFilter {
               class="tds-table__filter-search"
               size="sm"
               noMinWidth
+              modeVariant={this.modeVariant}
               value={this.filterQuery}
               placeholder={this.searchPlaceholder}
               tdsAriaLabel={this.filterSearchLabel}

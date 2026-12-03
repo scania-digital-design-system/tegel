@@ -15,6 +15,7 @@ import type { TableFilterOption } from '../table-header-filter/table-header-filt
 const relevantTableProps: InternalTdsTablePropChange['changed'] = [
   'multiselect',
   'expandableRows',
+  'modeVariant',
   'compactDesign',
   'noMinWidth',
   'verticalDividers',
@@ -102,6 +103,8 @@ export class TdsTableHeaderCell {
   @State() enableToolbarDesign: boolean = false;
 
   @State() tableId: string | undefined = '';
+
+  @State() modeVariant: 'primary' | 'secondary' | null = null;
 
   @State() expandableRows: boolean = false;
 
@@ -340,6 +343,7 @@ export class TdsTableHeaderCell {
           <tds-table-header-filter
             class="tds-table__header-filter"
             columnTitle={columnTitle}
+            modeVariant={this.modeVariant}
             disabled={!this.cellKey}
             filterOptions={this.filterOptions}
             filterValues={this.filterValues}

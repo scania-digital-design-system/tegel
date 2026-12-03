@@ -37,6 +37,9 @@ tds-table {
   --tds-table-body-row-background-selected-hover: var(
     --component-table-background-cell-selected-hover
   );
+  --tds-table-filter-popover-color: var(--component-popover-text-link-secondary-default);
+  --tds-table-filter-popover-background: var(--component-popover-background-secondary);
+  --tds-table-filter-actions-background: var(--component-popover-background-primary);
 
   /* Table input */
   --tds-table-input-placeholder-text-color: var(--component-table-text-placeholder-default);
@@ -51,18 +54,24 @@ tds-table {
   --tds-table-sort-icon-color: var(--component-table-icon-sort-default);
 }
 
-.tds-mode-variant-primary tds-table,
+.tds-mode-variant-primary tds-table:not(.tds-mode-variant-secondary),
 tds-table.tds-mode-variant-primary {
   --tds-table-body-cell-background-hover: var(--component-table-background-cell-primary-hover);
   --tds-table-body-row-background: var(--component-table-background-cell-primary-default);
   --tds-table-zebra-mode-backround: var(--component-table-background-cell-secondary-default);
   --tds-table-body-row-background-hover: var(--component-table-background-cell-primary-hover);
+  --tds-table-filter-popover-color: var(--component-popover-text-link-secondary-default);
+  --tds-table-filter-popover-background: var(--component-popover-background-secondary);
+  --tds-table-filter-actions-background: var(--component-popover-background-primary);
 }
 
-.tds-mode-variant-secondary tds-table,
+.tds-mode-variant-secondary tds-table:not(.tds-mode-variant-primary),
 tds-table.tds-mode-variant-secondary {
   --tds-table-body-cell-background-hover: var(--component-table-background-cell-secondary-hover);
   --tds-table-body-row-background: var(--component-table-background-cell-secondary-default);
   --tds-table-zebra-mode-backround: var(--component-table-background-cell-primary-default);
   --tds-table-body-row-background-hover: var(--component-table-background-cell-secondary-hover);
+  --tds-table-filter-popover-color: var(--component-popover-text-link-primary-default);
+  --tds-table-filter-popover-background: var(--component-popover-background-primary);
+  --tds-table-filter-actions-background: var(--component-popover-background-secondary);
 }

@@ -3,11 +3,14 @@
 @use '../../button/button-vars' as *;
 @use '../../checkbox/checkbox-vars' as *;
 @use '../../text-field/text-field-vars' as *;
-@use '../../popover-canvas/popover-canvas-vars' as *;
 
 :host {
   display: flex;
   align-items: center;
+
+  --tds-popover-canvas-color: var(--tds-table-filter-popover-color);
+  --tds-popover-canvas-background: var(--tds-table-filter-popover-background);
+  --tds-popover-canvas-box-shadow: 0 3px 3px rgb(0 0 0 / 15%), 0 -1px 1px rgb(0 0 0 / 10%);
 }
 
 .tds-table__filter-trigger {
@@ -25,7 +28,6 @@
   max-height: calc(100dvh - 32px);
   overflow: auto;
   border-radius: 4px;
-  background: var(--component-dropdown-background-primary);
   box-shadow: 0 2px 3px 0 rgb(0, 0, 0, 0.1);
 }
 
@@ -58,8 +60,9 @@
 }
 
 .tds-table__filter-label {
-  @include detail-02;
+  @include label-02;
 
+  color: var(--color-text-soft);
   margin-bottom: var(--unit-4);
 }
 
@@ -69,4 +72,5 @@
   justify-content: space-between;
   padding: var(--unit-8);
   border-top: 1px solid var(--tds-table-divider);
+  background-color: var(--tds-table-filter-actions-background);
 }
