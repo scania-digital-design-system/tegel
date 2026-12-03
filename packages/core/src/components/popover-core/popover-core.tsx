@@ -118,8 +118,7 @@ export class TdsPopoverCore {
   @Listen('internalTdsShow', { target: 'window' })
   onTdsShow(event: Event) {
     if (this.show === null) {
-      const target = event.target as HTMLElement;
-      if (target.id !== this.popoverId) {
+      if (event.target !== this.host) {
         this.setIsShown(false);
       }
     }
@@ -136,11 +135,6 @@ export class TdsPopoverCore {
   @Watch('show')
   onShowChange(newValue: boolean) {
     this.setIsShown(newValue);
-  }
-
-  @Watch('popoverId')
-  onPopoverIdChange(popoverId: string) {
-    this.host.id = popoverId;
   }
 
   @Watch('referenceEl')
@@ -352,8 +346,6 @@ export class TdsPopoverCore {
 
   /* To enable initial loading of a component if user controls show prop */
   componentWillLoad() {
-    this.host.id = this.popoverId;
-
     if (this.selector === undefined && this.referenceEl === undefined) {
       this.disableLogic = true;
       console.warn(
