@@ -86,7 +86,6 @@ const Template = () =>
           </tds-table-body>
       </tds-table>    
       <tds-side-panel
-          collapsed
           header="Table Side Panel"
           subheader="Displays data related to the table row clicked"
           top="64"
