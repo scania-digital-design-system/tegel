@@ -11,21 +11,15 @@ test.describe.parallel(componentName, () => {
 
   test('prevent as true keeps the side panel open when overlay is clicked', async ({ page }) => {
     const sidePanelComponent = page.locator('tds-side-panel');
-    const sidePanel = sidePanelComponent.locator('.tds-side-panel');
+    const sidePanel = sidePanelComponent.getByRole('dialog');
     const overlay = sidePanelComponent.locator('.tds-side-panel__overlay');
-    const collapseButton = sidePanelComponent.locator('.tds-side-panel__collapse-button');
-    const arrowIcon = collapseButton.locator('tds-icon');
 
-    await expect(sidePanel).toHaveCSS('width', '360px');
+    await expect(sidePanel).toBeVisible();
     await expect(overlay).toBeVisible();
-    await expect(collapseButton).toHaveAttribute('aria-expanded', 'true');
-    await expect(arrowIcon).toHaveAttribute('name', 'arrow_right');
 
     await overlay.click();
 
-    await expect(sidePanel).toHaveCSS('width', '360px');
+    await expect(sidePanel).toBeVisible();
     await expect(overlay).toBeVisible();
-    await expect(collapseButton).toHaveAttribute('aria-expanded', 'true');
-    await expect(arrowIcon).toHaveAttribute('name', 'arrow_right');
   });
 });

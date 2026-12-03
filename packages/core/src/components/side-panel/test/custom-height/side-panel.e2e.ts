@@ -38,25 +38,35 @@ test.describe.parallel(componentName, () => {
     const collapseButton = sidePanelComponent.locator('.tds-side-panel__collapse-button');
 
     await expect(sidePanelWrapper).toHaveClass(
-      'tds-side-panel__wrapper tds-side-panel__wrapper--collapsed',
+      'tds-side-panel__aside-wrapper tds-side-panel__aside-wrapper--collapsed',
     );
     await expect(sidePanel).toHaveCSS('width', '8px');
     await expect(collapseButton).toHaveAttribute('aria-expanded', 'false');
   });
 
-  test('side panel has no overlay upon opening', async ({ page }) => {
+  test('clicking collapsed button opens and closes side panel', async ({ page }) => {
     const sidePanelComponent = page.locator('tds-side-panel');
     const sidePanel = sidePanelComponent.locator('.tds-side-panel');
+    const collapseButton = sidePanelComponent.locator('.tds-side-panel__collapse-button');
+    const arrowIcon = collapseButton.locator('tds-icon');
 
     await expect(sidePanel).toHaveCSS('width', '8px');
+    await expect(collapseButton).toHaveAttribute('aria-expanded', 'false');
+    await expect(arrowIcon).toHaveAttribute('name', 'arrow_left');
 
-    // open side panel
-    const selectorButton = page.locator('tds-button#my-side-panel-button');
-    await selectorButton.click();
+    // click to open
+    await collapseButton.click();
 
-    // confirm overlay does not exist
-    const overlay = sidePanelComponent.locator('.tds-side-panel__overlay');
-    await expect(overlay).not.toBeInViewport();
+    await expect(sidePanel).toHaveCSS('width', '360px');
+    await expect(collapseButton).toHaveAttribute('aria-expanded', 'true');
+    await expect(arrowIcon).toHaveAttribute('name', 'arrow_right');
+
+    // click to close
+    await collapseButton.click();
+
+    await expect(sidePanel).toHaveCSS('width', '8px');
+    await expect(collapseButton).toHaveAttribute('aria-expanded', 'false');
+    await expect(arrowIcon).toHaveAttribute('name', 'arrow_left');
   });
 
   test('interacting with page is possible with side panel open', async ({ page }) => {
@@ -75,7 +85,7 @@ test.describe.parallel(componentName, () => {
     await textField.fill(text);
 
     await expect(sidePanelWrapper).not.toHaveClass(
-      'tds-side-panel__wrapper tds-side-panel__wrapper--collapsed',
+      'tds-side-panel__aside-wrapper tds-side-panel__aside-wrapper--collapsed',
     );
     await expect(sidePanel).toHaveCSS('width', '360px');
     await expect(textField).toHaveValue(text);
@@ -91,12 +101,14 @@ test.describe.parallel(componentName, () => {
     await selectorButton.click();
 
     await expect(sidePanel).toHaveCSS('width', '360px');
+    await expect(collapseButton).toHaveAttribute('aria-expanded', 'true');
     await expect(collapseButton).toBeFocused();
 
     // close side panel
     await collapseButton.click();
 
     await expect(sidePanel).toHaveCSS('width', '8px');
+    await expect(collapseButton).toHaveAttribute('aria-expanded', 'false');
     await expect(selectorButton.locator('button')).toBeFocused();
   });
 });
