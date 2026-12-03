@@ -23,14 +23,14 @@ import generateUniqueId from '../../utils/generateUniqueId';
 export class TdsSidePanel {
   @Element() host!: HTMLElement;
 
-  /** Only affects when overlay is true, to prevent clicking outside from closing the Side Panel  */
+  /** Only affects when dialog is true, to prevent clicking outside from closing the Side Panel  */
   @Prop({ reflect: true }) prevent: boolean = false;
 
-  /** Controls whether the Side Panel is collapsed or not */
-  @Prop({ reflect: true }) collapsed: boolean = false;
+  /** Controls whether the Side Panel is active or not */
+  @Prop({ reflect: true }) active: boolean = false;
 
-  /** Controls whether the Side Panel has an overlay or not. Only applied when top and bottom positions are not in use. */
-  @Prop({ reflect: true }) overlay: boolean = false;
+  /** Controls whether the Side Panel is a <dialog> or an <aside>. If set as true, will render an overlay */
+  @Prop({ reflect: true }) dialog: boolean = false;
 
   /** Sets the header of the Side Panel. */
   @Prop({ reflect: true }) header: string = '';
@@ -38,18 +38,16 @@ export class TdsSidePanel {
   /** Sets the subheader of the Side Panel. */
   @Prop({ reflect: true }) subheader: string = '';
 
-  /** CSS selector for the element that will show the Side Panel. */
+  /** CSS selector for the element that will toggle the Side Panel. */
   @Prop({ reflect: true }) selector?: string;
 
-  /** Top position in pixels from where the Side Panel will start. */
+  /** Top position in pixels from where the Side Panel will start. Only applied when dialog is false */
   @Prop({ reflect: true }) top?: number;
 
-  /** Top position in pixels to where the Side Panel will end. */
+  /** Top position in pixels to where the Side Panel will end. Only applied when dialog is false */
   @Prop({ reflect: true }) bottom?: number;
 
-  @State() isCollapsed: boolean = false;
-
-  @State() hasOverlay: boolean = false;
+  @State() isActive: boolean = false;
 
   @State() topPosition: number = 0;
 
@@ -91,17 +89,17 @@ export class TdsSidePanel {
     this.handleClose();
   }
 
-  /** Returns Side Panel collapsed state. */
+  /** Returns Side Panel active state. */
   @Method()
-  async checkCollapsed() {
-    return this.isCollapsed;
+  async checkActive() {
+    return this.isActive;
   }
 
-  @Watch('collapsed')
-  collapsedChanged(newValue: boolean, oldValue: boolean) {
+  @Watch('active')
+  activeChanged(newValue: boolean, oldValue: boolean) {
     if (newValue === oldValue || newValue === undefined) return;
 
-    this.isCollapsed = newValue;
+    this.isActive = newValue;
 
     if (newValue) {
       this.onOpen();
@@ -112,11 +110,13 @@ export class TdsSidePanel {
 
   @Watch('top')
   topChanged(newValue: number) {
+    if (this.dialog) return;
     this.topPosition = newValue;
   }
 
   @Watch('bottom')
   bottomChanged(newValue: number) {
+    if (this.dialog) return;
     this.bottomPosition = newValue;
   }
 
@@ -124,7 +124,7 @@ export class TdsSidePanel {
     const closeEvent = this.tdsClose.emit();
     if (closeEvent.defaultPrevented) return;
 
-    this.isCollapsed = true;
+    this.isActive = false;
     this.returnFocusOnClose();
   };
 
@@ -132,7 +132,7 @@ export class TdsSidePanel {
     const showEvent = this.tdsOpen.emit();
     if (showEvent.defaultPrevented) return;
 
-    this.isCollapsed = false;
+    this.isActive = true;
     this.onOpen();
     this.focusOnCollapseButton();
   };
@@ -188,7 +188,7 @@ export class TdsSidePanel {
   }
 
   private handleReferenceElementClick = () => {
-    if (!this.isCollapsed) {
+    if (this.isActive) {
       this.handleClose();
     } else {
       this.handleOpen();
@@ -214,36 +214,33 @@ export class TdsSidePanel {
 
   /** Checks if click on Side Panel is on overlay, if so it closes the Side Panel if prevent is not true. */
   private handleOverlayClick = (event: PointerEvent) => {
-    if (this.hasOverlay && !this.isCollapsed && this.prevent === false) {
+    if (this.isActive && this.prevent === false) {
       const targetList = event.composedPath();
       const target = targetList[0] as HTMLElement;
       if (target.classList[0] === 'tds-side-panel__overlay') {
+        console.log('inside if');
         this.handleClose();
       }
     }
   };
 
   componentWillLoad() {
-    if (this.collapsed !== undefined) {
-      this.isCollapsed = this.collapsed;
+    if (this.active !== undefined) {
+      this.isActive = this.active;
     }
 
-    if (this.top || this.bottom) {
-      this.hasOverlay = false;
-    } else {
-      this.hasOverlay = this.overlay;
-    }
+    if (!this.dialog) {
+      if (this.top) {
+        this.topPosition = this.top;
+      }
 
-    if (this.top) {
-      this.topPosition = this.top;
-    }
-
-    if (this.bottom) {
-      if (this.topPosition >= this.bottom) {
-        console.warn('Tegel Side Panel component: Top should be less than bottom.');
-        this.bottomPosition = 0;
-      } else {
-        this.bottomPosition = this.bottom;
+      if (this.bottom) {
+        if (this.topPosition >= this.bottom) {
+          console.warn('Tegel Side Panel component: Top should be less than bottom.');
+          this.bottomPosition = 0;
+        } else {
+          this.bottomPosition = this.bottom;
+        }
       }
     }
 
@@ -251,69 +248,95 @@ export class TdsSidePanel {
   }
 
   componentDidRender() {
-    this.host.style.top = `${this.topPosition}px`;
+    if (!this.dialog) {
+      this.host.style.top = `${this.topPosition}px`;
 
-    if (this.bottomPosition === 0) {
-      this.host.style.bottom = '0';
-    } else {
-      this.host.style.height = `calc(${this.bottomPosition}px - ${this.topPosition}px)`;
+      if (this.bottomPosition === 0) {
+        this.host.style.bottom = '0';
+      } else {
+        this.host.style.height = `calc(${this.bottomPosition}px - ${this.topPosition}px)`;
+      }
     }
   }
 
-  render() {
+  renderAside() {
     return (
-      <Host onClick={(event: PointerEvent) => this.handleOverlayClick(event)}>
-        {this.hasOverlay && !this.isCollapsed && <div class="tds-side-panel__overlay" />}
-        <aside
-          class={{
-            'tds-side-panel__wrapper': true,
-            'tds-side-panel__wrapper--collapsed': this.isCollapsed,
-          }}
+      <aside
+        class={{
+          'tds-side-panel__aside-wrapper': true,
+          'tds-side-panel__aside-wrapper--collapsed': !this.isActive,
+        }}
+      >
+        <button
+          class="tds-side-panel__collapse-button"
+          type="button"
+          aria-expanded={this.isActive ? 'true' : 'false'}
+          onClick={() => this.handleReferenceElementClick()}
         >
-          <button
-            class="tds-side-panel__collapse-button"
-            type="button"
-            aria-expanded={!this.isCollapsed ? 'true' : 'false'}
-            onClick={() => this.handleReferenceElementClick()}
-          >
-            <tds-icon
-              slot="icon"
-              size="20px"
-              name={`${this.isCollapsed ? 'arrow_left' : 'arrow_right'}`}
-              svgTitle={`${this.isCollapsed ? 'arrow left' : 'arrow right'}`}
-            ></tds-icon>
-          </button>
-          <div
-            aria-modal={this.hasOverlay && this.prevent}
-            class={{
-              'tds-side-panel': true,
-            }}
-            tabindex="-1"
-          >
-            <div class="tds-side-panel__top-content">
-              {this.header && (
-                <h2 id={this.headerId} class="header-text">
-                  {this.header}
-                </h2>
-              )}
-              {this.subheader && (
-                <span id={this.subheaderId} class="subheader-text">
-                  {this.subheader}
-                </span>
-              )}
-
-              <button
-                class="tds-side-panel__close"
-                aria-label="side-panel-close"
-                onClick={() => this.handleClose()}
-              >
-                <tds-icon name="cross" size="16px" svgTitle="close side panel" />
-              </button>
-            </div>
-            <slot name="content"></slot>
-          </div>
-        </aside>
-      </Host>
+          <tds-icon
+            slot="icon"
+            size="20px"
+            name={`${!this.isActive ? 'arrow_left' : 'arrow_right'}`}
+            svgTitle={`${!this.isActive ? 'arrow left' : 'arrow right'}`}
+          ></tds-icon>
+        </button>
+        <div class="tds-side-panel" tabindex="-1">
+          {this.renderTopContent()}
+          <slot name="content"></slot>
+        </div>
+      </aside>
     );
+  }
+
+  renderDialog() {
+    return (
+      <div
+        onClick={(event: PointerEvent) => this.handleOverlayClick(event)}
+        class={{
+          'tds-side-panel__dialog-wrapper': true,
+          'tds-side-panel__dialog-wrapper--inactive': !this.isActive,
+        }}
+      >
+        <div class="tds-side-panel__overlay" />
+        <dialog aria-modal="true" class="tds-side-panel" tabindex="-1">
+          {this.renderTopContent()}
+          <slot name="content"></slot>
+        </dialog>
+      </div>
+    );
+  }
+
+  renderTopContent() {
+    return (
+      <div class="tds-side-panel__top-content">
+        {this.header &&
+          (this.dialog ? (
+            <h1 id={this.headerId} class="header-text">
+              {this.header}
+            </h1>
+          ) : (
+            <h2 id={this.headerId} class="header-text">
+              {this.header}
+            </h2>
+          ))}
+        {this.subheader && (
+          <span id={this.subheaderId} class="subheader-text">
+            {this.subheader}
+          </span>
+        )}
+
+        <button
+          class="tds-side-panel__close"
+          aria-label="side-panel-close"
+          onClick={() => this.handleClose()}
+        >
+          <tds-icon name="cross" size="16px" svgTitle="close side panel" />
+        </button>
+      </div>
+    );
+  }
+
+  render() {
+    return <Host>{this.dialog ? this.renderDialog() : this.renderAside()}</Host>;
   }
 }

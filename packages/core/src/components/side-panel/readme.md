@@ -7,16 +7,16 @@
 
 ## Properties
 
-| Property    | Attribute   | Description                                                                                                       | Type                  | Default     |
-| ----------- | ----------- | ----------------------------------------------------------------------------------------------------------------- | --------------------- | ----------- |
-| `bottom`    | `bottom`    | Top position in pixels to where the Side Panel will end.                                                          | `number \| undefined` | `undefined` |
-| `collapsed` | `collapsed` | Controls whether the Side Panel is collapsed or not                                                               | `boolean`             | `false`     |
-| `header`    | `header`    | Sets the header of the Side Panel.                                                                                | `string`              | `''`        |
-| `overlay`   | `overlay`   | Controls whether the Side Panel has an overlay or not. Only applied when top and bottom positions are not in use. | `boolean`             | `false`     |
-| `prevent`   | `prevent`   | Only affects when overlay is true, to prevent clicking outside from closing the Side Panel                        | `boolean`             | `false`     |
-| `selector`  | `selector`  | CSS selector for the element that will show the Side Panel.                                                       | `string \| undefined` | `undefined` |
-| `subheader` | `subheader` | Sets the subheader of the Side Panel.                                                                             | `string`              | `''`        |
-| `top`       | `top`       | Top position in pixels from where the Side Panel will start.                                                      | `number \| undefined` | `undefined` |
+| Property    | Attribute   | Description                                                                                         | Type                  | Default     |
+| ----------- | ----------- | --------------------------------------------------------------------------------------------------- | --------------------- | ----------- |
+| `active`    | `active`    | Controls whether the Side Panel is active or not                                                    | `boolean`             | `false`     |
+| `bottom`    | `bottom`    | Top position in pixels to where the Side Panel will end. Only applied when dialog is false          | `number \| undefined` | `undefined` |
+| `dialog`    | `dialog`    | Controls whether the Side Panel is a <dialog> or an <aside>. If set as true, will render an overlay | `boolean`             | `false`     |
+| `header`    | `header`    | Sets the header of the Side Panel.                                                                  | `string`              | `''`        |
+| `prevent`   | `prevent`   | Only affects when dialog is true, to prevent clicking outside from closing the Side Panel           | `boolean`             | `false`     |
+| `selector`  | `selector`  | CSS selector for the element that will toggle the Side Panel.                                       | `string \| undefined` | `undefined` |
+| `subheader` | `subheader` | Sets the subheader of the Side Panel.                                                               | `string`              | `''`        |
+| `top`       | `top`       | Top position in pixels from where the Side Panel will start. Only applied when dialog is false      | `number \| undefined` | `undefined` |
 
 
 ## Events
@@ -29,9 +29,9 @@
 
 ## Methods
 
-### `checkCollapsed() => Promise<boolean>`
+### `checkActive() => Promise<boolean>`
 
-Returns Side Panel collapsed state.
+Returns Side Panel active state.
 
 #### Returns
 

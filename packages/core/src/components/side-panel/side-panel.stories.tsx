@@ -4,21 +4,20 @@ export default {
     layout: 'fullscreen',
   },
   argTypes: {
-    collapsed: {
-      name: 'Side panel is collapsed',
+    active: {
+      name: 'Side panel is active',
       description:
         'Allows the consumer of Tegel to control the open/close interaction or set the side panel visibility. If it is not set, then the side panel has a fallback state for that interaction, defaulting to false.',
       control: {
         type: 'boolean',
       },
     },
-    overlay: {
-      name: 'Overlay',
-      description: 'Controls whether overlay is active or not.',
+    isDialog: {
+      name: 'Is dialog',
+      description: 'Controls whether Side Panel is a <dialog> or an <aside>.',
       control: {
         type: 'boolean',
       },
-      if: { arg: 'top', exists: false },
     },
     prevent: {
       name: 'Prevent',
@@ -26,7 +25,7 @@ export default {
       control: {
         type: 'boolean',
       },
-      if: { arg: 'overlay', eq: true },
+      if: { arg: 'isDialog', eq: true },
     },
     header: {
       name: 'Header',
@@ -50,6 +49,7 @@ export default {
       control: {
         type: 'number',
       },
+      if: { arg: 'isDialog', eq: false },
     },
     bottom: {
       name: 'Bottom position in px',
@@ -57,11 +57,12 @@ export default {
       control: {
         type: 'number',
       },
+      if: { arg: 'isDialog', eq: false },
     },
   },
   args: {
-    collapsed: false,
-    overlay: false,
+    active: false,
+    isDialog: false,
     prevent: false,
     header: 'Side panel header',
     subheader: 'This is a small subheader.',
@@ -70,7 +71,7 @@ export default {
   },
 };
 
-const SidePanelTemplate = ({ collapsed, overlay, prevent, header, subheader, top, bottom }) =>
+const SidePanelTemplate = ({ active, isDialog, prevent, header, subheader, top, bottom }) =>
   `
     <tds-header>
     <tds-header-title>
@@ -102,9 +103,9 @@ const SidePanelTemplate = ({ collapsed, overlay, prevent, header, subheader, top
     <tds-button id="my-side-panel-button" text="Side panel"></tds-button> 
     
     <tds-side-panel 
-        collapsed="${collapsed}"
-        ${overlay ? `overlay="${overlay}"` : ''}
-        prevent="${prevent}"
+        active="${active}"
+        ${isDialog ? 'dialog' : ''}
+        ${isDialog ? `prevent="${prevent}"` : ''}
         header="${header}"
         subheader="${subheader}"
         ${top ? `top="${top}"` : ''}
