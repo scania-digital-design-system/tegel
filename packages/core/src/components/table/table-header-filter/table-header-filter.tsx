@@ -1,6 +1,10 @@
 import { Component, Element, h, Host, Listen, Prop, State } from '@stencil/core';
 import generateUniqueId from '../../../utils/generateUniqueId';
-import type { TableFilterOption } from '../table-header-cell/table-header-cell';
+
+export interface TableFilterOption {
+  value: string;
+  label: string;
+}
 
 /** @internal */
 @Component({

@@ -10,11 +10,7 @@ import {
   Element,
 } from '@stencil/core';
 import { InternalTdsTablePropChange, SortDirection, TextAlign } from '../table/table';
-
-export interface TableFilterOption {
-  value: string;
-  label: string;
-}
+import type { TableFilterOption } from '../table-header-filter/table-header-filter';
 
 const relevantTableProps: InternalTdsTablePropChange['changed'] = [
   'multiselect',
