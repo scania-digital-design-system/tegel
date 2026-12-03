@@ -2,8 +2,9 @@
 @use '../../../../../../tokens/scss/component/overlay';
 @use '../../../../../../tokens/scss/component/shadow';
 
-.tl-side-panel__wrapper,
-.tl-side-panel__overlay {
+.tl-side-panel__aside-wrapper,
+.tl-side-panel__dialog-wrapper,
+.tl-side-panel {
   --side-panel-overlay-background: color-mix(
     in srgb,
     var(--component-overlay-background-default) calc(var(--component-overlay-opacity-default) * 1%),
