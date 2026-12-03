@@ -6,7 +6,8 @@
 @use '../../popover-canvas/popover-canvas-vars' as *;
 
 :host {
-  display: contents;
+  display: flex;
+  align-items: center;
 }
 
 .tds-table__filter-trigger {

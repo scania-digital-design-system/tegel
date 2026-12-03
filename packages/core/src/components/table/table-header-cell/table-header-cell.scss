@@ -1,7 +1,6 @@
 @use '../../../mixins/box-sizing' as *;
 @use '../../../../../../typography/mixins/type-styles' as *;
 @use '../../../mixins/focus-state' as *;
-@use '../../button/button-vars' as *;
 
 :host {
   display: contents;
@@ -131,19 +130,39 @@
     overflow-wrap: anywhere;
   }
 
-  .tds-table__header-actions {
+  .tds-table__header-filter {
     display: flex;
     flex-shrink: 0;
     gap: var(--unit-4);
   }
+}
 
-  .tds-table__filter-sort {
+:host(.tds-table__header-cell--filterable.tds-table__header-cell--sortable) th {
+  .tds-table__filter-header {
+    position: relative;
     display: block;
-    color: var(--tds-table-sort-icon-color);
+    padding: 0;
   }
 
-  .tds-table__filter-sort-ascending {
-    transform: rotate(180deg);
+  .tds-table__header-button--with-filter {
+    padding-right: calc(var(--unit-16) + 34px + var(--unit-8));
+  }
+
+  .tds-table__header-button-text {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .tds-table__header-filter {
+    position: absolute;
+    top: 0;
+    right: var(--unit-16);
+    bottom: 0;
+    align-items: center;
+  }
+
+  &:hover .tds-table__header-button-icon {
+    opacity: 1;
   }
 }
 

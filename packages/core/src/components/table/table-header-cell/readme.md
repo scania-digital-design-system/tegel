@@ -80,14 +80,12 @@ Use the filter text and accessible-label properties below to localize the popup.
 
 - [tds-icon](../../icon)
 - tds-table-header-filter
-- [tds-button](../../button)
 
 ### Graph
 ```mermaid
 graph TD;
   tds-header-cell --> tds-icon
   tds-header-cell --> tds-table-header-filter
-  tds-header-cell --> tds-button
   tds-table-header-filter --> tds-button
   tds-table-header-filter --> tds-icon
   tds-table-header-filter --> tds-popover-canvas

@@ -287,13 +287,12 @@ export class TdsTableHeaderCell {
 
   headerCellContent = () => {
     const columnTitle = this.cellValue || this.host.textContent?.trim() || 'Column';
-    const sortOnly = this.sortable && !this.filterable;
 
     const title = (
       <span
         class={{
           'tds-table__filter-title': this.filterable,
-          'tds-table__header-button-text': sortOnly,
+          'tds-table__header-button-text': this.sortable,
         }}
         style={this.filterable ? { textAlign: this.textAlignState } : undefined}
       >
@@ -306,19 +305,26 @@ export class TdsTableHeaderCell {
       <div
         class={{
           'tds-table__filter-header': this.filterable,
-          'tds-table__sort-header': sortOnly,
+          'tds-table__sort-header': this.sortable,
           'tds-table__header-text': !this.filterable && !this.sortable,
           'tds-table__header-text-no-padding':
             !this.filterable && !this.sortable && this.disablePadding,
         }}
         style={!this.filterable && !this.sortable ? { textAlign: this.textAlignState } : undefined}
       >
-        {sortOnly ? (
+        {this.sortable ? (
           <button
-            class="tds-table__header-button"
+            class={{
+              'tds-table__header-button': true,
+              'tds-table__header-button--with-filter': this.filterable,
+            }}
             onClick={this.sortButtonClick}
             style={{ justifyContent: this.textAlignState }}
-            aria-label={this.tdsAriaLabelSortButton}
+            aria-label={
+              this.filterable
+                ? this.tdsAriaLabelSortButton || `Sort ${columnTitle}`
+                : this.tdsAriaLabelSortButton
+            }
           >
             {title}
             <tds-icon
@@ -335,39 +341,20 @@ export class TdsTableHeaderCell {
           title
         )}
         {this.filterable && (
-          <div class="tds-table__header-actions">
-            <tds-table-header-filter
-              columnTitle={columnTitle}
-              disabled={!this.cellKey}
-              filterOptions={this.filterOptions}
-              filterValues={this.filterValues}
-              filterButtonLabel={this.tdsAriaLabelFilterButton}
-              filterSearchLabel={this.tdsAriaLabelFilterSearch}
-              searchPlaceholder={this.filterSearchPlaceholder}
-              selectAllText={this.filterSelectAllText}
-              clearAllText={this.filterClearAllText}
-              noResultText={this.filterNoResultText}
-              selectionChange={this.emitFilter}
-            />
-            {this.sortable && (
-              <tds-button
-                class="tds-table__filter-sort"
-                variant="ghost"
-                size="xs"
-                tdsAriaLabel={this.tdsAriaLabelSortButton || `Sort ${columnTitle}`}
-                title={this.tdsAriaLabelSortButton || `Sort ${columnTitle}`}
-                onClick={this.sortButtonClick}
-              >
-                <tds-icon
-                  slot="icon"
-                  name={this.sortingDirection ? 'arrow_down' : 'sorting'}
-                  size="16px"
-                  tdsAriaHidden
-                  class={{ 'tds-table__filter-sort-ascending': this.sortingDirection === 'asc' }}
-                />
-              </tds-button>
-            )}
-          </div>
+          <tds-table-header-filter
+            class="tds-table__header-filter"
+            columnTitle={columnTitle}
+            disabled={!this.cellKey}
+            filterOptions={this.filterOptions}
+            filterValues={this.filterValues}
+            filterButtonLabel={this.tdsAriaLabelFilterButton}
+            filterSearchLabel={this.tdsAriaLabelFilterSearch}
+            searchPlaceholder={this.filterSearchPlaceholder}
+            selectAllText={this.filterSelectAllText}
+            clearAllText={this.filterClearAllText}
+            noResultText={this.filterNoResultText}
+            selectionChange={this.emitFilter}
+          />
         )}
       </div>
     );
