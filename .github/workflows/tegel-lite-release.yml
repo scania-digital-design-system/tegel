@@ -30,6 +30,10 @@ on:
         default: true
         type: boolean
 
+permissions:
+  id-token: write # Required for OIDC
+  contents: write
+
 jobs:
   release-tegel-lite:
     runs-on: ubuntu-latest
@@ -80,7 +84,7 @@ jobs:
           echo "Current (published) version: $current_version"
           jq ".version = \"$current_version\"" package.json > package.tmp.json
           mv package.tmp.json package.json
-          pnpm version ${{ inputs.version }} --no-git-tag-version
+          pnpm version ${{ inputs.version }} --no-git-tag-version --no-git-checks
           new_version=$(jq -r '.version' package.json)
           echo "Setting new version: $new_version"
           echo "PACKAGE_VERSION=$new_version" >> $GITHUB_OUTPUT
@@ -145,8 +149,6 @@ jobs:
       - name: Publish Tegel Lite package to NPM
         if: inputs.dryRun != true && steps.check-version.outputs.VERSION_EXISTS != 'true'
         working-directory: packages/tegel-lite
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: pnpm publish --access public --tag latest --no-git-checks
 
     outputs:
