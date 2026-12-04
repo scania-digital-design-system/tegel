@@ -1,7 +1,10 @@
 tds-text-field {
   --tds-text-field-background-primary: var(--component--input-background-primary);
   --tds-text-field-background-secondary: var(--component--input-background-secondary);
-  --tds-text-field-background: var(--tds-text-field-background-primary);
+  --tds-text-field-background: var(
+    --tds-text-field-variant-background,
+    var(--tds-text-field-background-primary)
+  );
   --tds-text-field-color: var(--component--input-text-value-default);
   --tds-text-field-placeholder: var(--component--input-text-placeholder-default);
   --tds-text-field-data-color: var(--component--input-text-value-default);
@@ -9,7 +12,10 @@ tds-text-field {
   // Disabled
   --tds-text-field-background-disabled-primary: var(--component--input-background-primary);
   --tds-text-field-background-disabled-secondary: var(--component--input-background-secondary);
-  --tds-text-field-background-disabled: var(--tds-text-field-background-disabled-primary);
+  --tds-text-field-background-disabled: var(
+    --tds-text-field-variant-background-disabled,
+    var(--tds-text-field-background-disabled-primary)
+  );
   --tds-text-field-color-disabled: var(--color-text-disabled);
   --tds-text-field-placeholder-disabled: var(--color-text-disabled);
   --tds-text-field-label-disabled: var(--color-text-disabled);
@@ -59,17 +65,22 @@ tds-text-field {
   --tds-text-field-icon-read-only-label-color: var(--color-icon-strong);
 
   // Focus ring radius — varies by mode variant per Figma
-  --tds-text-field-focus-ring-radius: var(--component-text-field-focus-ring-radius-primary);
+  --tds-text-field-focus-ring-radius: var(
+    --tds-text-field-variant-focus-ring-radius,
+    var(--component-text-field-focus-ring-radius-primary)
+  );
+}
 
-  .tds-mode-variant-primary {
-    --tds-text-field-background: var(--tds-text-field-background-primary);
-    --tds-text-field-background-disabled: var(--tds-text-field-background-disabled-primary);
-    --tds-text-field-focus-ring-radius: var(--component-text-field-focus-ring-radius-primary);
-  }
+.tds-mode-variant-primary {
+  --tds-text-field-variant-background: var(--component--input-background-primary);
+  --tds-text-field-variant-background-disabled: var(--component--input-background-primary);
+  --tds-text-field-variant-focus-ring-radius: var(--component-text-field-focus-ring-radius-primary);
+}
 
-  .tds-mode-variant-secondary {
-    --tds-text-field-background: var(--tds-text-field-background-secondary);
-    --tds-text-field-background-disabled: var(--tds-text-field-background-disabled-secondary);
-    --tds-text-field-focus-ring-radius: var(--component-text-field-focus-ring-radius-secondary);
-  }
+.tds-mode-variant-secondary {
+  --tds-text-field-variant-background: var(--component--input-background-secondary);
+  --tds-text-field-variant-background-disabled: var(--component--input-background-secondary);
+  --tds-text-field-variant-focus-ring-radius: var(
+    --component-text-field-focus-ring-radius-secondary
+  );
 }
