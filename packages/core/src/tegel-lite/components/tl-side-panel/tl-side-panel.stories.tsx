@@ -109,10 +109,10 @@ const SidePanelTemplate = ({
         <div class="tl-side-panel__overlay"></div>
         <dialog class="tl-side-panel">
           <div class="tl-side-panel__top-content">
-            <h2 class="tl-side-panel__header">${headerText}</h2>
+            <h1 class="tl-side-panel__header">${headerText}</h1>
             <span class="tl-side-panel__subheader">${subheaderText}</span>
             
-            <button class="tl-side-panel__close">
+            <button class="tl-side-panel__close" aria-label="close-button">
               <span class="tl-icon tl-icon--cross tl-icon--16" aria-hidden="true"></span>
             </button>
             
@@ -128,10 +128,10 @@ const SidePanelTemplate = ({
         </button>
         <div class="tl-side-panel">
           <div class="tl-side-panel__top-content">
-          ${dialog ? `<h1 class="tl-side-panel__header">${headerText}</h1>` : `<h2 class="tl-side-panel__header">${headerText}</h2>`}  
+            <h2 class="tl-side-panel__header">${headerText}</h2>
             <span class="tl-side-panel__subheader">${subheaderText}</span>
             
-            <button class="tl-side-panel__close">
+            <button class="tl-side-panel__close" aria-label="close-button">
               <span class="tl-icon tl-icon--cross tl-icon--16" aria-hidden="true"></span>
             </button>
             
