@@ -104,9 +104,9 @@ const Template = () =>
     (function() {
     const table = document.querySelector('tds-table')
     const sidePanel = document.querySelector('tds-side-panel');
-    sidePanel.bottom = window.innerHeight - 133;
+    sidePanel.bottom = window.innerHeight - 101;
     window.addEventListener('resize', (event) => {
-      sidePanel.bottom = window.innerHeight - 133;
+      sidePanel.bottom = window.innerHeight - 101;
     });
     table.addEventListener('tdsClick', async (event) => {
       const sidePanel = document.querySelector('tds-side-panel');

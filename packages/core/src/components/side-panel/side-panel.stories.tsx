@@ -118,6 +118,7 @@ const SidePanelTemplate = ({ active, isDialog, prevent, header, subheader, top, 
                 <tds-button size="xs" text="Button text" variant="secondary"></tds-button>
                 <tds-button size="xs" text="Button text" variant="ghost"></tds-button>
             </div>
+            <p>This is a paragraph with some text to showcase that the text is being wrapped along the available width of the Side Panel.</p>
             <tds-card mode-variant="secondary">
                 <div slot="header">Card</div>
                 <div slot="subheader">Card subheader</div>

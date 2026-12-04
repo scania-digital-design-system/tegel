@@ -18,6 +18,8 @@
 }
 
 :host {
+  @include tds-box-sizing;
+
   height: 100%;
   display: block;
   position: fixed;
@@ -45,7 +47,6 @@
     flex-direction: column;
     gap: 16px;
     overflow-y: auto;
-    white-space: nowrap;
     border: none;
 
     @include tds-scrollbar;
@@ -114,7 +115,7 @@
       @include side-panel-button;
 
       position: absolute;
-      right: calc(360px + 32px); // side panel width + padding
+      right: 360px;
       height: 48px;
       width: 48px;
       background-color: var(--tds-side-panel-background);
