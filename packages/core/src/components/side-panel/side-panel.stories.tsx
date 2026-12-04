@@ -112,13 +112,13 @@ const SidePanelTemplate = ({ active, isDialog, prevent, header, subheader, top, 
         ${bottom ? `bottom="${bottom}"` : ''}
         selector="#my-side-panel-button"
         >
-        <div style="display: flex; flex-direction: column; gap: 12px;" slot="content">
+        <div style="display: flex; flex-direction: column; gap: 16px;" slot="content">
             <div>
                 <tds-button size="xs" text="Button text"></tds-button>
                 <tds-button size="xs" text="Button text" variant="secondary"></tds-button>
                 <tds-button size="xs" text="Button text" variant="ghost"></tds-button>
             </div>
-            <tds-card>
+            <tds-card mode-variant="secondary">
                 <div slot="header">Card</div>
                 <div slot="subheader">Card subheader</div>
                 <div slot="body">This is a card inside the side panel</div>
