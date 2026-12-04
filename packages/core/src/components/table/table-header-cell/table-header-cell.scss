@@ -120,7 +120,8 @@
     display: flex;
     align-items: center;
     gap: var(--unit-8);
-    padding: var(--unit-4) var(--unit-16);
+    padding-inline: var(--unit-16) var(--unit-4);
+    padding-block: var(--unit-4);
   }
 
   .tds-table__filter-title {
