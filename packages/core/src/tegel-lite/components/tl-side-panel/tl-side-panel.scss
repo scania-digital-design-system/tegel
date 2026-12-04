@@ -1,0 +1,146 @@
+@use './tl-side-panel-vars';
+@use '../../../../../../typography/mixins/type-styles' as *;
+@use '../../../mixins/box-sizing' as *;
+@use '../../../mixins/focus-state' as *;
+@use '../tl-icon/tl-icon';
+
+@mixin side-panel-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+}
+
+@mixin side-panel-wrapper {
+  @include tds-box-sizing;
+
+  height: 100%;
+  display: block;
+  position: fixed;
+  top: 0;
+  right: 0;
+}
+
+.tl-side-panel__dialog-wrapper {
+  @include side-panel-wrapper;
+
+  .tl-side-panel__overlay {
+    @include tds-box-sizing;
+
+    position: fixed;
+    inset: 0;
+    background-color: var(--side-panel-overlay-background);
+    pointer-events: auto;
+  }
+
+  &--inactive {
+    display: none;
+  }
+}
+
+.tl-side-panel {
+  padding: 16px;
+  box-shadow: var(--side-panel-box-shadow);
+  position: relative;
+  height: 100%;
+  width: 360px;
+  pointer-events: auto;
+  background-color: var(--side-panel-background);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  white-space: nowrap;
+  border: none;
+  right: 0;
+
+  .tl-side-panel__top-content {
+    display: flex;
+    flex-direction: column;
+
+    .tl-side-panel__close {
+      @include side-panel-button;
+
+      margin: 0 0 auto auto;
+      background-color: transparent;
+      padding: 0;
+      appearance: unset;
+      height: 24px;
+      width: 24px;
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      cursor: pointer;
+      color: var(--side-panel-icon-color);
+
+      .tl-icon {
+        display: flex;
+      }
+
+      &:focus {
+        @include tds-focus-state;
+      }
+    }
+
+    .tl-side-panel__header {
+      @include headline-05;
+
+      color: var(--side-panel-header-text-color);
+      margin: 0;
+    }
+
+    .tl-side-panel__subheader {
+      @include label-01;
+
+      color: var(--side-panel-subheader-text-color);
+    }
+  }
+
+  .tl-side-panel__content {
+    display: flex;
+    white-space: wrap;
+    color: var(--side-panel-body-text-color);
+  }
+}
+
+.tl-side-panel__aside-wrapper {
+  @include side-panel-wrapper;
+
+  .tl-side-panel__collapse-button {
+    @include side-panel-button;
+
+    position: absolute;
+    right: 360px;
+    top: 0;
+    height: 48px;
+    width: 48px;
+    background-color: var(--side-panel-background);
+    box-shadow: var(--side-panel-box-shadow);
+    color: var(--side-panel-icon-color);
+
+    &:hover,
+    &:active {
+      background-color: var(--side-panel-collapse-button-hover);
+    }
+
+    &:focus {
+      @include tds-focus-state;
+    }
+  }
+
+  &--inactive {
+    .tl-side-panel__collapse-button {
+      right: 8px;
+    }
+
+    .tl-side-panel {
+      width: 8px;
+      padding: 16px 0;
+
+      & .tl-side-panel__content,
+      .tl-side-panel__top-content {
+        display: none;
+      }
+    }
+  }
+}
