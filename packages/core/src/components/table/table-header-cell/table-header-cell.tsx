@@ -10,10 +10,12 @@ import {
   Element,
 } from '@stencil/core';
 import { InternalTdsTablePropChange, SortDirection, TextAlign } from '../table/table';
+import type { TableFilterOption } from '../table-header-filter/table-header-filter';
 
 const relevantTableProps: InternalTdsTablePropChange['changed'] = [
   'multiselect',
   'expandableRows',
+  'modeVariant',
   'compactDesign',
   'noMinWidth',
   'verticalDividers',
@@ -41,6 +43,33 @@ export class TdsTableHeaderCell {
 
   /** Enables sorting on that column */
   @Prop({ reflect: true }) sortable: boolean = false;
+
+  /** Enables column filtering. Can be combined with sortable. Requires a cellKey. */
+  @Prop({ reflect: true }) filterable: boolean = false;
+
+  /** Consumer-supplied options with unique values. Set through a JavaScript property, not an attribute. */
+  @Prop() filterOptions: TableFilterOption[] = [];
+
+  /** Consumer-controlled selected option values. An empty array means no filter. */
+  @Prop() filterValues: string[] = [];
+
+  /** Accessible label for the filter button. Defaults to the column title. */
+  @Prop({ reflect: true }) tdsAriaLabelFilterButton?: string;
+
+  /** Accessible label for the filter search input. */
+  @Prop({ reflect: true }) tdsAriaLabelFilterSearch: string = 'Search filter options';
+
+  /** Placeholder for the filter search input. */
+  @Prop({ reflect: true }) filterSearchPlaceholder: string = 'Search';
+
+  /** Text for selecting every option, including options hidden by search. */
+  @Prop({ reflect: true }) filterSelectAllText: string = 'Select all';
+
+  /** Text for clearing the column filter. */
+  @Prop({ reflect: true }) filterClearAllText: string = 'Clear all';
+
+  /** Text shown when no options match the search. */
+  @Prop({ reflect: true }) filterNoResultText: string = 'No results';
 
   /** Setting for text align, default is "left". Other accepted values are "left", "start", "right" or "end". */
   @Prop({ reflect: true }) textAlign: TextAlign = 'left';
@@ -75,6 +104,8 @@ export class TdsTableHeaderCell {
 
   @State() tableId: string | undefined = '';
 
+  @State() modeVariant: 'primary' | 'secondary' | null = null;
+
   @State() expandableRows: boolean = false;
 
   @State() sortColumnKey?: string;
@@ -82,6 +113,14 @@ export class TdsTableHeaderCell {
   @Element() host!: HTMLElement;
 
   tableEl!: HTMLTdsTableElement | null;
+
+  /** Requests a filter selection change. The consumer updates filterValues, rows and pagination. */
+  @Event({ eventName: 'tdsFilter', composed: true, cancelable: false, bubbles: true })
+  tdsFilter!: EventEmitter<{
+    tableId: string | undefined;
+    columnKey: string | undefined;
+    selectedValues: string[];
+  }>;
 
   /** Sends unique Table identifier, column key and sorting direction to the tds-table-body component,
    * can also be listened to implement custom-sorting logic. */
@@ -236,52 +275,88 @@ export class TdsTableHeaderCell {
     });
   };
 
-  headerCellContent = () => {
-    if (this.sortable) {
-      return (
-        <button
-          class="tds-table__header-button"
-          onClick={() => this.sortButtonClick()}
-          style={{ justifyContent: this.textAlignState }}
-          aria-label={this.tdsAriaLabelSortButton}
-        >
-          <span class="tds-table__header-button-text">
-            {this.cellValue}
-            <slot />
-          </span>
+  private readonly emitFilter = (selectedValues: string[]): string[] => {
+    this.tdsFilter.emit({
+      tableId: this.tableId,
+      columnKey: this.cellKey,
+      selectedValues,
+    });
+    return this.filterValues;
+  };
 
-          {this.sortingDirection === undefined && (
-            <tds-icon
-              svgTitle="sorting"
-              class="tds-table__header-button-icon"
-              name="sorting"
-              size="16px"
-            ></tds-icon>
-          )}
-          {this.sortingDirection && ['asc', 'desc'].includes(this.sortingDirection) && (
-            <tds-icon
-              svgTitle="arrow down"
-              class={`tds-table__header-button-icon ${
-                this.sortingDirection === 'asc' ? 'tds-table__header-button-icon--rotate' : ''
-              }`}
-              name="arrow_down"
-              size="16px"
-            ></tds-icon>
-          )}
-        </button>
-      );
-    }
-    return (
-      <p
+  headerCellContent = () => {
+    const columnTitle = this.cellValue || this.host.textContent?.trim() || 'Column';
+
+    const title = (
+      <span
         class={{
-          'tds-table__header-text': true,
-          'tds-table__header-text-no-padding': this.disablePadding,
+          'tds-table__filter-title': this.filterable,
+          'tds-table__header-button-text': this.sortable,
         }}
-        style={{ textAlign: this.textAlignState }}
+        style={this.filterable ? { textAlign: this.textAlignState } : undefined}
       >
         {this.cellValue}
         <slot />
-      </p>
+      </span>
+    );
+
+    return (
+      <div
+        class={{
+          'tds-table__filter-header': this.filterable,
+          'tds-table__sort-header': this.sortable,
+          'tds-table__header-text': !this.filterable && !this.sortable,
+          'tds-table__header-text-no-padding':
+            !this.filterable && !this.sortable && this.disablePadding,
+        }}
+        style={!this.filterable && !this.sortable ? { textAlign: this.textAlignState } : undefined}
+      >
+        {this.sortable ? (
+          <button
+            class={{
+              'tds-table__header-button': true,
+              'tds-table__header-button--with-filter': this.filterable,
+            }}
+            onClick={this.sortButtonClick}
+            style={{ justifyContent: this.textAlignState }}
+            aria-label={
+              this.filterable
+                ? this.tdsAriaLabelSortButton || `Sort ${columnTitle}`
+                : this.tdsAriaLabelSortButton
+            }
+          >
+            {title}
+            <tds-icon
+              svgTitle={this.sortingDirection ? 'arrow down' : 'sorting'}
+              class={{
+                'tds-table__header-button-icon': true,
+                'tds-table__header-button-icon--rotate': this.sortingDirection === 'asc',
+              }}
+              name={this.sortingDirection ? 'arrow_down' : 'sorting'}
+              size="16px"
+            />
+          </button>
+        ) : (
+          title
+        )}
+        {this.filterable && (
+          <tds-table-header-filter
+            class="tds-table__header-filter"
+            columnTitle={columnTitle}
+            modeVariant={this.modeVariant}
+            disabled={!this.cellKey}
+            filterOptions={this.filterOptions}
+            filterValues={this.filterValues}
+            filterButtonLabel={this.tdsAriaLabelFilterButton}
+            filterSearchLabel={this.tdsAriaLabelFilterSearch}
+            searchPlaceholder={this.filterSearchPlaceholder}
+            selectAllText={this.filterSelectAllText}
+            clearAllText={this.filterClearAllText}
+            noResultText={this.filterNoResultText}
+            selectionChange={this.emitFilter}
+          />
+        )}
+      </div>
     );
   };
 
@@ -305,6 +380,7 @@ export class TdsTableHeaderCell {
           'tds-table__header-cell': true,
           'tds-table__header-cell--sortable': this.sortable,
           'tds-table__header-cell--is-sorted': this.sortedByMyKey,
+          'tds-table__header-cell--filterable': this.filterable,
           'tds-table__header-cell--custom-width': this.customWidth !== '',
           'tds-table--compact': this.compactDesign,
           'tds-table--divider': this.verticalDividers,

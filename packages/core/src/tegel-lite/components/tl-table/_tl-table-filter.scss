@@ -1,0 +1,185 @@
+@use '../../../mixins/z-index' as *;
+@use '../../../../../../typography/mixins/type-styles' as *;
+
+.tl-table {
+  --table-filter-popover-background: var(--component-popover-background-secondary);
+  --table-filter-actions-background: var(--component-popover-background-primary);
+}
+
+.tl-table.tl-table--secondary {
+  --table-filter-popover-background: var(--component-popover-background-primary);
+  --table-filter-actions-background: var(--component-popover-background-secondary);
+}
+
+.tl-table .tl-table__header-cell--filterable {
+  padding: 0;
+  overflow: visible;
+}
+
+.tl-table__filter-header {
+  display: flex;
+  align-items: center;
+  gap: var(--unit-8);
+  padding-inline: var(--unit-16) var(--unit-4);
+  padding-block: var(--unit-4);
+}
+
+.tl-table__filter-title {
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.tl-table__header-filter {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--unit-4);
+}
+
+.tl-table__header-cell--filterable.tl-table__header-cell--sortable {
+  .tl-table__filter-header {
+    position: relative;
+    display: block;
+    height: 100%;
+    padding: 0;
+  }
+
+  .tl-table__header-button--with-filter {
+    padding-right: calc(var(--unit-16) + 40px + var(--unit-8));
+  }
+
+  .tl-table__header-button-text {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .tl-table__header-filter {
+    position: absolute;
+    top: 0;
+    right: var(--unit-4);
+    bottom: 0;
+  }
+
+  &:hover .tl-table__header-button-icon {
+    opacity: 1;
+  }
+}
+
+.tl-table--no-header-padding .tl-table__header-cell--filterable .tl-table__filter-header {
+  padding: 0;
+}
+
+@each $alignment in left, start, center, right, end {
+  .tl-table--header-text-align-#{$alignment} .tl-table__header-cell--filterable {
+    .tl-table__filter-title {
+      text-align: $alignment;
+    }
+
+    .tl-table__header-button {
+      justify-content: $alignment;
+    }
+  }
+}
+
+.tl-table__filter-trigger {
+  color: var(--table-sort-icon-color);
+}
+
+.tl-table__filter-trigger.active {
+  background-color: var(--table-header-hover);
+}
+
+.tl-table .tl-table__filter-popover {
+  --popover-canvas-background: var(--table-filter-popover-background);
+
+  z-index: tds-z-index(overlay);
+  width: min(240px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  border-radius: 4px;
+  box-shadow: 0 2px 3px 0 rgb(0, 0, 0, 0.1);
+}
+
+.tl-table__filter-popover[hidden],
+.tl-table__filter-option[hidden] {
+  display: none;
+}
+
+.tl-table__filter-panel {
+  @include body-01;
+
+  color: var(--table-header-text-color);
+  font-weight: normal;
+  white-space: normal;
+}
+
+.tl-table__filter-search {
+  display: block;
+  padding: var(--unit-8);
+}
+
+.tl-table__filter-options {
+  min-width: 0;
+  max-height: min(240px, 40dvh);
+  overflow-y: auto;
+  margin: 0;
+  border: 0;
+  padding: 0 var(--unit-8) var(--unit-8);
+}
+
+.tl-table__filter-option {
+  display: flex;
+  position: relative;
+  padding: var(--unit-8) 0;
+  overflow-wrap: anywhere;
+
+  .tl-checkbox__label {
+    position: static;
+    flex: 1;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  &:hover .tl-checkbox__input:not(:disabled) {
+    &::before {
+      border-color: var(--checkbox-border-hover);
+      background-color: var(--checkbox-background-hover);
+      box-shadow: 0 0 0 2px var(--checkbox-indicator-hover);
+    }
+
+    &:checked::before {
+      border-color: var(--checkbox-border-selected-hover);
+      background-color: var(--checkbox-background-selected-hover);
+    }
+
+    &:checked::after {
+      background-color: var(--checkbox-icon-selected-hover);
+    }
+
+    & + .tl-checkbox__label {
+      color: var(--checkbox-text-hover);
+    }
+  }
+}
+
+.tl-table__filter-label {
+  @include label-02;
+
+  color: var(--color-text-soft);
+  margin-bottom: var(--unit-4);
+}
+
+.tl-table__filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: var(--unit-8);
+  border-top: 1px solid var(--table-divider);
+  background-color: var(--table-filter-actions-background);
+}
