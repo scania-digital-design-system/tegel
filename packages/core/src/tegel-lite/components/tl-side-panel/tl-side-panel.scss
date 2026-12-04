@@ -12,6 +12,8 @@
 }
 
 @mixin side-panel-wrapper {
+  @include tds-box-sizing;
+
   height: 100%;
   display: block;
   position: fixed;
@@ -108,7 +110,7 @@
     @include side-panel-button;
 
     position: absolute;
-    right: calc(360px + 32px); // side panel width + padding
+    right: 360px;
     top: 0;
     height: 48px;
     width: 48px;
