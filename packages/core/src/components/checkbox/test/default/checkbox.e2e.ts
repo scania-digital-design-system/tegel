@@ -32,6 +32,10 @@ test.describe.parallel(componentName, () => {
 
   test('Hover and click on checkbox -> should become checked', async ({ page }) => {
     const checkbox = page.locator('tds-checkbox');
+    const input = checkbox.locator('input');
+
+    await expect(input).toBeVisible();
+
     // Hover over the checkbox
     await checkbox.hover();
 
@@ -39,7 +43,7 @@ test.describe.parallel(componentName, () => {
     await checkbox.click();
 
     // Check if the checkbox is now checked
-    const isChecked = await checkbox.evaluate((element: HTMLInputElement) => element.checked);
-    expect(isChecked).toBe(true);
+    await expect(input).toBeChecked();
+    await expect(checkbox).toHaveJSProperty('checked', true);
   });
 });
