@@ -3,6 +3,8 @@
 @use '../../mixins/focus-state' as *;
 
 :host {
+  display: inline-flex;
+
   // If the user sets a custom height on the checkbox
   // (height 100%, to fill a list item in a dropdown, for example)
   // The default behavior is to center the label and checkbox vertically.
