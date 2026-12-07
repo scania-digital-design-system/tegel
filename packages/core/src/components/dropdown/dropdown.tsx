@@ -830,45 +830,11 @@ export class TdsDropdown {
   };
 
   private readonly handleFilterReset = () => {
-    if (this.multiselect) {
-      this.handleMultiselectFilterReset();
-    } else {
-      this.handleSingleFilterReset();
-    }
-  };
-
-  /** Multiselect + filter: two-step clear */
-  private readonly handleMultiselectFilterReset = () => {
-    if (this.filterQuery.length > 0) {
-      const clearedValue = this.filterQuery;
-      this.filterQuery = '';
-      this.resetFilterVisibility();
-      this.focusInput(this.getValue());
-      this.tdsClear.emit({ clearedValue });
-    } else if (this.selectedOptions.length > 0) {
-      const clearedValue = this.selectedOptions.join(',');
-      this.updateDropdownStateFromUser([]);
-      this.focusInput('');
-      this.tdsClear.emit({ clearedValue });
-    }
-  };
-
-  /** Single select + filter: clear everything immediately */
-  private readonly handleSingleFilterReset = () => {
-    const clearedParts: string[] = [];
-    if (this.filterQuery.length > 0) {
-      clearedParts.push(this.filterQuery);
-      this.filterQuery = '';
-      this.resetFilterVisibility();
-    }
-    if (this.selectedOptions.length > 0) {
-      clearedParts.push(this.selectedOptions.join(','));
-      this.updateDropdownStateFromUser([]);
-    }
-    this.focusInput('');
-    if (clearedParts.length > 0) {
-      this.tdsClear.emit({ clearedValue: clearedParts.join(',') });
-    }
+    const clearedValue = this.filterQuery;
+    this.filterQuery = '';
+    this.resetFilterVisibility();
+    this.focusInput(this.getValue());
+    this.tdsClear.emit({ clearedValue });
   };
 
   private readonly resetFilterVisibility = () => {
@@ -1141,7 +1107,7 @@ export class TdsDropdown {
                 }}
                 class={{
                   'clear-icon': true,
-                  'hide': !(this.filterQuery.length > 0 || this.selectedOptions.length > 0),
+                  'hide': this.filterQuery.length <= 0 || !this.filterFocus,
                 }}
                 name="cross"
                 size="16px"
