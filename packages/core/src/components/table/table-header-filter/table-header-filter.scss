@@ -1,3 +1,4 @@
+@use '../../../mixins/scrollbar' as *;
 @use '../../../mixins/z-index' as *;
 @use '../../../../../../typography/mixins/type-styles' as *;
 @use '../../button/button-vars' as *;
@@ -50,6 +51,7 @@
   margin: 0;
   border: 0;
   padding: 0 var(--unit-8) var(--unit-8);
+  @include tds-scrollbar;
 
   tds-checkbox {
     display: block;

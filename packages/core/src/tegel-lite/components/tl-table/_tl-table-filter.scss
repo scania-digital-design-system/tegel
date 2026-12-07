@@ -1,3 +1,4 @@
+@use '../../../mixins/tl-scrollbar' as *;
 @use '../../../mixins/z-index' as *;
 @use '../../../../../../typography/mixins/type-styles' as *;
 
@@ -127,6 +128,7 @@
   margin: 0;
   border: 0;
   padding: 0 var(--unit-8) var(--unit-8);
+  @include tl-scrollbar;
 }
 
 .tl-table__filter-option {
