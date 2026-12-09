@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+  <head>
+    <meta charset="UTF-8" />
+    <title>Side Panel - Full Height</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+    <link rel="stylesheet" href="../../../../../dist/tegel/tegel.css" />
+    <script type="module">
+      import { defineCustomElements } from '../../../../../loader/index.es2017.js';
+      defineCustomElements();
+    </script>
+  </head>
+
+  <body>
+    <tds-button id="my-side-panel-button" text="Toggle Side Panel"></tds-button>
+    <tds-side-panel
+        active
+        dialog
+        header="Test Side Panel"
+        subheader="This is a test side panel with full height"
+        selector="#my-side-panel-button"
+        >
+        <div style="display: flex; flex-direction: column; gap: 12px;" slot="content">
+            <div>
+                <tds-button size="xs" text="Button text"></tds-button>
+                <tds-button size="xs" text="Button text" variant="secondary"></tds-button>
+                <tds-button size="xs" text="Button text" variant="ghost"></tds-button>
+            </div>
+            <tds-card>
+                <div slot="header">Card</div>
+                <div slot="subheader">Card subheader</div>
+                <div slot="body">This is a card inside the side panel</div>
+            </tds-card>
+            <tds-text-field placeholder="Type something..." label="This is a text field" size="md" label-position="outside"></tds-text-field>
+        </div>
+    </tds-side-panel>
+  </body>
+</html>
