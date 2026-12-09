@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tegel Lite - Side Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+
+    <link rel="stylesheet" href="../../dist/scania-variables.css" />
+    <link rel="stylesheet" href="../../dist/traton-variables.css" />
+    <link rel="stylesheet" href="../../dist/global.css" />
+    <link rel="stylesheet" href="../../dist/tl-side-panel.css" />
+    <link rel="stylesheet" href="../../dist/tl-icon.css" />
+  </head>
+
+  <body style="display: flex">
+    
+    <div class="demo-wrapper-left">
+      <aside class="tl-side-panel__aside-wrapper" style="top: 64px; height: 600px; position: absolute; width: 100%;" >
+        <button class="tl-side-panel__collapse-button">
+          <span class="tl-icon tl-icon--arrow_right tl-icon--20" aria-hidden="true"></span>
+        </button>
+        <div class="tl-side-panel" style="left: calc(100% - 360px);">
+          <div class="tl-side-panel__top-content">
+            <h2 class="tl-side-panel__header">This is a Side Panel</h2>
+            <span class="tl-side-panel__subheader">It has custom height and is an aside</span>
+
+            <button class="tl-side-panel__close">
+              <span class="tl-icon tl-icon--cross tl-icon--16" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="tl-side-panel__content">
+            <p>
+              "I beg your pardon, Dr. Lanyon," he replied civilly enough. "What you say is very well
+              founded; and my impatience has shown its heels to my politeness. I come here at the
+              instance of your colleague, Dr. Henry Jekyll, on a piece of business of some moment;
+              and I understood..."
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="demo-wrapper-right">
+      <div class="tl-side-panel__dialog-wrapper" style="position: absolute; width: 100%; height: 100%;">
+        <div class="tl-side-panel__overlay" style="position: absolute; width: 100%; height: 100%;"></div>
+        <dialog class="tl-side-panel" style="margin: 0; left:calc(100% - 360px);">
+          <div class="tl-side-panel__top-content">
+            <h1 class="tl-side-panel__header">This is a Side Panel</h1>
+            <span class="tl-side-panel__subheader">It has full height, an overlay and is a dialog</span>
+
+            <button class="tl-side-panel__close">
+              <span class="tl-icon tl-icon--cross tl-icon--16" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="tl-side-panel__content">
+            <p>
+              "I beg your pardon, Dr. Lanyon," he replied civilly enough. "What you say is very well
+              founded; and my impatience has shown its heels to my politeness. I come here at the
+              instance of your colleague, Dr. Henry Jekyll, on a piece of business of some moment;
+              and I understood..."
+            </p>
+          </div>
+        </dialog>
+      </div>
+    </div>
+  </body>
+  <style>
+    .demo-wrapper-left {
+      height: 100vh;
+      width: 50%;
+      position: relative;
+      left: 0;
+    }
+    .demo-wrapper-right {
+      height: 100vh;
+      width: 50%;
+      position: relative;
+      right: 0;
+    }
+  </style>
+</html>
