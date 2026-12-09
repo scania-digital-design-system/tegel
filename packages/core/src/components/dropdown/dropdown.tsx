@@ -1086,7 +1086,7 @@ export class TdsDropdown {
                 error: this.error,
               }}
             >
-              <div class="value-wrapper">
+              <div class={`value-wrapper ${this.size}`}>
                 {this.label && this.labelPosition === 'inside' && (
                   <label
                     id={labelId}
