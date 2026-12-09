@@ -8,7 +8,7 @@
   display: block;
 
   .wrapper {
-    @include body-01;
+    @include type-system-body-01;
 
     color: var(--tds-popover-menu-color);
     position: relative;
