@@ -98,12 +98,8 @@
       }
     }
 
-    .placeholder {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-right: var(--tds-placeholder-margin);
-      margin-top: 4px;
+    .value-wrapper {
+      margin-top: 3px;
 
       /* To center the text vertically */
       &.xs {
@@ -112,8 +108,15 @@
       }
 
       &.sm {
-        margin-top: 2px;
+        margin-top: 1px;
       }
+    }
+
+    .placeholder {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-right: var(--tds-placeholder-margin);
     }
 
     .label-inside-as-placeholder {
