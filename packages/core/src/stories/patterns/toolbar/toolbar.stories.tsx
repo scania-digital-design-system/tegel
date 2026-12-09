@@ -40,59 +40,60 @@ export default {
 };
 
 const Template = ({ modeVariant, configuration }) => {
+  const dropdownVariant = modeVariant === 'Secondary' ? 'primary' : 'secondary';
+  const dropdown = `<tds-dropdown mode-variant="${dropdownVariant}" style="width: 150px;" placeholder="Label" size="md"></tds-dropdown>`;
+  const title = '<h5>Title goes here</h5>';
+  const textField =
+    '<tds-text-field placeholder="Search all content" size="md"><tds-icon slot="prefix" name="search" size="20"></tds-icon></tds-text-field>';
+  const buttons =
+    '<tds-button type="button" size="md" variant="ghost" text="Button text"></tds-button><tds-button type="button" size="md" variant="secondary" text="Button text"></tds-button><tds-button type="button" size="md" variant="primary" text="Button text"></tds-button>';
+  const iconButton =
+    '<tds-button type="button" size="md" variant="ghost"><tds-icon slot="icon" name="truck" size="20"></tds-icon></tds-button>';
+
   let toolbar = `<div class="left-container">
-          <tds-dropdown style="width: 150px;" placeholder="Label" size="md"></tds-dropdown>
-          <tds-dropdown style="width: 150px;" placeholder="Label" size="md"></tds-dropdown>
-          <tds-dropdown style="width: 150px;" placeholder="Label" size="md"></tds-dropdown>
+          ${dropdown}
+          ${dropdown}
+          ${dropdown}
           </div>
           <div class="center-container">
-          <h5>Title goes here</h5>
+            ${title}
           </div>
           <div class="right-container">
-            <tds-button type="button" size="md" variant="ghost"><tds-icon slot="icon" name="truck" size="20"></tds-icon></tds-button>
-            <tds-dropdown style="width: 150px;" placeholder="Label" size="md"></tds-dropdown>
-            <tds-text-field placeholder="Search all content" size="md"><tds-icon slot="prefix" name="search" size="20"></tds-icon></tds-text-field>
-            <tds-button type="button" size="md" variant="ghost" text="Button text"></tds-button>
-            <tds-button type="button" size="md" variant="secondary" text="Button text"></tds-button>
-            <tds-button type="button" size="md" variant="primary" text="Button text"></tds-button>
-
+            ${iconButton}
+            ${dropdown}
+            ${textField}
+            ${buttons}
           </div>`;
 
   switch (configuration) {
     case 'Title on the left side': {
       toolbar = `<div class="left-container">
-          <h5>Title goes here</h5>
+            ${title}
           </div>
           <div class="right-container">
-            <tds-dropdown style="width: 150px;" placeholder="Label" size="md"></tds-dropdown>
-            <tds-dropdown style="width: 150px;" placeholder="Label" size="md"></tds-dropdown>
-            <tds-dropdown style="width: 150px;" placeholder="Label" size="md"></tds-dropdown>
-            <tds-button type="button" size="md" variant="ghost"><tds-icon slot="icon" name="truck" size="20"></tds-icon></tds-button>
-            <tds-dropdown style="width: 150px;" placeholder="Label" size="md"></tds-dropdown>
-            <tds-text-field placeholder="Search all content" size="md"><tds-icon slot="prefix" name="search" size="20"></tds-icon></tds-text-field>
-            <tds-button type="button" size="md" variant="ghost" text="Button text"></tds-button>
-            <tds-button type="button" size="md" variant="secondary" text="Button text"></tds-button>
-            <tds-button type="button" size="md" variant="primary" text="Button text"></tds-button>
-
+            ${dropdown}
+            ${dropdown}
+            ${dropdown}
+            ${dropdown}
+            ${iconButton}
+            ${textField}
+            ${buttons}
           </div>`;
 
       break;
     }
     case 'Title on the right side': {
-      console.log('Entrei no left');
       toolbar = `<div class="left-container">
-            <tds-button type="button" size="md" variant="ghost"><tds-icon slot="icon" name="truck" size="20"></tds-icon></tds-button>
-            <tds-dropdown style="width: 150px;" placeholder="Label" size="md"></tds-dropdown>
-            <tds-text-field placeholder="Search all content" size="md"><tds-icon slot="prefix" name="search" size="20"></tds-icon></tds-text-field>
-            <tds-button type="button" size="md" variant="ghost" text="Button text"></tds-button>
-            <tds-button type="button" size="md" variant="secondary" text="Button text"></tds-button>
-            <tds-button type="button" size="md" variant="primary" text="Button text"></tds-button>
-            <tds-dropdown style="width: 150px;" placeholder="Label" size="md"></tds-dropdown>
-            <tds-dropdown style="width: 150px;" placeholder="Label" size="md"></tds-dropdown>
-            <tds-dropdown style="width: 150px;" placeholder="Label" size="md"></tds-dropdown>
+            ${dropdown}
+            ${dropdown}
+            ${dropdown}
+            ${dropdown}
+            ${iconButton}
+            ${textField}
+            ${buttons}
           </div>
           <div class="right-container">
-            <h5>Title goes here</h5>
+            ${title}
           </div>`;
 
       break;
