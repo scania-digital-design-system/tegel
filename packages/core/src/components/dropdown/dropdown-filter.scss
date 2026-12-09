@@ -5,13 +5,14 @@
 
 :host {
   .filter {
+    @include input-border-default;
+
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: space-between;
     height: 100%;
     background-color: var(--tds-dropdown-bg);
-    @include input-border-default;
-
     padding-left: 16px;
 
     &.focus {

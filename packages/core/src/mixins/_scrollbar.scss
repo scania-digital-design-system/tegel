@@ -1,12 +1,4 @@
 @mixin tds-scrollbar($orientation: vertical) {
-  &:hover {
-    &::-webkit-scrollbar-thumb {
-      border: var(--tds-scrollbar-thumb-border-hover-width) solid transparent;
-      border-radius: var(--tds-scrollbar-hover-thumb-border-radius);
-      background-clip: padding-box;
-    }
-  }
-
   &::-webkit-scrollbar {
     @if $orientation == vertical {
       width: var(--tds-scrollbar-width);
@@ -24,6 +16,11 @@
     background: var(--tds-scrollbar-thumb-color);
     border: var(--tds-scrollbar-thumb-border-width) solid transparent;
     background-clip: padding-box;
+
+    &:hover {
+      border-width: var(--tds-scrollbar-thumb-border-hover-width);
+      border-radius: var(--tds-scrollbar-hover-thumb-border-radius);
+    }
   }
 
   &::-webkit-scrollbar-button {

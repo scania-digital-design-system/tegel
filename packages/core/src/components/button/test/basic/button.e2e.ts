@@ -53,4 +53,38 @@ test.describe.parallel(componentName, () => {
     const buttonHeight = await button.evaluate((style) => getComputedStyle(style).height);
     expect(buttonHeight).toBe('56px');
   });
+
+  test('forwards popup ARIA properties and focuses its native button', async ({ page }) => {
+    const host = page.locator('tds-button');
+    const button = page.getByRole('button');
+
+    await expect(button).not.toHaveAttribute('aria-expanded');
+
+    await host.evaluate(async (element: HTMLTdsButtonElement) => {
+      element.tdsAriaControls = 'filter-panel';
+      element.tdsAriaHasPopup = 'dialog';
+      element.tdsAriaExpanded = false;
+      await element.focusElement();
+    });
+
+    await expect(button).toHaveAttribute('aria-controls', 'filter-panel');
+    await expect(button).toHaveAttribute('aria-haspopup', 'dialog');
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(button).toBeFocused();
+
+    await host.evaluate((element: HTMLTdsButtonElement) => {
+      element.tdsAriaExpanded = true;
+    });
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+
+    await host.evaluate((element: HTMLTdsButtonElement) => {
+      element.tdsAriaHasPopup = 'true';
+    });
+    await expect(button).toHaveAttribute('aria-haspopup', 'true');
+
+    await host.evaluate((element: HTMLTdsButtonElement) => {
+      element.tdsAriaHasPopup = 'false';
+    });
+    await expect(button).toHaveAttribute('aria-haspopup', 'false');
+  });
 });

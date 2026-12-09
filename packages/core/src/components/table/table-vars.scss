@@ -49,6 +49,18 @@ tds-table {
   --tds-table-body-row-background-selected-hover: var(
     --component-table-background-cell-selected-hover
   );
+  --tds-table-filter-popover-color: var(
+    --tds-table-filter-variant-popover-color,
+    var(--component-popover-text-link-secondary-default)
+  );
+  --tds-table-filter-popover-background: var(
+    --tds-table-filter-variant-popover-background,
+    var(--component-popover-background-secondary)
+  );
+  --tds-table-filter-actions-background: var(
+    --tds-table-filter-variant-actions-background,
+    var(--component-popover-background-primary)
+  );
 
   /* Table input */
   --tds-table-input-placeholder-text-color: var(--component-table-text-placeholder-default);
@@ -74,6 +86,9 @@ tds-table {
   --tds-table-variant-body-row-background-hover: var(
     --component-table-background-cell-primary-hover
   );
+  --tds-table-filter-variant-popover-color: var(--component-popover-text-link-secondary-default);
+  --tds-table-filter-variant-popover-background: var(--component-popover-background-secondary);
+  --tds-table-filter-variant-actions-background: var(--component-popover-background-primary);
 }
 
 .tds-mode-variant-secondary {
@@ -85,4 +100,7 @@ tds-table {
   --tds-table-variant-body-row-background-hover: var(
     --component-table-background-cell-secondary-hover
   );
+  --tds-table-filter-variant-popover-color: var(--component-popover-text-link-primary-default);
+  --tds-table-filter-variant-popover-background: var(--component-popover-background-primary);
+  --tds-table-filter-variant-actions-background: var(--component-popover-background-secondary);
 }
