@@ -1,8 +1,10 @@
 @use '../../mixins/box-sizing' as *;
 @use '../../mixins/z-index' as *;
+@use '../../../../../typography/mixins/type-styles' as *;
 
 .tds-popover-canvas {
   @include tds-box-sizing;
+  @include type-system-body-01;
 
   display: inline-block;
   color: var(--tds-popover-canvas-color);
