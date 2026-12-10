@@ -24,7 +24,7 @@
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
-    "@scania/tegel": "workspace:*",
+    "@scania/tegel": "file:../../core-tarball/scania-tegel-1.68.3.tgz",
     "rxjs": "~7.8.0",
     "tslib": "^2.9.1"
   },
