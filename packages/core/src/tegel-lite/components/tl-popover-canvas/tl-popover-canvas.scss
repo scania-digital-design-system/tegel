@@ -19,7 +19,9 @@
   &--animation-fade {
     opacity: 0;
     transform: translateY(4px);
-    transition: opacity 120ms ease-out, transform 120ms ease-out;
+    transition:
+      opacity 120ms ease-out,
+      transform 120ms ease-out;
   }
 
   &--visible.tl-popover-canvas--animation-fade {
@@ -29,7 +31,7 @@
 }
 
 .tl-popover-canvas__content {
-  @include body-01;
+  @include type-system-body-01;
 
   padding: 16px;
 }
