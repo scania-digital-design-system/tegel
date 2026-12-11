@@ -1,0 +1,22 @@
+@use '../../../../../../tokens/scss/component/modal';
+@use '../../../../../../tokens/scss/component/overlay';
+@use '../../../../../../tokens/scss/component/shadow';
+
+.tl-side-panel__aside-wrapper,
+.tl-side-panel__dialog-wrapper,
+.tl-side-panel {
+  --side-panel-overlay-background: color-mix(
+    in srgb,
+    var(--component-overlay-background-default) calc(var(--component-overlay-opacity-default) * 1%),
+    transparent
+  );
+  --side-panel-background: var(--component-modal-background-default);
+  --side-panel-collapse-button-hover: var(--color-background-layer-01);
+  --side-panel-header-text-color: var(--component-modal-text-title-default);
+  --side-panel-body-text-color: var(--component-modal-text-body-default);
+  --side-panel-subheader-text-color: var(--color-text-defined);
+  --side-panel-icon-color: var(--component-modal-icon-dismiss-default);
+  --side-panel-box-shadow:
+    0 3px 3px 0 var(--component-shadow-default, rgb(0, 0, 0, 0.15)),
+    0 -1px 1px 0 var(--component-shadow-base-modifier, rgb(0, 0, 0, 0.1));
+}

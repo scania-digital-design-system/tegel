@@ -4,6 +4,7 @@
 @use './tl-table-vars' as *;
 @use '../../../../../../typography/mixins/type-styles' as *;
 @use 'footer' as *;
+@use 'tl-table-filter' as *;
 
 // Mixin for text alignment modifiers
 @mixin text-align-modifiers($prefix) {
@@ -171,6 +172,16 @@
     background-color: var(--table-header);
     border-bottom: 1px solid var(--table-divider);
   }
+}
+
+.tl-table__empty-state-row {
+  display: table-row;
+}
+
+.tl-table__empty-state-cell {
+  padding: var(--unit-16);
+  background-color: var(--color-background-base);
+  border: 1px solid var(--table-divider);
 }
 
 .tl-table__header-cell {

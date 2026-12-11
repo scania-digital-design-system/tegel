@@ -37,11 +37,13 @@
  - [tds-side-menu-close-button](../side-menu/side-menu-close-button)
  - [tds-side-menu-collapse-button](../side-menu/side-menu-collapse-button)
  - [tds-side-menu-dropdown](../side-menu/side-menu-dropdown)
+ - [tds-side-panel](../side-panel)
  - [tds-slider](../slider)
  - [tds-step](../stepper/step)
  - [tds-table-body-input-wrapper](../table/table-body-input-wrapper)
  - [tds-table-body-row-expandable](../table/table-body-row-expandable)
  - [tds-table-footer](../table/table-footer)
+ - tds-table-header-filter
  - [tds-table-header-input-wrapper](../table/table-header-input-wrapper)
  - [tds-table-toolbar](../table/table-toolbar)
  - [tds-text-field](../text-field)
@@ -70,11 +72,13 @@ graph TD;
   tds-side-menu-close-button --> tds-icon
   tds-side-menu-collapse-button --> tds-icon
   tds-side-menu-dropdown --> tds-icon
+  tds-side-panel --> tds-icon
   tds-slider --> tds-icon
   tds-step --> tds-icon
   tds-table-body-input-wrapper --> tds-icon
   tds-table-body-row-expandable --> tds-icon
   tds-table-footer --> tds-icon
+  tds-table-header-filter --> tds-icon
   tds-table-header-input-wrapper --> tds-icon
   tds-table-toolbar --> tds-icon
   tds-text-field --> tds-icon

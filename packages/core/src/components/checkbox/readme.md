@@ -67,6 +67,7 @@ Type: `Promise<{ checkboxId: string; checked: boolean; }>`
  - [tds-table-body-row](../table/table-body-row)
  - [tds-table-body-row-expandable](../table/table-body-row-expandable)
  - [tds-table-header](../table/table-header)
+ - tds-table-header-filter
 
 ### Graph
 ```mermaid
@@ -75,6 +76,7 @@ graph TD;
   tds-table-body-row --> tds-checkbox
   tds-table-body-row-expandable --> tds-checkbox
   tds-table-header --> tds-checkbox
+  tds-table-header-filter --> tds-checkbox
   style tds-checkbox fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
