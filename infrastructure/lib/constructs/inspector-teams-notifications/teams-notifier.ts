@@ -31,7 +31,7 @@ export class TeamsNotifier extends lambdaNode.NodejsFunction {
       functionName,
       role,
       runtime: lambda.Runtime.NODEJS_24_X,
-      entry: fileURLToPath(new URL('../../../lambda/teams-notifier/index.ts', import.meta.url)),
+      entry: fileURLToPath(new URL('./lambdas/teams-notifier/index.ts', import.meta.url)),
       handler: 'handler',
       timeout: cdk.Duration.seconds(15),
       memorySize: 128,

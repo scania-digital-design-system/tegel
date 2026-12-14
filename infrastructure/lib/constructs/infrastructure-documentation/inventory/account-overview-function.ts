@@ -23,7 +23,7 @@ export class AccountOverviewFunction extends lambdaNode.NodejsFunction {
       functionName,
       role,
       runtime: lambda.Runtime.NODEJS_24_X,
-      entry: fileURLToPath(new URL('../../../lambda/account-overview/index.ts', import.meta.url)),
+      entry: fileURLToPath(new URL('./lambdas/account-overview/index.ts', import.meta.url)),
       handler: 'handler',
       timeout: cdk.Duration.seconds(10),
       memorySize: 128,
