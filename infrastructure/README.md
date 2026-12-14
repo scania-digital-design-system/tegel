@@ -17,12 +17,12 @@ With more than one stack, always name the stack to `pnpm run synth`, `diff` and 
 
 ## Infrastructure inventory dashboard
 
-`InfrastructureInventoryStack` instantiates the `InfrastructureInventoryDashboard` construct (`lib/constructs/infrastructure-inventory-dashboard/`), which owns:
+`InfrastructureInventoryStack` instantiates the `InfrastructureInventory` construct (`lib/constructs/infrastructure-inventory/`), which owns:
 
 - a CloudWatch dashboard named `infrastructure-inventory` with a Markdown heading widget and an **Account overview** custom widget. CloudWatch dashboards are account-wide and can be opened from any console Region, so deploy this stack **once** (to a single Region) rather than per Region; deploying it again in another Region would fight over the same dashboard name. Widgets that show regional data must set their own Region.
 - a Node.js Lambda function (`account-overview-function.ts` is the CDK construct, `lambda/account-overview/index.ts` the runtime code) that the custom widget invokes. It returns an HTML table with the account ID (from the deployment account) and the account name, read with the AWS Account Management `GetAccountInformation` API. Its role is limited to `account:GetAccountInformation` on the account's own ARN. If the call fails, the widget still shows the ID and marks the name as unavailable.
 
-Custom widgets invoke the function with the **viewer's** credentials, so anyone opening the dashboard needs `lambda:InvokeFunction` on `infrastructure-inventory-account-overview`, besides CloudWatch dashboard read access. The dashboard is not shared publicly.
+Custom widgets invoke the function with the **viewer's** credentials, so anyone opening the dashboard needs `lambda:InvokeFunction` on `infra-inventory-account-overview`, besides CloudWatch dashboard read access. The dashboard is not shared publicly.
 
 ## Prerequisites
 

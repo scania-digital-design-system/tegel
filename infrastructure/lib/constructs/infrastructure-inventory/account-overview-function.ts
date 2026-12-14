@@ -8,13 +8,11 @@ import { fileURLToPath } from 'node:url';
 
 /** Lambda function that returns the HTML for the account overview custom widget. */
 export class AccountOverviewFunction extends lambdaNode.NodejsFunction {
-  constructor(scope: Construct, id: string) {
+  constructor(scope: Construct, id: string, props: { namePrefix: string }) {
     const stack = cdk.Stack.of(scope);
-    const functionName = 'infrastructure-inventory-account-overview';
+    const functionName = `${props.namePrefix}-account-overview`;
 
-    // IAM role names are account-wide, so the Region keeps multi-Region deployments from colliding.
     const role = new iam.Role(scope, `${id}Role`, {
-      roleName: `${functionName}-${stack.region}-role`,
       assumedBy: new iam.ServicePrincipal('lambda.amazonaws.com'),
       managedPolicies: [
         iam.ManagedPolicy.fromAwsManagedPolicyName('service-role/AWSLambdaBasicExecutionRole'),
