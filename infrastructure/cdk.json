@@ -1,5 +1,5 @@
 {
-  "app": "pnpm build && pnpm exec tsx bin/app.ts",
+  "app": "pnpm run build && pnpm exec tsx bin/app.ts",
   "output": "cdk.out",
   "context": {
     "@aws-cdk/core:defaultCrossStackReferences": "strong"

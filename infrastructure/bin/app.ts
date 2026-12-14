@@ -11,4 +11,5 @@ if (!region) {
 
 new SecurityNotificationsStack(app, 'SecurityNotificationsStack', {
   env: { account: process.env.CDK_DEFAULT_ACCOUNT, region },
+  synthesizer: new cdk.CliCredentialsStackSynthesizer(),
 });

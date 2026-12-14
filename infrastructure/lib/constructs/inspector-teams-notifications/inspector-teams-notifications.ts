@@ -23,6 +23,8 @@ export class InspectorTeamsNotifications extends Construct {
     this.notifier = new TeamsNotifier(this, 'TeamsNotifier', { webhookSecret: this.webhookSecret });
 
     new events.Rule(this, 'InspectorHighCriticalFindings', {
+      // Disabled until the Teams workflow URL is stored in the secret; set to true to start notifying.
+      enabled: false,
       description: 'Sends HIGH and CRITICAL Amazon Inspector finding events to Microsoft Teams',
       eventPattern: {
         source: ['aws.inspector2'],

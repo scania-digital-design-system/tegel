@@ -9,50 +9,134 @@ AWS CDK app (TypeScript) with a single `SecurityNotificationsStack` deployed to 
 ## Prerequisites
 
 - Amazon Inspector is active in the target Region.
-- The target account/Region is bootstrapped (`pnpm exec cdk bootstrap aws://<account>/<region>`) and you have credentials to deploy.
+- Node.js, [pnpm](https://pnpm.io) and the [AWS CLI v2](https://aws.amazon.com/cli/) are installed.
+- An AWS SSO profile for the `Administrator` role in the target account (see [Configure the SSO profile](#1-configure-the-sso-profile)).
+- The target account/Region is bootstrapped as described in [Bootstrap](#3-bootstrap-the-account-and-region).
 - A Teams workflow using the **When a Teams webhook request is received** trigger (set to "Anyone") that posts the card to your channel. Give the workflow a co-owner so it does not become orphaned. Teams connector-based webhooks are retired.
 - The workflow URL is a bearer credential: never commit it or paste it into logs.
 
-## Usage
+## Deployment
+
+The app deploys with the **identity you are signed in as** (`CliCredentialsStackSynthesizer` in `bin/app.ts`), not through the CDK bootstrap deployment roles. The `AdministratorAccess` managed policy that a default `cdk bootstrap` attaches to the CloudFormation execution role is blocked in the AWS organisation, so the role is bootstrapped with the deny-all `AWSDenyAll` policy instead. It has no permissions, so deployments only succeed with your CLI credentials. Never use `AdministratorAccess`, `PowerUserAccess` or wildcard IAM actions as a workaround for a permissions error.
+
+The account comes from your credentials (`CDK_DEFAULT_ACCOUNT`) and the Region from `AWS_REGION` or `-c region=<region>`. Use `eu-west-1` for global (`aws` partition) accounts and `cn-north-1` for China (`aws-cn`) accounts. The examples below use placeholders.
+
+Each terminal is a separate process, so export the profile and Region in the session you deploy from.
+
+### 1. Configure the SSO profile
+
+Skip this step if `aws configure list-profiles` already lists a working profile for the target account.
+
+```bash
+aws configure sso
+```
+
+Use these answers:
+
+| Prompt                   | Value                                            |
+| ------------------------ | ------------------------------------------------ |
+| SSO session name         | `Scania`                                         |
+| SSO start URL            | `https://scania.awsapps.com/start/`              |
+| SSO region               | `eu-west-1`                                      |
+| SSO registration scopes  | `sso:account:access` (default)                   |
+| Account                  | `<account>`                                      |
+| Role                     | `Administrator`                                  |
+| CLI default Region       | `<region>`                                       |
+| CLI default output       | `json`                                           |
+| CLI profile name         | `<profile>`                                      |
+
+Sign-in opens a browser (including MFA). If the `Administrator` role is not offered for the account, stop and request access; do not substitute another role or account. Never create IAM users or long-lived access keys, and never write credentials to files other than the AWS CLI config.
+
+### 2. Sign in and verify the target
 
 ```bash
 cd infrastructure
-pnpm install
+pnpm install --frozen-lockfile
+
+export AWS_PROFILE=<profile>
 export AWS_REGION=<region>
 
-pnpm exec cdk diff
-pnpm exec cdk deploy
+aws sso login --profile <profile>   # when the session has expired
+aws sts get-caller-identity
 ```
 
-On PowerShell, set the Region with `$env:AWS_REGION='<region>'`. The Region can alternatively be passed as CDK context: `-c region=...`.
+Confirm that the returned account is the intended one and the role is the `Administrator` SSO role before running anything else. Unset `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_SESSION_TOKEN` if they are set, as they override the profile. Also check `pnpm exec cdk --version` against the `aws-cdk-lib` version in `package.json` and resolve any major mismatch.
 
-After the first deploy the secret holds a placeholder. Open it (ARN in the `TeamsWebhookSecretArn` output) in the AWS Secrets Manager console, choose **Retrieve secret value** > **Edit**, and store the Teams workflow URL as **Plaintext** (the plain HTTPS URL). The notifier fails until the placeholder is replaced. Later deploys leave the value untouched. To rotate it, edit the secret; warm Lambda environments cache the URL until recycled.
+### 3. Bootstrap the account and Region
+
+Skip this step if the environment is already bootstrapped. Check first:
+
+```bash
+aws cloudformation describe-stacks --stack-name CDKToolkit
+```
+
+- **Stack does not exist:** bootstrap with an explicit deny-all execution policy. Do not run plain `cdk bootstrap`.
+
+  ```bash
+  pnpm exec cdk bootstrap aws://<account>/<region> \
+    --cloudformation-execution-policies arn:aws:iam::aws:policy/AWSDenyAll
+  ```
+
+- **Stack exists:** it can be shared with other CDK apps in the account. Review its parameters and get approval from its owners before updating it, and never switch the execution policy to a broader one such as `AdministratorAccess` or `PowerUserAccess`.
+- **Stack is in `ROLLBACK_COMPLETE`:** a previous bootstrap failed (typically the organisation blocking the default `AdministratorAccess` policy) and CloudFormation cannot update it. Inspect the failure events, then get explicit approval before removing the failed stack and bootstrapping again with the command above.
+
+Never delete a healthy `CDKToolkit` stack or its S3 bucket, ECR repository or SSM parameters: it breaks all CDK deployments in that account and Region.
+
+### 4. Build, preview and deploy
+
+```bash
+pnpm run build
+pnpm run typecheck
+pnpm run synth
+pnpm run diff
+pnpm run deploy -- --require-approval any-change
+```
+
+Review the `diff` output (IAM changes, security group changes, public-facing resources, replacements and deletions) before deploying. `cdk diff` can create a temporary read-only CloudFormation change set. Deploy only once the diff has been approved. If any command fails, read the full error and fix the cause rather than retrying with a different role or broader permissions. The stack outputs, including `TeamsWebhookSecretArn`, are printed when the deploy finishes.
+
+If `SecurityNotificationsStack` already exists, check that it has no attached CloudFormation service role (`aws cloudformation describe-stacks --stack-name SecurityNotificationsStack --query "Stacks[0].RoleARN"`). A service role cannot be removed from a stack and takes precedence over your CLI credentials.
+
+### 5. Configure and enable notifications
+
+The EventBridge rule is deployed **disabled** (`enabled: false` in `inspector-teams-notifications.ts`), so no findings are sent until the Teams workflow is configured. Events emitted while it is disabled are not backfilled.
+
+After the first deploy the secret holds a generated placeholder. Open it (ARN in the `TeamsWebhookSecretArn` output) in the AWS Secrets Manager console, choose **Retrieve secret value** > **Edit**, and store the Teams workflow URL as **Plaintext** (the plain HTTPS URL). The notifier fails until the placeholder is replaced. Later deploys leave the value untouched. To rotate it, edit the secret; warm Lambda environments cache the URL until recycled.
+
+Once the secret holds the workflow URL, remove the `enabled: false` line (or set it to `true`) and run `pnpm run diff` and `pnpm run deploy` again.
 
 ### Migrating from the previous two-stack layout
 
-`SecurityNotificationsStack` replaces `InspectorTeamsSecretStack` and `InspectorTeamsStack`. CloudFormation cannot move resources between stacks, so deploying the new stack creates a new secret (with a new placeholder), Lambda, log group and rule. To keep the existing secret value:
+`SecurityNotificationsStack` replaces `InspectorTeamsSecretStack` and `InspectorTeamsStack`. CloudFormation cannot move resources between stacks, so deploying the new stack creates a new secret (with a new placeholder), Lambda, log group and rule. If the old stacks hold a webhook URL you want to keep, copy it from the old secret into the new one before anything is removed. The old secret used `DESTROY` with no recovery window, so removing the old secret stack without first retaining or copying the URL permanently deletes it. Removing the old stacks is destructive: get explicit approval and do not remove them as part of a routine deployment.
 
-1. In the old code, set the secret's removal policy to `RETAIN` and deploy `InspectorTeamsSecretStack` (`InspectorTeamsStack` must stay deployed or be destroyed first, since it references the secret).
-2. Destroy both old stacks. The secret is retained; everything else is deleted.
-3. Copy the URL from the retained secret into the new secret, then delete the old secret. (Alternatively adopt it with `cdk import`.)
+### Removing the deployment
 
-The old secret used `DESTROY` with no recovery window, so destroying the old secret stack without step 1 permanently deletes the URL.
-
-### Remove everything
-
-```bash
-pnpm exec cdk destroy SecurityNotificationsStack
-```
-
-The secret is retained and must be deleted manually in Secrets Manager if no longer needed.
+Deleting stacks or bootstrap resources is destructive and is not part of the normal workflow. Stop and get explicit approval from the stack owner first. The secret uses a `RETAIN` removal policy, so it must be deleted manually in Secrets Manager if no longer needed. Never delete the shared `CDKToolkit` bootstrap stack.
 
 The `cdk.out` directory is generated and git-ignored.
 
+## Ownership and guardrails
+
+The team owns the full lifecycle of what this stack creates, including monitoring the function and keeping its dependencies patched.
+
+- Apply least privilege to every IAM role the stack creates; use `grant*()` methods rather than broad policies.
+- Keep secrets in AWS Secrets Manager or SSM Parameter Store, never in code or CI/CD variables.
+- Tag all resources for cost allocation and ownership. The stack does not apply tags yet; add them (for example with `cdk.Tags.of(app)`) when changing it.
+- CI/CD, if added, must deploy with a federated deploy role (Service Catalog product `gov-team-account-federated-deploy-role`) assumed through OIDC.
+- Suggested follow-ups: separate dev/test/prod stages, automated tests in a pipeline, CloudWatch alarms, and dependency vulnerability scanning via the internal container/package registry.
+
 ## Development
 
-```bash
-pnpm typecheck    # tsc --noEmit
-```
+| Script               | Purpose                                                                                                                              |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm run build`     | Compile TypeScript (`tsc`); also run by `cdk.json` before each synth                                                                 |
+| `pnpm run typecheck` | Type-check without emitting (`tsc --noEmit`)                                                                                         |
+| `pnpm run watch`     | Compile in watch mode                                                                                                                |
+| `pnpm run synth`     | Synthesize the CloudFormation template (`cdk synth`)                                                                                 |
+| `pnpm run diff`      | Compare against the deployed stack (`cdk diff`)                                                                                      |
+| `pnpm run deploy`    | Deploy the stack to AWS (`cdk deploy`); changes a real account. Use `run`: plain `pnpm deploy` is a different, built-in pnpm command |
+| `pnpm run cdk`       | Run any other CDK CLI command                                                                                                        |
+
+The package has no automated test suite.
 
 ## Failure handling
 
