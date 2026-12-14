@@ -1,0 +1,20 @@
+{
+  "app": "pnpm build && pnpm exec tsx bin/app.ts",
+  "output": "cdk.out",
+  "context": {
+    "@aws-cdk/core:defaultCrossStackReferences": "strong"
+  },
+  "watch": {
+    "include": ["**"],
+    "exclude": [
+      "README.md",
+      "cdk*.json",
+      "**/*.d.ts",
+      "**/*.js",
+      "tsconfig.json",
+      "package*.json",
+      "node_modules",
+      "test"
+    ]
+  }
+}
