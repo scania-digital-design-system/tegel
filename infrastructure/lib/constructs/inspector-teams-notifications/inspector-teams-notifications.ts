@@ -16,6 +16,7 @@ export class InspectorTeamsNotifications extends Construct {
     // Created with a generated placeholder. The real URL is set manually in Secrets Manager;
     // CDK never manages the secret value after creation, so deployments do not overwrite it.
     this.webhookSecret = new secretsmanager.Secret(this, 'TeamsWebhookSecret', {
+      secretName: 'inspector-teams-webhook',
       description: 'Microsoft Teams workflow webhook URL used by the Inspector notifier',
       removalPolicy: cdk.RemovalPolicy.RETAIN,
     });
@@ -23,6 +24,7 @@ export class InspectorTeamsNotifications extends Construct {
     this.notifier = new TeamsNotifier(this, 'TeamsNotifier', { webhookSecret: this.webhookSecret });
 
     new events.Rule(this, 'InspectorHighCriticalFindings', {
+      ruleName: 'inspector-high-critical-findings',
       // Disabled until the Teams workflow URL is stored in the secret; set to true to start notifying.
       enabled: false,
       description: 'Sends HIGH and CRITICAL Amazon Inspector finding events to Microsoft Teams',
