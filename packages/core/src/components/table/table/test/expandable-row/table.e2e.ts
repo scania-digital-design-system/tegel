@@ -44,4 +44,17 @@ test.describe.parallel(componentName, () => {
     );
     await expect(expandButtons).toHaveCount(3);
   });
+
+  test('expand button stays inside its cell on narrow screens', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    const button = page
+      .locator('tds-table-body-row-expandable button.tds-table__expand-control')
+      .first();
+    const { buttonRight, cellRight } = await button.evaluate((element) => ({
+      buttonRight: element.getBoundingClientRect().right,
+      cellRight: element.closest('td')!.getBoundingClientRect().right,
+    }));
+
+    expect(buttonRight).toBeLessThanOrEqual(cellRight);
+  });
 });
