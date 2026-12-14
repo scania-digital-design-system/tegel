@@ -1,14 +1,32 @@
-# Inspector findings to Microsoft Teams
+# Tegel AWS infrastructure
 
-AWS CDK app (TypeScript) with a single `SecurityNotificationsStack` deployed to the Region you supply. It instantiates the `InspectorTeamsNotifications` construct (`lib/constructs/inspector-teams-notifications/`), which owns:
+AWS CDK app (TypeScript) with two independent stacks, each deployed to the Region you supply:
+
+- `SecurityNotificationsStack`: sends Amazon Inspector findings to Microsoft Teams.
+- `InfrastructureInventoryStack`: a CloudWatch dashboard for infrastructure inventory (see [Infrastructure inventory dashboard](#infrastructure-inventory-dashboard)).
+
+With more than one stack, always name the stack to `pnpm run synth`, `diff` and `deploy` (for example `pnpm run diff -- SecurityNotificationsStack`), otherwise the CDK CLI asks for a stack or `--all`.
+
+## Inspector findings to Microsoft Teams
+
+`SecurityNotificationsStack` instantiates the `InspectorTeamsNotifications` construct (`lib/constructs/inspector-teams-notifications/`), which owns:
 
 - a Secrets Manager secret (generated placeholder value, `RETAIN` removal policy) that holds the Teams workflow URL. The value is managed manually in AWS and CDK never overwrites it.
 - a Node.js Lambda function (`teams-notifier.ts` is the CDK construct, `lambda/teams-notifier/index.ts` the runtime code, bundled with esbuild) that reads the webhook URL from the secret and posts a card with only the severity and a link to the finding.
 - an EventBridge rule on the default bus matching `HIGH` and `CRITICAL` Amazon Inspector finding events, targeting the function.
 
+## Infrastructure inventory dashboard
+
+`InfrastructureInventoryStack` instantiates the `InfrastructureInventoryDashboard` construct (`lib/constructs/infrastructure-inventory-dashboard/`), which owns:
+
+- a CloudWatch dashboard named `infrastructure-inventory` with a Markdown heading widget and an **Account overview** custom widget. CloudWatch dashboards are account-wide and can be opened from any console Region, so deploy this stack **once** (to a single Region) rather than per Region; deploying it again in another Region would fight over the same dashboard name. Widgets that show regional data must set their own Region.
+- a Node.js Lambda function (`account-overview-function.ts` is the CDK construct, `lambda/account-overview/index.ts` the runtime code) that the custom widget invokes. It returns an HTML table with the account ID (from the deployment account) and the account name, read with the AWS Account Management `GetAccountInformation` API. Its role is limited to `account:GetAccountInformation` on the account's own ARN. If the call fails, the widget still shows the ID and marks the name as unavailable.
+
+Custom widgets invoke the function with the **viewer's** credentials, so anyone opening the dashboard needs `lambda:InvokeFunction` on `infrastructure-inventory-account-overview`, besides CloudWatch dashboard read access. The dashboard is not shared publicly.
+
 ## Prerequisites
 
-- Amazon Inspector is active in the target Region.
+- Amazon Inspector is active in the target Region (Inspector notifications only).
 - Node.js, [pnpm](https://pnpm.io) and the [AWS CLI v2](https://aws.amazon.com/cli/) are installed.
 - An AWS SSO profile for the `Administrator` role in the target account (see [Configure the SSO profile](#1-configure-the-sso-profile)).
 - The target account/Region is bootstrapped as described in [Bootstrap](#3-bootstrap-the-account-and-region).

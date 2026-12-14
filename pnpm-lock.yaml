@@ -392,6 +392,9 @@ importers:
         specifier: ^10.8.1
         version: 10.8.1
     devDependencies:
+      '@aws-sdk/client-account':
+        specifier: ^3.1189.0
+        version: 3.1189.0
       '@aws-sdk/client-secrets-manager':
         specifier: ^3.0.0
         version: 3.1188.0
@@ -785,6 +788,10 @@ packages:
     bundledDependencies:
       - jsonschema
       - semver
+
+  '@aws-sdk/client-account@3.1189.0':
+    resolution: {integrity: sha512-Ectf3amGAP4hX+gTvpzDnSJUUi1XtR/2ULH8g1kHc4W3vZT8e/qEB/9rXSX4PBkovgM9zbAjeX/I1DbEWOQCdg==}
+    engines: {node: '>=20.0.0'}
 
   '@aws-sdk/client-secrets-manager@3.1188.0':
     resolution: {integrity: sha512-FyEQC7aisxroDo0+KtpSkL+NS7nKZEQSuyobd+pMPN4QfN+EahQM3hb5NyXQUCJJqW7Ijxa6Du6dufzLXDzc0Q==}
@@ -6518,6 +6525,17 @@ snapshots:
   '@aws-cdk/asset-node-proxy-agent-v6@2.1.3': {}
 
   '@aws-cdk/cloud-assembly-schema@55.7.0': {}
+
+  '@aws-sdk/client-account@3.1189.0':
+    dependencies:
+      '@aws-sdk/core': 3.981.4
+      '@aws-sdk/credential-provider-node': 3.972.102
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.42.0
+      '@smithy/fetch-http-handler': 5.8.1
+      '@smithy/node-http-handler': 4.14.2
+      '@smithy/types': 4.21.0
+      tslib: 2.9.1
 
   '@aws-sdk/client-secrets-manager@3.1188.0':
     dependencies:
