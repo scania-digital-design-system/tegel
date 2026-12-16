@@ -98,10 +98,11 @@ const ModalTemplate = ({ actionsPosition, size, headerText, bodyContent, showMod
       "@scania/tegel-lite/tl-button.css"
       "@scania/tegel-lite/tl-icon.css"
     -->
+
     <div class="demo-wrapper">
       <div class="tl-modal ${showClass} tl-modal--${sizeClass} ${actionsClass}">
         <div class="tl-modal__header">
-          <h2 class="tl-modal__title">${headerText}</>
+          <h2 class="tl-modal__title">${headerText}</h2>
           ${
             closable
               ? `
@@ -112,19 +113,19 @@ const ModalTemplate = ({ actionsPosition, size, headerText, bodyContent, showMod
           `
               : ''
           }
-        </>
+        </div>
         <div class="tl-modal__body">
           ${bodyContent}
-        </>
+        </div>
         <div class="tl-modal__actions">
-          <button class="tl-button tl-button--sm tl-button--primary">Button Text</>
-          <button class="tl-button tl-button--sm tl-button--secondary">Button Text</>
-        </>
-      </>
-    </>
-
+          <button class="tl-button tl-button--sm tl-button--primary">Button Text</button>
+          <button class="tl-button tl-button--sm tl-button--secondary">Button Text</button>
+        </div>
+      </div>
+    </div>
     <!-- Overlay -->
-    <div class="tl-modal__overlay ${showClass}"></>
+    <div class="tl-modal__overlay ${showClass}"></div>
+
 
     <!-- Demo wrapper styles -->
     <style>
