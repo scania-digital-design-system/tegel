@@ -1,4 +1,4 @@
-import { Component, Element, h, Host, Listen, Prop, State } from '@stencil/core';
+import { Component, Element, h, Host, Listen, Method, Prop, State } from '@stencil/core';
 import hasSlot from '../../utils/hasSlot';
 
 /**
@@ -41,6 +41,16 @@ export class TdsButton {
   /** The value to be used for the aria-label attribute if onlyIcon is set to true */
   @Prop({ reflect: true }) tdsAriaLabel?: string;
 
+  /** Identifies the element controlled by the button. */
+  @Prop({ reflect: true }) tdsAriaControls?: string;
+
+  /** Indicates whether the controlled element is expanded. */
+  @Prop({ reflect: true }) tdsAriaExpanded?: boolean;
+
+  /** Indicates the type of popup opened by the button. */
+  @Prop({ reflect: true }) tdsAriaHasPopup?:
+    'false' | 'true' | 'menu' | 'listbox' | 'tree' | 'grid' | 'dialog';
+
   /** The name attribute allows for different ways of accessing the button element */
   @Prop({ reflect: true }) name?: string;
 
@@ -48,6 +58,12 @@ export class TdsButton {
   @Prop({ reflect: true }) value?: string;
 
   @State() onlyIcon: boolean = false;
+
+  /** Focuses the native button. */
+  @Method()
+  async focusElement() {
+    this.host.querySelector('button')?.focus();
+  }
 
   @Listen('keydown')
   handleKeyDown(event: KeyboardEvent) {
@@ -85,6 +101,11 @@ export class TdsButton {
           name={this.name ? this.name : undefined}
           value={this.value ? this.value : undefined}
           disabled={this.disabled}
+          aria-controls={this.tdsAriaControls}
+          aria-expanded={
+            this.tdsAriaExpanded !== undefined ? String(this.tdsAriaExpanded) : undefined
+          }
+          aria-haspopup={this.tdsAriaHasPopup}
           class={{
             'primary': this.variant === 'primary',
             'secondary': this.variant === 'secondary',

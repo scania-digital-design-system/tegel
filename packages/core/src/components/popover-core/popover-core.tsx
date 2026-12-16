@@ -31,6 +31,9 @@ export class TdsPopoverCore {
   /** Element that will trigger the pop-over (takes priority over selector) */
   @Prop() referenceEl?: HTMLElement | null;
 
+  /** Unique ID for the positioned popover element. */
+  @Prop({ reflect: true }) popoverId: string = `tds-popover-core-${generateUniqueId()}`;
+
   /** Decides if the component should be visible from the start. */
   @Prop({ reflect: true }) defaultShow: boolean = false;
 
@@ -70,8 +73,6 @@ export class TdsPopoverCore {
   @Method() async close() {
     this.setIsShown(false);
   }
-
-  private uuid: string = generateUniqueId();
 
   private renderedShowValue: boolean = false;
 
@@ -117,8 +118,7 @@ export class TdsPopoverCore {
   @Listen('internalTdsShow', { target: 'window' })
   onTdsShow(event: Event) {
     if (this.show === null) {
-      const target = event.target as HTMLElement;
-      if (target.id !== `tds-popover-core-${this.uuid}`) {
+      if (event.target !== this.host) {
         this.setIsShown(false);
       }
     }
@@ -389,11 +389,7 @@ export class TdsPopoverCore {
     const classList = generateClassList(classes);
 
     return (
-      <Host
-        role={this.host.getAttribute('role')}
-        class={classList}
-        id={`tds-popover-core-${this.uuid}`}
-      >
+      <Host role={this.host.getAttribute('role')} class={classList} id={this.popoverId}>
         <slot></slot>
       </Host>
     );

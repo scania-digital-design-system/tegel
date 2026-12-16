@@ -1,4 +1,14 @@
-import { Component, Host, h, Prop, Element, Method, State } from '@stencil/core';
+import {
+  Component,
+  Host,
+  h,
+  Prop,
+  Element,
+  Method,
+  State,
+  Event,
+  EventEmitter,
+} from '@stencil/core';
 import type { Placement } from '@popperjs/core';
 import { Attributes } from '../../types/Attributes';
 import inheritAttributes from '../../utils/inheritAttributes';
@@ -20,6 +30,12 @@ export class TdsPopoverCanvas {
 
   /** Element that will trigger the Popover (takes priority over selector) */
   @Prop() referenceEl?: HTMLElement | null;
+
+  /** Accessible name for the dialog. */
+  @Prop({ reflect: true }) tdsAriaLabel?: string;
+
+  /** Unique ID for the dialog, for use by a trigger's aria-controls. */
+  @Prop({ reflect: true }) popoverId?: string;
 
   /** Decides if the component should be visible from the start. */
   @Prop({ reflect: true }) defaultShow: boolean = false;
@@ -58,6 +74,12 @@ export class TdsPopoverCanvas {
 
   @State() childRef?: HTMLTdsPopoverCoreElement;
 
+  /** Emitted when an open popover closes, including via Escape or the close method. */
+  @Event({ eventName: 'tdsClose', composed: true, cancelable: false, bubbles: true })
+  tdsClose!: EventEmitter<void>;
+
+  private isPopoverOpen: boolean = false;
+
   inheritedAttributes: Attributes = {};
 
   componentWillLoad() {
@@ -73,6 +95,19 @@ export class TdsPopoverCanvas {
       >
         <tds-popover-core
           role={this.tdsAlertDialog}
+          aria-label={this.tdsAriaLabel}
+          popoverId={this.popoverId}
+          onInternalTdsShow={(event) => {
+            if (event.target === this.childRef) {
+              this.isPopoverOpen = true;
+            }
+          }}
+          onInternalTdsClose={() => {
+            if (this.isPopoverOpen) {
+              this.isPopoverOpen = false;
+              this.tdsClose.emit();
+            }
+          }}
           {...this.inheritedAttributes}
           class={{
             'tds-popover-canvas': true,

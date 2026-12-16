@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="scania">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Table - Inline column filtering</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../../../../../../dist/tegel/tegel.css" />
+    <script type="module">
+      import { defineCustomElements } from '../../../../../../../loader/index.es2017.js';
+      defineCustomElements();
+      await customElements.whenDefined('tds-header-cell');
+      document.querySelector('#station').filterOptions = [
+        { value: 'eol-1', label: 'EOL 1' },
+        { value: 'eol-2', label: 'EOL 2' },
+        { value: 'eol-3', label: 'EOL 3' },
+      ];
+      document.querySelector('#step').filterOptions = [
+        { value: 'step-1', label: 'Step 1' },
+        { value: 'step-2', label: 'Step 2' },
+      ];
+      window.filterEvents = [];
+      window.acceptFilterChanges = true;
+      document.addEventListener('tdsFilter', (event) => {
+        window.filterEvents.push(event.detail);
+        if (window.acceptFilterChanges) event.target.filterValues = event.detail.selectedValues;
+      });
+      document.body.dataset.ready = 'true';
+    </script>
+  </head>
+  <body class="tds-mode-light" style="padding: 16px">
+    <tds-table table-id="inline-filter-table" vertical-dividers responsive>
+      <tds-table-toolbar table-title="Column based layout"></tds-table-toolbar>
+      <tds-table-header>
+        <tds-header-cell
+          id="station"
+          cell-key="station"
+          cell-value="Station"
+          filterable
+          sortable
+        ></tds-header-cell>
+        <tds-header-cell id="step" cell-key="step" filterable>Step</tds-header-cell>
+        <tds-header-cell id="plain" cell-key="date" cell-value="Date"></tds-header-cell>
+      </tds-table-header>
+      <tds-table-body>
+        <tds-table-body-row>
+          <tds-body-cell cell-key="station" cell-value="EOL 1"></tds-body-cell>
+          <tds-body-cell cell-key="step" cell-value="Step 1"></tds-body-cell>
+          <tds-body-cell cell-key="date" cell-value="2026.09.30"></tds-body-cell>
+        </tds-table-body-row>
+        <tds-table-body-row>
+          <tds-body-cell cell-key="station" cell-value="EOL 2"></tds-body-cell>
+          <tds-body-cell cell-key="step" cell-value="Step 2"></tds-body-cell>
+          <tds-body-cell cell-key="date" cell-value="2026.09.30"></tds-body-cell>
+        </tds-table-body-row>
+      </tds-table-body>
+    </tds-table>
+    <button type="button" id="outside">Outside</button>
+  </body>
+</html>

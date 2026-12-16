@@ -25,6 +25,102 @@ The Table component displays data in a structured tabular format with support fo
 
 <br />
 
+### Empty State
+
+When there are no rows to show, render a placeholder row in the body.
+Use `.tl-table__empty-state-row` instead of `.tl-table__row` and
+`.tl-table__empty-state-cell` instead of `.tl-table__body-cell`.
+Set `colspan` to the total number of columns, including any selection
+or expand controls.
+
+```html
+<tbody class="tl-table__body">
+  <tr class="tl-table__empty-state-row">
+    <td class="tl-table__empty-state-cell" colspan="3">No records yet</td>
+  </tr>
+</tbody>
+```
+
+The application should choose the content based on whether the data source is empty
+or active filters return no matches, and should replace the placeholder with data rows
+when they are available.
+
+### Inline Column Filter
+
+Filterable headers can combine the existing Lite controls with the table filter classes.
+For a primary table, use the secondary canvas variant; for a secondary table, use the
+primary canvas variant. The actions background follows the table variant.
+
+```html
+<th class="tl-table__header-cell tl-table__header-cell--filterable">
+  <div class="tl-table__filter-header">
+    <span class="tl-table__filter-title">Station</span>
+    <div class="tl-table__header-filter">
+      <button
+        type="button"
+        class="tl-table__filter-trigger tl-button tl-button--ghost tl-button--sm tl-button--only-icon"
+        aria-label="Filter Station"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        aria-controls="station-filter"
+      >
+        <span class="tl-icon tl-icon--doner tl-icon--16" aria-hidden="true"></span>
+      </button>
+      <div
+        id="station-filter"
+        class="tl-table__filter-popover tl-popover-canvas tl-popover-canvas--secondary"
+        role="dialog"
+        aria-label="Station"
+        hidden
+      >
+        <div class="tl-table__filter-panel">
+          <div class="tl-table__filter-search">
+            <div
+              class="tl-text-field tl-text-field--primary tl-text-field--sm tl-text-field--no-min-width"
+            >
+              <div class="tl-text-field__input-wrapper">
+                <input
+                  class="tl-text-field__input"
+                  type="text"
+                  placeholder="Search"
+                  aria-label="Search filter options"
+                />
+                <span
+                  class="tl-icon tl-icon--search tl-icon--20 tl-text-field__prefix--icon"
+                  aria-hidden="true"
+                ></span>
+              </div>
+            </div>
+          </div>
+          <fieldset class="tl-table__filter-options">
+            <legend class="tl-table__filter-label">Station</legend>
+            <div class="tl-table__filter-option tl-checkbox">
+              <input id="station-eol-1" class="tl-checkbox__input" type="checkbox" value="EOL 1" />
+              <label class="tl-checkbox__label" for="station-eol-1">EOL 1</label>
+            </div>
+          </fieldset>
+          <div class="tl-table__filter-actions">
+            <button type="button" class="tl-button tl-button--ghost tl-button--xs">
+              Select all
+            </button>
+            <button type="button" class="tl-button tl-button--ghost tl-button--xs">
+              Clear all
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</th>
+```
+
+The table stylesheet includes the filter styles. Applications provide options, selection
+state, row filtering, popover positioning and interaction: toggle `hidden`,
+`tl-popover-canvas--visible` and `aria-expanded` together; focus the search when opening;
+close on outside interaction or focus leaving; and restore focus to the trigger on Escape.
+Give each popover and checkbox a unique ID. Search narrows the displayed options, while
+Select all includes options hidden by search and Clear all removes the selection.
+
 ### Required Stylesheets
 
 ```
@@ -39,6 +135,7 @@ The Table component displays data in a structured tabular format with support fo
 @scania/tegel-lite/tl-text-field.css (if using table toolbar filtering)
 @scania/tegel-lite/tl-dropdown.css (if using table pagination)
 @scania/tegel-lite/tl-checkbox.css (if using table multiselect)
+@scania/tegel-lite/tl-button.css, tl-checkbox.css, tl-icon.css, tl-popover-canvas.css and tl-text-field.css (if using inline column filters)
 ```
 
 ## Elements

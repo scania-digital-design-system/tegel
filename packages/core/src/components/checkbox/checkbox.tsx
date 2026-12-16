@@ -76,6 +76,14 @@ export class TdsCheckbox {
     this.inputElement.indeterminate = this.indeterminate;
   }
 
+  @Watch('checked')
+  handleCheckedChange(checked: boolean) {
+    if (this.inputElement) {
+      this.inputElement.checked = checked;
+      this.inputElement.setAttribute('aria-checked', String(checked));
+    }
+  }
+
   /** Sends unique Checkbox identifier and checked status when it is checked/unchecked. */
   @Event({
     eventName: 'tdsChange',

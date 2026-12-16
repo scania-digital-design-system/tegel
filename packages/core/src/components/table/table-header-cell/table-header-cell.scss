@@ -37,6 +37,10 @@
 }
 
 :host(.tds-table__header-cell--sortable) th {
+  .tds-table__sort-header {
+    height: 100%;
+  }
+
   .tds-table__header-button {
     display: flex;
     align-items: center;
@@ -107,6 +111,64 @@
 
 :host(.tds-table--compact) th {
   height: 33px;
+}
+
+:host(.tds-table__header-cell--filterable) th {
+  overflow: visible;
+
+  .tds-table__filter-header {
+    display: flex;
+    align-items: center;
+    gap: var(--unit-8);
+    padding-inline: var(--unit-16) var(--unit-4);
+    padding-block: var(--unit-4);
+  }
+
+  .tds-table__filter-title {
+    flex: 1;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .tds-table__header-filter {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--unit-4);
+  }
+}
+
+:host(.tds-table__header-cell--filterable.tds-table__header-cell--sortable) th {
+  .tds-table__filter-header {
+    position: relative;
+    display: block;
+    padding: 0;
+  }
+
+  .tds-table__header-button--with-filter {
+    padding-right: calc(var(--unit-16) + 34px + var(--unit-8));
+  }
+
+  .tds-table__header-button-text {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .tds-table__header-filter {
+    position: absolute;
+    top: 0;
+    right: var(--unit-4);
+    bottom: 0;
+    align-items: center;
+  }
+
+  &:hover .tds-table__header-button-icon {
+    opacity: 1;
+  }
+}
+
+:host(.tds-table--no-padding) th .tds-table__filter-header {
+  padding: 0;
 }
 
 :host(.tds-table--divider) th {
