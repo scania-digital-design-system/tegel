@@ -51,6 +51,9 @@
     min-width: var(--unit-48);
     width: var(--unit-48);
     padding: 0;
+
+    // Avoid baseline alignment with the expand cell, which stretches the row.
+    vertical-align: middle;
   }
 
   .tds-form-label--table {
@@ -86,13 +89,21 @@
     }
   }
 
+  .tds-table__body-cell:has(.tds-table__expand-control) {
+    padding: 0;
+    vertical-align: middle;
+    width: var(--tds-table-row-height);
+    min-width: var(--tds-table-row-height);
+  }
+
   .tds-table__expand-control {
     all: unset;
     position: relative;
+    box-sizing: border-box;
     padding: 0;
     display: flex;
-    width: 46px;
-    height: 46px;
+    width: var(--tds-table-row-height);
+    height: var(--tds-table-row-height);
     align-items: center;
     justify-content: center;
     cursor: pointer;
@@ -136,8 +147,14 @@
 
 // test
 :host(.tds-table__compact) {
+  .tds-table__body-cell:has(.tds-table__expand-control) {
+    width: var(--tds-table-row-height-compact);
+    min-width: var(--tds-table-row-height-compact);
+  }
+
   .tds-table__expand-control {
-    height: var(--unit-30);
+    width: var(--tds-table-row-height-compact);
+    height: var(--tds-table-row-height-compact);
   }
 
   .tds-table__row-expand {
