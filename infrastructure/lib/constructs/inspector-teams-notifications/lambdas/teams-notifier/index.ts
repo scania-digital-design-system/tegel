@@ -67,39 +67,53 @@ const buildCard = (
         version: '1.5',
         body: [
           {
-            type: 'Container',
-            layouts: [
+            type: 'ColumnSet',
+            verticalContentAlignment: 'Center',
+            columns: [
               {
-                type: 'Layout.Flow',
-                horizontalItemsAlignment: 'Left',
-                verticalItemsAlignment: 'Center',
-                minItemsWidth: '0px',
+                type: 'Column',
+                width: 'auto',
+                verticalContentAlignment: 'Center',
+                items: [
+                  {
+                    type: 'TextBlock',
+                    text: 'Amazon Inspector Finding',
+                    style: 'heading',
+                    wrap: true,
+                  },
+                ],
               },
-            ],
-            items: [
               {
-                type: 'TextBlock',
-                text: 'Amazon Inspector Finding',
-                style: 'heading',
-                wrap: true,
-              },
-              {
-                type: 'Badge',
-                text: severity.toUpperCase(),
-                style: severityColor[severity.toUpperCase()] ?? 'Default',
-                size: 'Medium',
-                shape: 'Rounded',
-                appearance: 'Filled',
+                type: 'Column',
+                width: 'auto',
                 spacing: 'Medium',
+                verticalContentAlignment: 'Center',
+                items: [
+                  {
+                    type: 'Badge',
+                    text: severity.toUpperCase(),
+                    style: severityColor[severity.toUpperCase()] ?? 'Default',
+                    size: 'Medium',
+                    shape: 'Rounded',
+                    appearance: 'Filled',
+                  },
+                ],
               },
               {
-                type: 'Badge',
-                text: environment,
-                style: environment === 'PROD' ? 'Attention' : 'Subtle',
-                size: 'Medium',
-                shape: 'Rounded',
-                appearance: 'Tint',
-                spacing: 'Medium',
+                type: 'Column',
+                width: 'auto',
+                spacing: 'Small',
+                verticalContentAlignment: 'Center',
+                items: [
+                  {
+                    type: 'Badge',
+                    text: environment,
+                    style: environment === 'PROD' ? 'Attention' : 'Subtle',
+                    size: 'Medium',
+                    shape: 'Rounded',
+                    appearance: 'Tint',
+                  },
+                ],
               },
             ],
           },
