@@ -20,26 +20,71 @@ const getWebhookUrl = async (): Promise<string> => {
 };
 
 const buildFindingLink = (region: string, findingArn: string): string =>
-  `https://${region}.console.aws.amazon.com/inspector/v2/findings/details?findingArn=${encodeURIComponent(findingArn)}`;
+  `https://${region}.console.aws.amazon.com/inspector/v2/home?region=${region}#/findings?findingArn=${encodeURIComponent(findingArn)}`;
 
-const buildCard = (severity: string, link: string) => ({
+const severityColor: Record<string, string> = {
+  CRITICAL: 'Attention',
+  HIGH: 'Warning',
+  MEDIUM: 'Accent',
+  LOW: 'Good',
+  INFORMATIONAL: 'Default',
+};
+
+const buildCard = (severity: string, title: string, description: string, link: string) => ({
   type: 'message',
   attachments: [
     {
       contentType: 'application/vnd.microsoft.card.adaptive',
+      contentUrl: null,
       content: {
-        $schema: 'http://adaptivecards.io/schemas/adaptive-card.json',
+        $schema: 'https://adaptivecards.io/schemas/adaptive-card.json',
         type: 'AdaptiveCard',
-        version: '1.4',
+        version: '1.5',
         body: [
           {
+            type: 'Container',
+            layouts: [
+              {
+                type: 'Layout.Flow',
+                horizontalItemsAlignment: 'Left',
+                verticalItemsAlignment: 'Center',
+                minItemsWidth: '0px',
+              },
+            ],
+            items: [
+              {
+                type: 'TextBlock',
+                text: 'Amazon Inspector Finding',
+                weight: 'Bolder',
+                size: 'Medium',
+                wrap: true,
+              },
+              {
+                type: 'Badge',
+                text: severity.toUpperCase(),
+                style: severityColor[severity.toUpperCase()] ?? 'Default',
+                size: 'Medium',
+                shape: 'Rounded',
+                appearance: 'Filled',
+                spacing: 'Medium',
+              },
+            ],
+          },
+          {
             type: 'TextBlock',
-            text: `Amazon Inspector ${severity} finding`,
+            text: title,
             weight: 'Bolder',
+            spacing: 'Small',
+            wrap: true,
+          },
+          {
+            type: 'TextBlock',
+            text: description,
+            spacing: 'Small',
             wrap: true,
           },
         ],
-        actions: [{ type: 'Action.OpenUrl', title: 'View finding', url: link }],
+        actions: [{ type: 'Action.OpenUrl', title: 'View finding in AWS', url: link }],
       },
     },
   ],
@@ -47,21 +92,25 @@ const buildCard = (severity: string, link: string) => ({
 
 export interface InspectorFindingEvent {
   region?: string;
-  detail?: { severity?: string; findingArn?: string };
+  detail?: { severity?: string; title?: string; description?: string; findingArn?: string };
 }
 
 export const handler = async (event: InspectorFindingEvent): Promise<void> => {
-  const { severity, findingArn } = event?.detail ?? {};
+  const { severity, title, description, findingArn } = event?.detail ?? {};
 
-  if (!severity || !findingArn || !event.region) {
-    throw new Error('Event is missing detail.severity, detail.findingArn or region');
+  if (!severity || !title || !description || !findingArn || !event.region) {
+    throw new Error(
+      'Event is missing detail.severity, detail.title, detail.description, detail.findingArn or region',
+    );
   }
 
   const webhookUrl = await getWebhookUrl();
   const response = await fetch(webhookUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(buildCard(severity, buildFindingLink(event.region, findingArn))),
+    body: JSON.stringify(
+      buildCard(severity, title, description, buildFindingLink(event.region, findingArn)),
+    ),
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
 
