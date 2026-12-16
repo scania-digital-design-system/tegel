@@ -12,7 +12,7 @@ With more than one stack, always name the stack to `pnpm run synth`, `diff` and 
 `SecurityNotificationsStack` instantiates the `InspectorTeamsNotifications` construct (`lib/constructs/inspector-teams-notifications/`), which owns:
 
 - a Secrets Manager secret (generated placeholder value, `RETAIN` removal policy) that holds the Teams workflow URL. The value is managed manually in AWS and CDK never overwrites it.
-- a Node.js Lambda function (`teams-notifier.ts` is the CDK construct, `lambdas/teams-notifier/index.ts` the runtime code, bundled with esbuild) that reads the webhook URL from the secret and posts a card with only the severity and a link to the finding.
+- a Node.js Lambda function (`teams-notifier.ts` is the CDK construct, `lambdas/teams-notifier/index.ts` the runtime code, bundled with esbuild) that reads the webhook URL from the secret and posts an Adaptive Card showing the finding title, description, severity badge, deployment environment badge, and a link to the finding.
 - an EventBridge rule on the default bus matching `HIGH` and `CRITICAL` Amazon Inspector finding events, targeting the function.
 
 ## Infrastructure inventory dashboard

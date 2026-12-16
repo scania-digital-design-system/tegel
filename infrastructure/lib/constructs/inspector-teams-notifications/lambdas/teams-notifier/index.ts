@@ -1,9 +1,28 @@
+import { AccountClient, GetAccountInformationCommand } from '@aws-sdk/client-account';
 import { GetSecretValueCommand, SecretsManagerClient } from '@aws-sdk/client-secrets-manager';
 
+const accountClient = new AccountClient({});
 const secretsClient = new SecretsManagerClient({});
 const REQUEST_TIMEOUT_MS = 8000;
 
+let cachedEnvironment: string | undefined;
 let cachedWebhookUrl: string | undefined;
+
+const getEnvironment = async (): Promise<string> => {
+  if (cachedEnvironment) return cachedEnvironment;
+
+  const { AccountName } = await accountClient.send(new GetAccountInformationCommand({}));
+  const environment = AccountName?.split('-').at(-1)?.toUpperCase();
+
+  if (!environment) {
+    throw new Error(
+      `Could not determine environment from account name: ${AccountName ?? '(unavailable)'}`,
+    );
+  }
+
+  cachedEnvironment = environment;
+  return cachedEnvironment;
+};
 
 const getWebhookUrl = async (): Promise<string> => {
   if (cachedWebhookUrl) return cachedWebhookUrl;
@@ -26,11 +45,17 @@ const severityColor: Record<string, string> = {
   CRITICAL: 'Attention',
   HIGH: 'Warning',
   MEDIUM: 'Accent',
-  LOW: 'Good',
-  INFORMATIONAL: 'Default',
+  LOW: 'Informative',
+  INFORMATIONAL: 'Subtle',
 };
 
-const buildCard = (severity: string, title: string, description: string, link: string) => ({
+const buildCard = (
+  severity: string,
+  environment: string,
+  title: string,
+  description: string,
+  link: string,
+) => ({
   type: 'message',
   attachments: [
     {
@@ -55,8 +80,7 @@ const buildCard = (severity: string, title: string, description: string, link: s
               {
                 type: 'TextBlock',
                 text: 'Amazon Inspector Finding',
-                weight: 'Bolder',
-                size: 'Medium',
+                style: 'heading',
                 wrap: true,
               },
               {
@@ -68,11 +92,21 @@ const buildCard = (severity: string, title: string, description: string, link: s
                 appearance: 'Filled',
                 spacing: 'Medium',
               },
+              {
+                type: 'Badge',
+                text: environment,
+                style: environment === 'PROD' ? 'Attention' : 'Subtle',
+                size: 'Medium',
+                shape: 'Rounded',
+                appearance: 'Tint',
+                spacing: 'Medium',
+              },
             ],
           },
           {
             type: 'TextBlock',
             text: title,
+            size: 'Medium',
             weight: 'Bolder',
             spacing: 'Small',
             wrap: true,
@@ -104,13 +138,21 @@ export const handler = async (event: InspectorFindingEvent): Promise<void> => {
     );
   }
 
+  const environment = await getEnvironment();
   const webhookUrl = await getWebhookUrl();
+
+  const card = buildCard(
+    severity,
+    environment,
+    title,
+    description,
+    buildFindingLink(event.region, findingArn),
+  );
+
   const response = await fetch(webhookUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(
-      buildCard(severity, title, description, buildFindingLink(event.region, findingArn)),
-    ),
+    body: JSON.stringify(card),
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
 
