@@ -25,6 +25,16 @@ export class TeamsNotifier extends lambdaNode.NodejsFunction {
       managedPolicies: [
         iam.ManagedPolicy.fromAwsManagedPolicyName('service-role/AWSLambdaBasicExecutionRole'),
       ],
+      inlinePolicies: {
+        AccountInformation: new iam.PolicyDocument({
+          statements: [
+            new iam.PolicyStatement({
+              actions: ['account:GetAccountInformation'],
+              resources: ['*'],
+            }),
+          ],
+        }),
+      },
     });
 
     super(scope, id, {
