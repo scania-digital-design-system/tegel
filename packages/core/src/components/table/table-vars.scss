@@ -49,6 +49,8 @@ tds-table {
   --tds-table-body-row-background-selected-hover: var(
     --component-table-background-cell-selected-hover
   );
+
+  /* Table filter */
   --tds-table-filter-popover-color: var(
     --tds-table-filter-variant-popover-color,
     var(--component-popover-text-link-secondary-default)
@@ -61,6 +63,7 @@ tds-table {
     --tds-table-filter-variant-actions-background,
     var(--component-popover-background-primary)
   );
+  --tds-table-filter-background-active: var(--component-table-background-filter-active);
 
   /* Table input */
   --tds-table-input-placeholder-text-color: var(--component-table-text-placeholder-default);
@@ -103,4 +106,30 @@ tds-table {
   --tds-table-filter-variant-popover-color: var(--component-popover-text-link-primary-default);
   --tds-table-filter-variant-popover-background: var(--component-popover-background-primary);
   --tds-table-filter-variant-actions-background: var(--component-popover-background-secondary);
+}
+
+// FIXME: Brand specific selectors should not be in this file
+// Brand specific variables should be defined on Figma, and auto-generated from the design tokens.
+// How to fix: ask a designer to define the brand-specific variables in Figma, and regenerate the design tokens.
+
+.tds-mode-light,
+.scania .tds-mode-light,
+.scania.tds-mode-light {
+  --component-table-background-filter-active: var(--scania-color-grey-250);
+}
+
+.traton .tds-mode-light,
+.traton.tds-mode-light {
+  --component-table-background-filter-active: var(--scania-color-grey-250);
+}
+
+.tds-mode-dark,
+.scania .tds-mode-dark,
+.scania.tds-mode-dark {
+  --component-table-background-filter-active: var(--scania-color-grey-250);
+}
+
+.traton .tds-mode-dark,
+.traton.tds-mode-dark {
+  --component-table-background-filter-active: var(--scania-color-grey-250);
 }

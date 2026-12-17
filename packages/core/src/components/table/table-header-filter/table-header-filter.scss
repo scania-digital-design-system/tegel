@@ -16,10 +16,12 @@
 .tds-table__filter-trigger {
   display: block;
   color: var(--tds-table-sort-icon-color);
-}
 
-.tds-table__filter-trigger.active {
-  --tds-btn-ghost-background: var(--tds-table-header-background-hover);
+  --tds-btn-ghost-background-active: var(--tds-table-filter-background-active);
+
+  &.active {
+    --tds-btn-ghost-background: var(--tds-table-filter-background-active);
+  }
 }
 
 .tds-table__filter-popover {
@@ -65,6 +67,11 @@
 
   color: var(--color-text-soft);
   margin-bottom: var(--unit-4);
+  padding-inline: 0;
+}
+
+.tds-table__filter-no-result {
+  @include type-system-body-01;
 }
 
 .tds-table__filter-actions {
