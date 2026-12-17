@@ -85,11 +85,20 @@
 }
 
 .tl-table__filter-trigger {
+  display: block;
   color: var(--table-sort-icon-color);
-}
 
-.tl-table__filter-trigger.active {
-  background-color: var(--table-header-hover);
+  &.active {
+    background-color: var(--table-filter-background-active);
+  }
+
+  &:hover {
+    background-color: var(--button-ghost-background);
+  }
+
+  &:active {
+    background-color: var(--table-filter-background-active);
+  }
 }
 
 .tl-table .tl-table__filter-popover {
@@ -175,6 +184,11 @@
 
   color: var(--color-text-soft);
   margin-bottom: var(--unit-4);
+  padding-inline: 0;
+}
+
+.tl-table__filter-no-result {
+  @include type-system-body-01;
 }
 
 .tl-table__filter-actions {
@@ -184,4 +198,8 @@
   padding: var(--unit-8);
   border-top: 1px solid var(--table-divider);
   background-color: var(--table-filter-actions-background);
+}
+
+.tl-table__filter-actions[hidden] {
+  display: none;
 }
