@@ -24,7 +24,15 @@ export class InfrastructureInventory extends Construct {
     });
 
     this.dashboard.addWidgets(
-      new cloudwatch.TextWidget({ markdown: '# Infrastructure inventory', width: 24, height: 1 }),
+      new cloudwatch.TextWidget({
+        markdown: [
+          '# Infrastructure inventory',
+          '',
+          'An overview of the AWS infrastructure deployed within this account, providing visibility into the resources, services and regions that make up our infrastructure.',
+        ].join('\n'),
+        width: 24,
+        height: 3,
+      }),
       new cloudwatch.CustomWidget({
         functionArn: this.accountOverview.functionArn,
         title: 'Account overview',
