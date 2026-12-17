@@ -11,11 +11,11 @@ packages:
 
 catalog:
   '@playwright/test': '1.65.2'
-  '@types/node': '26.6.11'
+  '@types/node': '26.6.12'
   '@types/react': '19.3.3'
   '@types/react-dom': '19.3.0'
   del: '9.0.1'
-  glob: '14.0.7'
+  glob: '15.0.0'
   sass: '1.108.2'
   typescript: '6.0.3'
 

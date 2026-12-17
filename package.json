@@ -67,7 +67,7 @@
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-storybook": "10.6.10",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.2",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.10.2",
     "style-dictionary": "^5.8.0",
     "stylelint": "^17.16.0",

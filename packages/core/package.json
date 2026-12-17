@@ -412,9 +412,9 @@
     "@playwright/test": "catalog:",
     "@scania/tegel-lite": "workspace:*",
     "@stencil/angular-output-target": "1.6.0",
-    "@stencil/playwright": "^0.6.1",
+    "@stencil/playwright": "^0.6.2",
     "@stencil/react-output-target": "1.8.2",
-    "@stencil/sass": "3.3.3",
+    "@stencil/sass": "3.3.4",
     "@storybook/addon-a11y": "10.6.10",
     "@storybook/addon-docs": "10.6.10",
     "@storybook/builder-vite": "10.6.10",
@@ -424,7 +424,7 @@
     "@types/react-dom": "catalog:",
     "@vueless/storybook-dark-mode": "^10.0.8",
     "axe-core": "^4.14.1",
-    "concurrently": "10.0.7",
+    "concurrently": "10.1.0",
     "glob": "catalog:",
     "highlight.js": "11.12.0",
     "markdown-to-jsx": "^9.11.0",
@@ -432,7 +432,7 @@
     "sass": "catalog:",
     "serve": "^14.2.8",
     "storybook": "10.6.10",
-    "vite": "^8.3.8"
+    "vite": "^8.4.2"
   },
   "license": "MIT"
 }
