@@ -71,20 +71,20 @@
 
 .scania .tl-mode-light,
 .scania.tl-mode-light {
-  --component-table-background-filter-active: var(--scania-color-grey-250);
+  --component-table-background-filter-active: var(--scania-color-grey-350);
 }
 
 .traton .tl-mode-light,
 .traton.tl-mode-light {
-  --component-table-background-filter-active: var(--scania-color-grey-250);
+  --component-table-background-filter-active: var(--traton-color-grey-500);
 }
 
 .scania .tl-mode-dark,
 .scania.tl-mode-dark {
-  --component-table-background-filter-active: var(--scania-color-grey-250);
+  --component-table-background-filter-active: var(--scania-color-grey-600);
 }
 
 .traton .tl-mode-dark,
 .traton.tl-mode-dark {
-  --component-table-background-filter-active: var(--scania-color-grey-250);
+  --component-table-background-filter-active: var(--traton-color-blue-600);
 }

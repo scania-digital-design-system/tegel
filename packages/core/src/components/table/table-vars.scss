@@ -115,21 +115,21 @@ tds-table {
 .tds-mode-light,
 .scania .tds-mode-light,
 .scania.tds-mode-light {
-  --component-table-background-filter-active: var(--scania-color-grey-250);
+  --component-table-background-filter-active: var(--scania-color-grey-350);
 }
 
 .traton .tds-mode-light,
 .traton.tds-mode-light {
-  --component-table-background-filter-active: var(--scania-color-grey-250);
+  --component-table-background-filter-active: var(--traton-color-grey-500);
 }
 
 .tds-mode-dark,
 .scania .tds-mode-dark,
 .scania.tds-mode-dark {
-  --component-table-background-filter-active: var(--scania-color-grey-250);
+  --component-table-background-filter-active: var(--scania-color-grey-600);
 }
 
 .traton .tds-mode-dark,
 .traton.tds-mode-dark {
-  --component-table-background-filter-active: var(--scania-color-grey-250);
+  --component-table-background-filter-active: var(--traton-color-blue-600);
 }
