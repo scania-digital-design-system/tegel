@@ -546,6 +546,7 @@ export const InlineMenu = ({
         if (!option.hidden) visible += 1;
       });
       filter.querySelector<HTMLOutputElement>('.tl-table__filter-no-result')!.hidden = visible > 0;
+      filter.querySelector<HTMLOutputElement>('.tl-table__filter-actions')!.hidden = visible === 0;
       void popper?.update();
     });
     filter.addEventListener('change', (event) => {
