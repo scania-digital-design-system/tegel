@@ -19,6 +19,7 @@
   },
   "devDependencies": {
     "@aws-sdk/client-account": "^3.1189.0",
+    "@aws-sdk/client-resource-explorer-2": "^3.1191.0",
     "@aws-sdk/client-secrets-manager": "^3.0.0",
     "@types/node": "catalog:",
     "aws-cdk": "^2.1150.0",

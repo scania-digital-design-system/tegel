@@ -37,7 +37,7 @@ export class InfrastructureInventory extends Construct {
         functionArn: this.accountOverview.functionArn,
         title: 'Account overview',
         width: 24,
-        height: 4,
+        height: 8,
       }),
     );
 

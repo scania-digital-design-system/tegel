@@ -25,8 +25,8 @@ export class AccountOverviewFunction extends lambdaNode.NodejsFunction {
       runtime: lambda.Runtime.NODEJS_24_X,
       entry: fileURLToPath(new URL('./lambdas/account-overview/index.ts', import.meta.url)),
       handler: 'handler',
-      timeout: cdk.Duration.seconds(10),
-      memorySize: 128,
+      timeout: cdk.Duration.seconds(30),
+      memorySize: 256,
       environment: { ACCOUNT_ID: stack.account },
       logGroup: new logs.LogGroup(scope, `${id}Logs`, {
         logGroupName: `/aws/lambda/${functionName}`,
@@ -44,6 +44,18 @@ export class AccountOverviewFunction extends lambdaNode.NodejsFunction {
       new iam.PolicyStatement({
         actions: ['account:GetAccountInformation'],
         resources: [`arn:${stack.partition}:account::${stack.account}:account`],
+      }),
+    );
+    role.addToPolicy(
+      new iam.PolicyStatement({
+        actions: ['account:ListRegions'],
+        resources: [`arn:${stack.partition}:account::${stack.account}:account`],
+      }),
+    );
+    role.addToPolicy(
+      new iam.PolicyStatement({
+        actions: ['resource-explorer-2:Search'],
+        resources: [`arn:${stack.partition}:resource-explorer-2:*:${stack.account}:view/*/*`],
       }),
     );
   }
