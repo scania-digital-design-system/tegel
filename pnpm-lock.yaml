@@ -404,8 +404,8 @@ importers:
         specifier: ^22.3.3
         version: 22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(@angular/platform-browser@22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@scania/tegel':
-        specifier: workspace:*
-        version: link:../core
+        specifier: file:../../core-tarball/scania-tegel-1.68.3.tgz
+        version: file:core-tarball/scania-tegel-1.68.3.tgz
       rxjs:
         specifier: ~7.8.0
         version: 7.8.2
@@ -544,8 +544,8 @@ importers:
         specifier: ^1.0.8
         version: 1.0.8(@types/react@19.3.3)
       '@scania/tegel':
-        specifier: workspace:*
-        version: link:../core
+        specifier: file:../../core-tarball/scania-tegel-1.68.3.tgz
+        version: file:core-tarball/scania-tegel-1.68.3.tgz
       '@stencil/react-output-target':
         specifier: 1.8.2
         version: 1.8.2(@stencil/core@4.45.6)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2675,6 +2675,11 @@ packages:
     resolution: {integrity: sha512-Q2Mgwt+D8hd5FIPUuPDsvPR7Bguza6yTkJxspDGkZj7tBRn2y4KSWYuIXpftFSjBra76TbKerCV7rgFPQrn+wQ==}
     cpu: [x64]
     os: [win32]
+
+  '@scania/tegel@file:core-tarball/scania-tegel-1.68.3.tgz':
+    resolution: {integrity: sha512-kgvRozuXL2cM2xOdwu2Ndl7oSI7YYGxnoGa9uuKDT2xl09a/Kq+TvdnwiYGQk7DIysUAnwRZ2SqKYQ2+KA3MsA==, tarball: file:core-tarball/scania-tegel-1.68.3.tgz}
+    version: 1.68.3
+    hasBin: true
 
   '@schematics/angular@22.3.1':
     resolution: {integrity: sha512-HGOsi3ymbp3Dzc/8YrKl547uK1VAa8EPj1hzd9FFS2lnVU12dtFqaGONC00aOXxfiLU+veFJfgTxMwT8nbNP5A==}
@@ -7743,6 +7748,11 @@ snapshots:
 
   '@rollup/rollup-win32-x64-msvc@4.44.0':
     optional: true
+
+  '@scania/tegel@file:core-tarball/scania-tegel-1.68.3.tgz':
+    dependencies:
+      '@popperjs/core': 2.11.8
+      '@stencil/core': 4.45.6
 
   '@schematics/angular@22.3.1(chokidar@6.0.0)':
     dependencies:
