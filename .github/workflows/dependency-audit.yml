@@ -1,13 +1,6 @@
 name: Dependency Audit
 
 on:
-  workflow_call:
-    inputs:
-      ref:
-        description: 'Git reference to audit'
-        type: string
-        required: false
-        default: 'develop'
   pull_request:
     branches:
       - develop
@@ -24,35 +17,24 @@ permissions:
   contents: read
 
 concurrency:
-  group: dependency-audit-${{ github.workflow }}-${{ inputs.ref || github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
   audit:
-    name: Audit ${{ matrix.label }}
+    name: Audit dependencies${{ matrix.ref && format(' ({0})', matrix.ref) || '' }}
     runs-on: ubuntu-26.04
 
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - label: vulnerabilities
-            command: pnpm audit --audit-level=high
-
-          - label: signatures
-            command: pnpm audit signatures
-
-          - label: deprecations
-            command: pnpm audit deprecations
-
-          - label: engines
-            command: pnpm audit engines
+        ref: ${{ fromJSON(github.event_name == 'schedule' && '["develop", "main"]' || '[""]') }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
+          ref: ${{ matrix.ref }}
 
       - name: Setup pnpm
         uses: pnpm/setup@v3
@@ -65,5 +47,54 @@ jobs:
       - name: pnpm version
         run: pnpm --version
 
-      - name: Audit ${{ matrix.label }}
-        run: ${{ matrix.command }}
+      - name: Audit vulnerabilities
+        run: pnpm audit --audit-level=high
+
+      - name: Audit signatures
+        if: ${{ !cancelled() }}
+        run: pnpm audit signatures
+
+      - name: Audit deprecations
+        if: ${{ !cancelled() }}
+        run: pnpm audit deprecations
+
+      - name: Audit engines
+        if: ${{ !cancelled() }}
+        run: pnpm audit engines
+
+      - name: Notify Teams
+        if: failure() && github.event_name == 'schedule'
+        env:
+          WORKFLOW_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+        run: |
+          payload=$(jq --null-input \
+            --arg workflow_url "$WORKFLOW_URL" \
+            '{
+              type: "message",
+              attachments: [
+                {
+                  contentType: "application/vnd.microsoft.card.adaptive",
+                  contentUrl: null,
+                  content: {
+                    "$schema": "https://adaptivecards.io/schemas/adaptive-card.json",
+                    type: "AdaptiveCard",
+                    version: "1.5",
+                    body: [],
+                    actions: [
+                      {
+                        type: "Action.OpenUrl",
+                        title: "View workflow run in GitHub",
+                        url: $workflow_url
+                      }
+                    ]
+                  }
+                }
+              ]
+            }' \
+          )
+
+          curl --fail-with-body \
+            --header "Content-Type: application/json" \
+            --data "$payload" \
+            "$TEAMS_WEBHOOK_URL"
