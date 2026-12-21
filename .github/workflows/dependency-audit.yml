@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  audit:
+  audit-dependencies:
     name: Audit dependencies${{ matrix.ref && format(' ({0})', matrix.ref) || '' }}
     runs-on: ubuntu-26.04
 

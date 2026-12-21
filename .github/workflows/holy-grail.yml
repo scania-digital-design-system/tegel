@@ -41,11 +41,6 @@ on:
         type: boolean
         default: true
 
-      auditDependencies:
-        description: 'Audit dependencies'
-        type: boolean
-        default: true
-
   schedule:
     - cron: '0 3 * * 1-5' #3AM every weekday
 
@@ -71,22 +66,10 @@ jobs:
             exit 1
           fi
 
-  audit-dependencies:
-    name: Audit dependencies
-    if: inputs.auditDependencies || github.event_name == 'schedule'
-    permissions:
-      contents: read
-    uses: ./.github/workflows/dependency-audit.yml
-    with:
-      ref: ${{ inputs.branch || 'develop' }}
-
   #CREATE RELEASE BRANCH
   create-release-branch:
-    needs: [check-npm-status, audit-dependencies]
-    if: >-
-      !cancelled() &&
-      needs.check-npm-status.result == 'success' &&
-      (needs.audit-dependencies.result == 'success' || needs.audit-dependencies.result == 'skipped')
+    needs: check-npm-status
+    if: needs.check-npm-status.outputs.status == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
@@ -545,8 +528,6 @@ jobs:
   notify-teams:
     needs:
       [
-        check-npm-status,
-        audit-dependencies,
         create-release-branch,
         release-core,
         bump-wrappers-to-new-version,
@@ -559,13 +540,16 @@ jobs:
       - name: Notify Teams
         env:
           TEAMS_WEBHOOK: ${{ secrets.TEAMS_WEBHOOK }}
-          HAS_FAILURE: ${{ contains(needs.*.result, 'failure') }}
         run: |
           version="${{ needs.create-release-branch.outputs.version }}"
           dry="${{ github.event.inputs.dryVersion == 'true' || github.event_name == 'schedule' }}"
 
           # Detect any failed jobs
-          if [ "$HAS_FAILURE" == "true" ]; then
+          if [ "${{ needs.create-release-branch.result }}" == "failure" ] || \
+             [ "${{ needs.release-core.result }}" == "failure" ] || \
+             [ "${{ needs.bump-wrappers-to-new-version.result }}" == "failure" ] || \
+             [ "${{ needs.release-angular-17.result }}" == "failure" ] || \
+             [ "${{ needs.release-react.result }}" == "failure" ]; then
             status="🔴 *Tegel Release ${version}* failed"
           else
             status="🟢 *Tegel Release ${version}* succeeded"
