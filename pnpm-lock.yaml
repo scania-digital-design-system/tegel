@@ -484,8 +484,8 @@ importers:
         specifier: 3.3.4
         version: 3.3.4(@stencil/core@4.45.6)
       '@storybook/addon-a11y':
-        specifier: 10.6.10
-        version: 10.6.10(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
+        specifier: 11.0.3
+        version: 11.0.3(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
       '@storybook/addon-docs':
         specifier: 10.6.10
         version: 10.6.10(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
@@ -2728,10 +2728,10 @@ packages:
     peerDependencies:
       '@stencil/core': ^4.0.0 || ^5.0.0 || >=5.0.0-alpha.19 <5.0.0-next.0
 
-  '@storybook/addon-a11y@10.6.10':
-    resolution: {integrity: sha512-7K1Mzq7R5eVjfzq2CHR0Qp4u36Z4aHnfTFAmjP8EAnIIMTesqTVXWgioynIpMCxhZGamYBDcrM0UUHK0D1d9tQ==}
+  '@storybook/addon-a11y@11.0.3':
+    resolution: {integrity: sha512-RgBHW0Sv63Gng7mEtjSLgwT0+ADgdMXDy8xS3OIM7ThVLH123WwxaggUniypc5NGLwwJJ5ur/fTbOnt5C+2YiQ==}
     peerDependencies:
-      storybook: ^10.6.10
+      storybook: ^11.0.3
 
   '@storybook/addon-docs@10.6.10':
     resolution: {integrity: sha512-gz4RJ4Db2JL4QuaeEeFSCtOUOKSdwXYcDqZstdBpOhaTf2QA2F1D6K0dLhfhsRhANkqyLXEQY8FF16AW/F26Jg==}
@@ -7805,9 +7805,8 @@ snapshots:
       '@stencil/core': 4.45.6
       sass-embedded: 1.108.2
 
-  '@storybook/addon-a11y@10.6.10(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
+  '@storybook/addon-a11y@11.0.3(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
     dependencies:
-      '@storybook/global': 5.0.0
       axe-core: 4.14.1
       storybook: 10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
 

@@ -415,7 +415,7 @@
     "@stencil/playwright": "^0.6.2",
     "@stencil/react-output-target": "1.8.2",
     "@stencil/sass": "3.3.4",
-    "@storybook/addon-a11y": "10.6.10",
+    "@storybook/addon-a11y": "11.0.3",
     "@storybook/addon-docs": "10.6.10",
     "@storybook/builder-vite": "10.6.10",
     "@storybook/html-vite": "10.6.10",
