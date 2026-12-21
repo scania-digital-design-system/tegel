@@ -1,6 +1,13 @@
 name: Dependency Audit
 
 on:
+  workflow_call:
+    inputs:
+      ref:
+        description: 'Git reference to audit'
+        type: string
+        required: false
+        default: 'develop'
   pull_request:
     branches:
       - develop
@@ -17,7 +24,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: dependency-audit-${{ github.workflow }}-${{ inputs.ref || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -44,6 +51,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
 
       - name: Setup pnpm
         uses: pnpm/setup@v3
