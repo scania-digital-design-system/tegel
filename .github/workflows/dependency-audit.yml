@@ -29,23 +29,23 @@ concurrency:
 
 jobs:
   audit:
-    name: Audit ${{ matrix.name }}
+    name: Audit ${{ matrix.label }}
     runs-on: ubuntu-26.04
 
     strategy:
       fail-fast: false
       matrix:
         include:
-          - name: Vulnerabilities
+          - label: vulnerabilities
             command: pnpm audit --audit-level=high
 
-          - name: Signatures
+          - label: signatures
             command: pnpm audit signatures
 
-          - name: Deprecations
+          - label: deprecations
             command: pnpm audit deprecations
 
-          - name: Engines
+          - label: engines
             command: pnpm audit engines
 
     steps:
@@ -65,5 +65,5 @@ jobs:
       - name: pnpm version
         run: pnpm --version
 
-      - name: Audit ${{ matrix.name }}
+      - name: Audit ${{ matrix.label }}
         run: ${{ matrix.command }}
