@@ -9,13 +9,13 @@ packages:
   - 'grid-deprecated'
 
 catalog:
-  '@playwright/test': '1.65.2'
+  '@playwright/test': '1.66.0'
   '@types/node': '26.6.12'
-  '@types/react': '19.3.3'
+  '@types/react': '19.3.4'
   '@types/react-dom': '19.3.0'
   del: '9.0.1'
-  glob: '15.0.0'
-  sass: '1.108.2'
+  glob: '15.0.8'
+  sass: '1.109.0'
   typescript: '6.0.3'
 
 allowBuilds:
