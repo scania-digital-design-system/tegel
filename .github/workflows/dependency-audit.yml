@@ -43,6 +43,8 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/setup@v3
+        with:
+          install: false
 
       - name: Node version
         run: node --version
