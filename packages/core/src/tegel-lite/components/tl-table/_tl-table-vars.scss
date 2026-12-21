@@ -47,6 +47,9 @@
   --table-prefix-icon-color: var(--component-table-icon-prefix-default);
   --table-sort-icon-color: var(--component-table-icon-sort-default);
 
+  /* Table filter */
+  --table-filter-background-active: var(--component-table-background-filter-active);
+
   &.tl-table--primary {
     --table-body-row: var(--component-table-background-cell-primary-default);
     --table-body-row-hover: var(--component-table-background-cell-primary-hover);
@@ -60,4 +63,28 @@
     --table-body-cell-hover: var(--component-table-background-cell-secondary-hover);
     --table-zebra-mode: var(--component-table-background-cell-primary-default);
   }
+}
+
+// FIXME: Brand specific selectors should not be in this file
+// Brand specific variables should be defined on Figma, and auto-generated from the design tokens.
+// How to fix: ask a designer to define the brand-specific variables in Figma, and regenerate the design tokens.
+
+.scania .tl-mode-light,
+.scania.tl-mode-light {
+  --component-table-background-filter-active: var(--scania-color-grey-350);
+}
+
+.traton .tl-mode-light,
+.traton.tl-mode-light {
+  --component-table-background-filter-active: var(--traton-color-grey-500);
+}
+
+.scania .tl-mode-dark,
+.scania.tl-mode-dark {
+  --component-table-background-filter-active: var(--scania-color-grey-600);
+}
+
+.traton .tl-mode-dark,
+.traton.tl-mode-dark {
+  --component-table-background-filter-active: var(--traton-color-blue-600);
 }

@@ -209,26 +209,32 @@ export class TdsTableHeaderFilter {
                   <span slot="label">{option.label}</span>
                 </tds-checkbox>
               ))}
-              {searchedOptions.length === 0 && <output>{this.noResultText}</output>}
+              {searchedOptions.length === 0 && (
+                <output class="tds-table__filter-no-result">{this.noResultText}</output>
+              )}
             </fieldset>
-            <div class="tds-table__filter-actions">
-              <tds-button
-                text={this.selectAllText}
-                variant="ghost"
-                size="xs"
-                disabled={this.filterOptions.every((option) =>
-                  this.filterValues.includes(option.value),
-                )}
-                onClick={() => this.emitSelection(this.filterOptions.map((option) => option.value))}
-              />
-              <tds-button
-                text={this.clearAllText}
-                variant="ghost"
-                size="xs"
-                disabled={this.filterValues.length === 0}
-                onClick={() => this.emitSelection([])}
-              />
-            </div>
+            {searchedOptions.length > 0 && (
+              <div class="tds-table__filter-actions">
+                <tds-button
+                  text={this.selectAllText}
+                  variant="ghost"
+                  size="xs"
+                  disabled={this.filterOptions.every((option) =>
+                    this.filterValues.includes(option.value),
+                  )}
+                  onClick={() =>
+                    this.emitSelection(this.filterOptions.map((option) => option.value))
+                  }
+                />
+                <tds-button
+                  text={this.clearAllText}
+                  variant="ghost"
+                  size="xs"
+                  disabled={this.filterValues.length === 0}
+                  onClick={() => this.emitSelection([])}
+                />
+              </div>
+            )}
           </div>
         </tds-popover-canvas>
       </Host>
