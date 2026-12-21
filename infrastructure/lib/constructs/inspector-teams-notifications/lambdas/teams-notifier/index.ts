@@ -3,6 +3,7 @@ import { GetSecretValueCommand, SecretsManagerClient } from '@aws-sdk/client-sec
 
 const accountClient = new AccountClient({});
 const secretsClient = new SecretsManagerClient({});
+
 const REQUEST_TIMEOUT_MS = 8000;
 
 let cachedEnvironment: string | undefined;

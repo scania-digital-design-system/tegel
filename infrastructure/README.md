@@ -1,43 +1,29 @@
 # Tegel AWS infrastructure
 
-AWS CDK app (TypeScript) with two independent stacks, each deployed to the Region you supply:
-
-- `SecurityNotificationsStack`: sends Amazon Inspector findings to Microsoft Teams.
-- `InfrastructureDocumentationStack`: composes the infrastructure documentation features (currently the infrastructure inventory CloudWatch dashboard) (see [Infrastructure inventory dashboard](#infrastructure-inventory-dashboard)).
-
-With more than one stack, always name the stack to `pnpm run synth`, `diff` and `deploy` (for example `pnpm run diff -- SecurityNotificationsStack`), otherwise the CDK CLI asks for a stack or `--all`.
+AWS CDK app (TypeScript) with one stack, `SecurityNotificationsStack`, which sends Amazon Inspector findings to Microsoft Teams. It is deployed to the Region you supply.
 
 ## Inspector findings to Microsoft Teams
 
 `SecurityNotificationsStack` instantiates the `InspectorTeamsNotifications` construct (`lib/constructs/inspector-teams-notifications/`), which owns:
 
 - a Secrets Manager secret (generated placeholder value, `RETAIN` removal policy) that holds the Teams workflow URL. The value is managed manually in AWS and CDK never overwrites it.
-- a Node.js Lambda function (`teams-notifier.ts` is the CDK construct, `lambdas/teams-notifier/index.ts` the runtime code, bundled with esbuild) that reads the webhook URL from the secret and posts an Adaptive Card showing the finding title, description, severity badge, deployment environment badge, and a link to the finding.
+- a Node.js Lambda function (`teams-notifier-function.ts` is the CDK construct, `lambdas/teams-notifier/index.ts` the runtime code, bundled with esbuild) that reads the webhook URL from the secret and posts an Adaptive Card showing the finding title, description, severity badge, deployment environment badge, and a link to the finding.
 - an EventBridge rule on the default bus matching `HIGH` and `CRITICAL` Amazon Inspector finding events, targeting the function.
-
-## Infrastructure inventory dashboard
-
-`InfrastructureDocumentationStack` instantiates the `InfrastructureInventory` construct (`lib/constructs/infrastructure-documentation/inventory/`), which owns:
-
-- a CloudWatch dashboard named `infra-inventory` with a Markdown heading widget and an **Account overview** custom widget. CloudWatch dashboards are account-wide and can be opened from any console Region, so deploy this stack **once** (to a single Region) rather than per Region; deploying it again in another Region would fight over the same dashboard name. Widgets that show regional data must set their own Region.
-- a Node.js Lambda function (`account-overview-function.ts` is the CDK construct, `lambdas/account-overview/index.ts` the runtime code) that the custom widget invokes. It returns an HTML table with the account ID (from the deployment account) and the account name, read with the AWS Account Management `GetAccountInformation` API. Its role is limited to `account:GetAccountInformation` on the account's own ARN. If the call fails, the widget still shows the ID and marks the name as unavailable.
-
-Custom widgets invoke the function with the **viewer's** credentials, so anyone opening the dashboard needs `lambda:InvokeFunction` on `infra-inventory-account-overview`, besides CloudWatch dashboard read access. The dashboard is not shared publicly.
 
 ## Prerequisites
 
-- Amazon Inspector is active in the target Region (Inspector notifications only).
+- Amazon Inspector is active in the target Region.
 - Node.js, [pnpm](https://pnpm.io) and the [AWS CLI v2](https://aws.amazon.com/cli/) are installed.
 - An AWS SSO profile for the `Administrator` role in the target account (see [Configure the SSO profile](#1-configure-the-sso-profile)).
 - The target account/Region is bootstrapped as described in [Bootstrap](#3-bootstrap-the-account-and-region).
-- A Teams workflow using the **When a Teams webhook request is received** trigger (set to "Anyone") that posts the card to your channel. Give the workflow a co-owner so it does not become orphaned. Teams connector-based webhooks are retired.
+- A Teams workflow using the **When a Teams webhook request is received** trigger that posts the card to your channel. Give the workflow a co-owner so it does not become orphaned. Teams connector-based webhooks are retired.
 - The workflow URL is a bearer credential: never commit it or paste it into logs.
 
 ## Deployment
 
 The app deploys with the **identity you are signed in as** (`CliCredentialsStackSynthesizer` in `bin/app.ts`), not through the CDK bootstrap deployment roles. The `AdministratorAccess` managed policy that a default `cdk bootstrap` attaches to the CloudFormation execution role is blocked in the AWS organisation, so the role is bootstrapped with the deny-all `AWSDenyAll` policy instead. It has no permissions, so deployments only succeed with your CLI credentials. Never use `AdministratorAccess`, `PowerUserAccess` or wildcard IAM actions as a workaround for a permissions error.
 
-The account comes from your credentials (`CDK_DEFAULT_ACCOUNT`) and the Region from `AWS_REGION` or `-c region=<region>`. Use `eu-west-1` for global (`aws` partition) accounts and `cn-north-1` for China (`aws-cn`) accounts. The examples below use placeholders.
+The account comes from your credentials (`CDK_DEFAULT_ACCOUNT`) and the Region from `AWS_REGION` or `-c region=<region>`. The examples below use placeholders.
 
 Each terminal is a separate process, so export the profile and Region in the session you deploy from.
 
@@ -114,17 +100,9 @@ Review the `diff` output (IAM changes, security group changes, public-facing res
 
 If `SecurityNotificationsStack` already exists, check that it has no attached CloudFormation service role (`aws cloudformation describe-stacks --stack-name SecurityNotificationsStack --query "Stacks[0].RoleARN"`). A service role cannot be removed from a stack and takes precedence over your CLI credentials.
 
-### 5. Configure and enable notifications
-
-The EventBridge rule is deployed **disabled** (`enabled: false` in `inspector-teams-notifications.ts`), so no findings are sent until the Teams workflow is configured. Events emitted while it is disabled are not backfilled.
+### 5. Update secret value
 
 After the first deploy the secret holds a generated placeholder. Open it (ARN in the `TeamsWebhookSecretArn` output) in the AWS Secrets Manager console, choose **Retrieve secret value** > **Edit**, and store the Teams workflow URL as **Plaintext** (the plain HTTPS URL). The notifier fails until the placeholder is replaced. Later deploys leave the value untouched. To rotate it, edit the secret; warm Lambda environments cache the URL until recycled.
-
-Once the secret holds the workflow URL, remove the `enabled: false` line (or set it to `true`) and run `pnpm run diff` and `pnpm run deploy` again.
-
-### Migrating from the previous two-stack layout
-
-`SecurityNotificationsStack` replaces `InspectorTeamsSecretStack` and `InspectorTeamsStack`. CloudFormation cannot move resources between stacks, so deploying the new stack creates a new secret (with a new placeholder), Lambda, log group and rule. If the old stacks hold a webhook URL you want to keep, copy it from the old secret into the new one before anything is removed. The old secret used `DESTROY` with no recovery window, so removing the old secret stack without first retaining or copying the URL permanently deletes it. Removing the old stacks is destructive: get explicit approval and do not remove them as part of a routine deployment.
 
 ### Removing the deployment
 
@@ -139,8 +117,7 @@ The team owns the full lifecycle of what this stack creates, including monitorin
 - Apply least privilege to every IAM role the stack creates; use `grant*()` methods rather than broad policies.
 - Keep secrets in AWS Secrets Manager or SSM Parameter Store, never in code or CI/CD variables.
 - Tag all resources for cost allocation and ownership. The stack does not apply tags yet; add them (for example with `cdk.Tags.of(app)`) when changing it.
-- CI/CD, if added, must deploy with a federated deploy role (Service Catalog product `gov-team-account-federated-deploy-role`) assumed through OIDC.
-- Suggested follow-ups: separate dev/test/prod stages, automated tests in a pipeline, CloudWatch alarms, and dependency vulnerability scanning via the internal container/package registry.
+- CI/CD, if added, must deploy with a federated deploy role assumed through OIDC.
 
 ## Development
 
@@ -167,4 +144,3 @@ The package has no automated test suite.
 - Inspector events are best-effort and not backfilled. Updated findings re-emit events, and retries can duplicate cards.
 - An HTTP success from the workflow only means the request was accepted; check the workflow's run history if cards are missing.
 - Inspector events are regional, so each deployment covers one Region; deploy once per Region you need (with a secret in that Region).
-- The finding link (`.../inspector/v2/findings/details?findingArn=...`) is not documented by AWS; open one from a real card and adjust `buildFindingLink` in `lambdas/teams-notifier/index.ts` if it does not resolve.

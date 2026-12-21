@@ -3,12 +3,12 @@ import * as events from 'aws-cdk-lib/aws-events';
 import * as targets from 'aws-cdk-lib/aws-events-targets';
 import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 import { Construct } from 'constructs';
-import { TeamsNotifier } from './teams-notifier.ts';
+import { TeamsNotifierFunction } from './teams-notifier-function.ts';
 
 /** Sends HIGH and CRITICAL Amazon Inspector findings to Microsoft Teams. */
 export class InspectorTeamsNotifications extends Construct {
   public readonly webhookSecret: secretsmanager.Secret;
-  public readonly notifier: TeamsNotifier;
+  public readonly notifier: TeamsNotifierFunction;
 
   constructor(scope: Construct, id: string) {
     super(scope, id);
@@ -21,7 +21,9 @@ export class InspectorTeamsNotifications extends Construct {
       removalPolicy: cdk.RemovalPolicy.RETAIN,
     });
 
-    this.notifier = new TeamsNotifier(this, 'TeamsNotifier', { webhookSecret: this.webhookSecret });
+    this.notifier = new TeamsNotifierFunction(this, 'TeamsNotifier', {
+      webhookSecret: this.webhookSecret,
+    });
 
     new events.Rule(this, 'InspectorHighCriticalFindings', {
       ruleName: 'inspector-high-critical-findings',

@@ -7,15 +7,14 @@ import type * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 import type { Construct } from 'constructs';
 import { fileURLToPath } from 'node:url';
 
-export interface TeamsNotifierProps {
+export interface TeamsNotifierFunctionProps {
   readonly webhookSecret: secretsmanager.ISecret;
 }
 
 /** Lambda function that posts Amazon Inspector findings to a Microsoft Teams workflow. */
-export class TeamsNotifier extends lambdaNode.NodejsFunction {
-  constructor(scope: Construct, id: string, props: TeamsNotifierProps) {
+export class TeamsNotifierFunction extends lambdaNode.NodejsFunction {
+  constructor(scope: Construct, id: string, props: TeamsNotifierFunctionProps) {
     const { webhookSecret } = props;
-
     const functionName = 'inspector-teams-notifier';
 
     // IAM role names are account-wide, so the Region keeps multi-Region deployments from colliding.
