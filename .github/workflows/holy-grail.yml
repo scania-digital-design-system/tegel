@@ -22,7 +22,7 @@ on:
       nodeVersion:
         description: 'Node version'
         required: true
-        default: '22.22.3'
+        default: '22.23.5'
         type: string
 
       tags:
@@ -46,7 +46,7 @@ on:
 
 env:
   VERSION: patch
-  NODE_VERSION: '22.22.3'
+  NODE_VERSION: '22.23.5'
   TAG: latest
 
 permissions:
