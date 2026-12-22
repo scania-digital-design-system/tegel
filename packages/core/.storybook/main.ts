@@ -31,6 +31,28 @@ function loadStories(): string[] {
 export default defineMain({
   framework: '@storybook/html-vite',
   stories: loadStories(),
+  storySorts: [
+    {
+      method: 'alphabetical',
+      includeNames: true,
+      order: [
+        'Introduction',
+        ['Tegel Design System', 'Storybook 8'],
+        'Getting Started',
+        ['*', 'Framework tips'],
+        'Migration',
+        'System Setup',
+        'Announcements',
+        'Motions',
+        'Foundations',
+        'Accessibility',
+        'Utilities',
+        'Components',
+        ['*', ['*', 'Docs', 'Notes']],
+        'Patterns',
+      ],
+    },
+  ],
   core: {
     builder: {
       name: '@storybook/builder-vite',
