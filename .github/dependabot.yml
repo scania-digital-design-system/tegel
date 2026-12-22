@@ -7,6 +7,11 @@ updates:
       interval: 'weekly'
       day: 'monday'
     groups:
+      angular:
+        applies-to: 'version-updates'
+        patterns:
+          - '@angular/*'
+          - '@stencil/angular-output-target'
       minor-and-patch:
         applies-to: 'version-updates'
         patterns:
