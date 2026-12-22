@@ -1,14 +1,6 @@
 name: Dependency Audit
 
 on:
-  pull_request:
-    branches:
-      - develop
-      - main
-  push:
-    branches:
-      - develop
-      - main
   schedule:
     - cron: '0 7 * * 1' # Run every Monday at 07:00 UTC
   workflow_dispatch:
@@ -71,7 +63,7 @@ jobs:
         run: pnpm audit engines 2>&1 | tee "$RUNNER_TEMP/engines.log"
 
       - name: Notify Teams
-        if: failure() #&& github.event_name == 'schedule'
+        if: failure() && github.event_name == 'schedule'
         env:
           BRANCH: ${{ matrix.ref }}
           WORKFLOW_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
