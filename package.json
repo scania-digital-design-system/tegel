@@ -63,19 +63,19 @@
     "@types/node": "catalog:",
     "commitizen": "^6.0.0",
     "cz-conventional-changelog": "^3.3.0",
-    "eslint": "^10.15.0",
-    "eslint-config-prettier": "^10.1.9",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-storybook": "11.0.7",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
-    "prettier": "^3.10.2",
-    "style-dictionary": "^5.8.0",
+    "prettier": "^3.10.3",
+    "style-dictionary": "^5.8.1",
     "stylelint": "^17.16.0",
     "stylelint-config-prettier-scss": "^1.0.0",
     "stylelint-config-standard": "^40.0.0",
     "stylelint-config-standard-scss": "^17.0.0",
     "typescript": "catalog:",
-    "typescript-eslint": "^8.73.0"
+    "typescript-eslint": "^8.76.0"
   },
   "config": {
     "commitizen": {
