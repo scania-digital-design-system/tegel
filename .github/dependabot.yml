@@ -12,6 +12,13 @@ updates:
         patterns:
           - '@angular/*'
           - '@stencil/angular-output-target'
+      storybook:
+        applies-to: 'version-updates'
+        patterns:
+          - 'storybook'
+          - '@storybook/*'
+          - '@vueless/storybook-dark-mode'
+          - 'eslint-plugin-storybook'
       minor-and-patch:
         applies-to: 'version-updates'
         patterns:
