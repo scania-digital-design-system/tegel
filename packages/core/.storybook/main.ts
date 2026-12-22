@@ -1,7 +1,7 @@
 import { globSync } from 'glob';
 import path from 'node:path';
 import { mergeConfig } from 'vite';
-import { SHIPPED_COMPONENTS } from '../src/tegel-lite/shipped-components.js';
+import { SHIPPED_COMPONENTS } from '../src/tegel-lite/shipped-components.mjs';
 import { defineMain } from '@storybook/html-vite/node';
 
 const IS_DEV = process.env.VITE_STORYBOOK_ENV === 'dev';
@@ -35,7 +35,7 @@ export default defineMain({
     builder: {
       name: '@storybook/builder-vite',
       options: {
-        viteConfigPath: './.storybook/vite.config.ts',
+        viteConfigPath: './.storybook/vite.config.mjs',
       },
     },
   },

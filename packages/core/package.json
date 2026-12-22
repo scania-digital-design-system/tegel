@@ -356,9 +356,9 @@
       "types": "./dist/components/tds-tooltip.d.ts"
     },
     "./loader": {
+      "types": "./loader/index.d.ts",
       "import": "./loader/index.js",
-      "require": "./loader/index.cjs.js",
-      "types": "./loader/index.d.ts"
+      "require": "./loader/index.cjs.js"
     }
   },
   "repository": {
