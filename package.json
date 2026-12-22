@@ -61,11 +61,11 @@
     "@pnpm/read-project-manifest": "1001.2.6",
     "@pnpm/workspace.read-manifest": "1000.3.1",
     "@types/node": "catalog:",
-    "commitizen": "^4.3.0",
+    "commitizen": "^6.0.0",
     "cz-conventional-changelog": "^3.3.0",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-storybook": "10.6.10",
+    "eslint-plugin-storybook": "11.0.7",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.2",
@@ -79,7 +79,7 @@
   },
   "config": {
     "commitizen": {
-      "path": "./node_modules/cz-conventional-changelog",
+      "path": "cz-conventional-changelog",
       "types": {
         "feat": {
           "description": "A new feature that adds significant functionality or capability to the codebase.",

@@ -1,7 +1,7 @@
 import { globSync } from 'glob';
 import path from 'node:path';
 import { mergeConfig } from 'vite';
-import { SHIPPED_COMPONENTS } from '../src/tegel-lite/shipped-components.js';
+import { SHIPPED_COMPONENTS } from '../src/tegel-lite/shipped-components.mjs';
 import { defineMain } from '@storybook/html-vite/node';
 
 const IS_DEV = process.env.VITE_STORYBOOK_ENV === 'dev';
@@ -31,11 +31,33 @@ function loadStories(): string[] {
 export default defineMain({
   framework: '@storybook/html-vite',
   stories: loadStories(),
+  storySorts: [
+    {
+      method: 'alphabetical',
+      includeNames: true,
+      order: [
+        'Introduction',
+        ['Tegel Design System', 'Storybook 8'],
+        'Getting Started',
+        ['*', 'Framework tips'],
+        'Migration',
+        'System Setup',
+        'Announcements',
+        'Motions',
+        'Foundations',
+        'Accessibility',
+        'Utilities',
+        'Components',
+        ['*', ['*', 'Docs', 'Notes']],
+        'Patterns',
+      ],
+    },
+  ],
   core: {
     builder: {
       name: '@storybook/builder-vite',
       options: {
-        viteConfigPath: './.storybook/vite.config.ts',
+        viteConfigPath: './.storybook/vite.config.mjs',
       },
     },
   },

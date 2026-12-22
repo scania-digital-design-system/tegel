@@ -23,3 +23,5 @@ allowBuilds:
   esbuild: true
   lmdb: true
   msgpackr-extract: true
+
+minimumReleaseAge: 1440 # 24 hours
