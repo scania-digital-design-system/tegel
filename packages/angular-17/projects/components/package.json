@@ -12,8 +12,8 @@
     "@angular/forms": ">=17.0.0",
     "@scania/tegel": "workspace:*"
   },
-  "dependencies": {
-    "tslib": "^2.9.1"
+  "exports": {
+    ".": "./src/public-api.ts"
   },
   "sideEffects": false
 }
