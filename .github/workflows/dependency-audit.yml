@@ -16,6 +16,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
@@ -48,28 +52,69 @@ jobs:
         run: pnpm --version
 
       - name: Audit vulnerabilities
-        run: pnpm audit --audit-level=high
+        id: vulnerabilities
+        run: pnpm audit --audit-level=high 2>&1 | tee "$RUNNER_TEMP/vulnerabilities.log"
 
       - name: Audit signatures
+        id: signatures
         if: ${{ !cancelled() }}
-        run: pnpm audit signatures
+        run: pnpm audit signatures 2>&1 | tee "$RUNNER_TEMP/signatures.log"
 
       - name: Audit deprecations
+        id: deprecations
         if: ${{ !cancelled() }}
-        run: pnpm audit deprecations
+        run: pnpm audit deprecations 2>&1 | tee "$RUNNER_TEMP/deprecations.log"
 
       - name: Audit engines
+        id: engines
         if: ${{ !cancelled() }}
-        run: pnpm audit engines
+        run: pnpm audit engines 2>&1 | tee "$RUNNER_TEMP/engines.log"
 
       - name: Notify Teams
         if: failure() && github.event_name == 'schedule'
         env:
+          BRANCH: ${{ matrix.ref }}
           WORKFLOW_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          VULNERABILITIES_OUTCOME: ${{ steps.vulnerabilities.outcome }}
+          SIGNATURES_OUTCOME: ${{ steps.signatures.outcome }}
+          DEPRECATIONS_OUTCOME: ${{ steps.deprecations.outcome }}
+          ENGINES_OUTCOME: ${{ steps.engines.outcome }}
           TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
         run: |
+          sections=$(
+            for audit in vulnerabilities signatures deprecations engines; do
+              outcome="${audit^^}_OUTCOME"
+
+              if [[ "${!outcome}" == "failure" ]]; then
+                jq --null-input \
+                  --arg heading "${audit^}" \
+                  --arg description "$(tail --bytes 4000 "$RUNNER_TEMP/$audit.log")" \
+                  '{
+                    type: "Container",
+                    showBorder: true,
+                    separator: true,
+                    "items": [
+                      {
+                        type: "TextBlock",
+                        text: $heading,
+                        weight: "Bolder",
+                        wrap: true
+                      },
+                      {
+                        type: "TextBlock",
+                        text: $description,
+                        wrap: true
+                      }
+                    ]
+                  }'
+              fi
+            done | jq --slurp '.'
+          )
+
           payload=$(jq --null-input \
+            --arg branch "$BRANCH" \
             --arg workflow_url "$WORKFLOW_URL" \
+            --argjson sections "$sections" \
             '{
               type: "message",
               attachments: [
@@ -80,11 +125,59 @@ jobs:
                     "$schema": "https://adaptivecards.io/schemas/adaptive-card.json",
                     type: "AdaptiveCard",
                     version: "1.5",
-                    body: [],
+                    body: [
+                      {
+                        type: "ColumnSet",
+                        verticalContentAlignment: "Center",
+                        columns: [
+                          {
+                            type: "Column",
+                            width: "auto",
+                            verticalContentAlignment: "Center",
+                            items: [
+                              {
+                                type: "TextBlock",
+                                text: "Dependency Audit",
+                                style: "heading",
+                                wrap: true
+                              }
+                            ]
+                          },
+                          {
+                            type: "Column",
+                            width: "auto",
+                            spacing: "Medium",
+                            verticalContentAlignment: "Center",
+                            items: [
+                              {
+                                type: "Badge",
+                                text: $branch,
+                                style: (if $branch == "main" then "Attention" else "Subtle" end),
+                                size: "Medium",
+                                shape: "Rounded",
+                                appearance: "Tint"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ] + (
+                      if ($sections | length) > 0 then
+                        $sections
+                      else
+                        [
+                          {
+                            type: "TextBlock",
+                            text: "The dependency audit workflow failed. Check the workflow logs for more information.",
+                            wrap: true
+                          }
+                        ]
+                      end
+                    ),
                     actions: [
                       {
                         type: "Action.OpenUrl",
-                        title: "View workflow run in GitHub",
+                        title: "View audit on GitHub",
                         url: $workflow_url
                       }
                     ]
