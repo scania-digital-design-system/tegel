@@ -7,6 +7,18 @@ updates:
       interval: 'weekly'
       day: 'monday'
     groups:
+      angular:
+        applies-to: 'version-updates'
+        patterns:
+          - '@angular/*'
+          - '@stencil/angular-output-target'
+      storybook:
+        applies-to: 'version-updates'
+        patterns:
+          - 'storybook'
+          - '@storybook/*'
+          - '@vueless/storybook-dark-mode'
+          - 'eslint-plugin-storybook'
       minor-and-patch:
         applies-to: 'version-updates'
         patterns:
@@ -24,3 +36,26 @@ updates:
       include: 'scope'
     labels:
       - 'dependencies'
+      - 'javascript'
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+    groups:
+      minor-and-patch:
+        applies-to: 'version-updates'
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: 'ci'
+      include: 'scope'
+    labels:
+      - 'dependencies'
+      - 'github actions'

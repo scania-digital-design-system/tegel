@@ -7,6 +7,7 @@ packages:
   - 'packages/styles'
   - 'color'
   - 'grid-deprecated'
+  - 'infrastructure'
 
 catalog:
   '@playwright/test': '1.65.2'
@@ -23,6 +24,8 @@ allowBuilds:
   esbuild: true
   lmdb: true
   msgpackr-extract: true
+
+minimumReleaseAge: 1440 # 24 hours
 
 overrides:
   # TODO: Remove this override once no installed package pulls in a deprecated glob (<15.0.9) or inflight.
