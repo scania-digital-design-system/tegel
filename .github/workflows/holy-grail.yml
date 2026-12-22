@@ -73,11 +73,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           ref: ${{ github.event.inputs.branch || 'develop' }}
 
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: pnpm/action-setup@v6.1.1
         with:
           cache: true
 
@@ -105,7 +105,7 @@ jobs:
         run: echo "PACKAGE_VERSION=$(jq -r .version package.json)" >> $GITHUB_OUTPUT
 
       - name: Save version as artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: version
           path: packages/core/package.json # assuming the version is saved here
@@ -138,18 +138,18 @@ jobs:
       WORKING_DIRECTORY: packages/core
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           ref: ${{ needs.create-release-branch.outputs.branch }}
           fetch-depth: 0 # Fetch all branches
           token: ${{ secrets.GH_PERSONAL_ACCESS_TOKEN }} # Use the token for authentication
 
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: pnpm/action-setup@v6.1.1
         with:
           cache: true
 
       - name: Set up node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v3.9.1
         with:
           node-version: ${{ github.event.inputs.nodeVersion || env.NODE_VERSION }}
           registry-url: 'https://registry.npmjs.org'
@@ -204,7 +204,7 @@ jobs:
 
       - name: Upload Core tarball
         if: github.event.inputs.dryVersion == 'true' || github.event_name == 'schedule'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: core-tarball
           path: ${{ env.WORKING_DIRECTORY }}/${{ steps.pack.outputs.TARBALL }}
@@ -237,17 +237,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           ref: ${{ needs.create-release-branch.outputs.branch }}
           fetch-depth: 1 # Fetch just the release branch
 
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: pnpm/action-setup@v6.1.1
         with:
           cache: true
 
       - name: Set up node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v3.9.1
         with:
           node-version: ${{ github.event.inputs.nodeVersion || env.NODE_VERSION }}
           registry-url: 'https://registry.npmjs.org'
@@ -257,7 +257,7 @@ jobs:
 
       - name: Download Core tarball
         if: github.event.inputs.dryVersion == 'true' || github.event_name == 'schedule'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v4.3.0
         with:
           name: core-tarball
           path: core-tarball
@@ -299,17 +299,17 @@ jobs:
       WORKING_DIRECTORY: packages/angular-17
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           ref: ${{ needs.create-release-branch.outputs.branch }}
           fetch-depth: 1 # Fetch just the release branch
 
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: pnpm/action-setup@v6.1.1
         with:
           cache: true
 
       - name: Set up node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v3.9.1
         with:
           node-version: ${{ github.event.inputs.nodeVersion || env.NODE_VERSION }}
           registry-url: 'https://registry.npmjs.org'
@@ -334,7 +334,7 @@ jobs:
 
       - name: Upload Angular-17 tarball
         if: github.event.inputs.dryVersion == 'true' || github.event_name == 'schedule'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: angular-17-tarball
           path: ${{ env.WORKING_DIRECTORY }}/dist/components/${{ steps.pack.outputs.TARBALL }}
@@ -357,17 +357,17 @@ jobs:
       WORKING_DIRECTORY: packages/react
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           ref: ${{ needs.create-release-branch.outputs.branch }}
           fetch-depth: 1 # Fetch just the release branch
 
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: pnpm/action-setup@v6.1.1
         with:
           cache: true
 
       - name: Set up node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v3.9.1
         with:
           node-version: ${{ github.event.inputs.nodeVersion || env.NODE_VERSION }}
           registry-url: 'https://registry.npmjs.org'
@@ -393,7 +393,7 @@ jobs:
 
       - name: Upload React tarball
         if: github.event.inputs.dryVersion == 'true' || github.event_name == 'schedule'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: react-tarball
           path: ${{ env.WORKING_DIRECTORY }}/${{ steps.pack.outputs.TARBALL }}
@@ -415,7 +415,7 @@ jobs:
     if: github.event.inputs.dryVersion != 'true' && github.event_name != 'schedule' && (needs.create-release-branch.result == 'failure' || needs.release-core.result == 'failure' || needs.release-angular-17.result == 'failure' || needs.release-react.result == 'failure')
     steps:
       - name: Download version
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v4.3.0
         with:
           name: version
           path: packages/core
@@ -430,7 +430,7 @@ jobs:
     if: github.event.inputs.dryVersion != 'true' && github.event_name != 'schedule' && (needs.create-release-branch.result == 'success' && needs.release-core.result == 'success' && needs.release-angular-17.result == 'success' && needs.release-react.result == 'success')
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           ref: ${{ needs.create-release-branch.outputs.branch }}
           fetch-depth: 0 # Fetch all branches
@@ -468,14 +468,14 @@ jobs:
       WORKING_DIRECTORY: packages/core
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           ref: develop
           fetch-depth: 0 # Fetch all branches
           token: ${{ secrets.GH_PERSONAL_ACCESS_TOKEN }} # Use the token for authentication
 
       - name: Set up node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v3.9.1
         with:
           node-version: ${{ github.event.inputs.nodeVersion || env.NODE_VERSION }}
           registry-url: 'https://registry.npmjs.org'
@@ -501,7 +501,7 @@ jobs:
     if: github.event.inputs.dryVersion != 'true' && needs.create-git-tag.result == 'success' && needs.merge-release-branch-into-develop.result == 'success' && github.event_name != 'schedule'
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           ref: develop
           fetch-depth: 0 # Fetch all branches
