@@ -29,6 +29,7 @@ updates:
       include: 'scope'
     labels:
       - 'dependencies'
+      - 'javascript'
 
   - package-ecosystem: 'github-actions'
     directory: '/'
