@@ -82,16 +82,19 @@ jobs:
           TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
         run: |
           sections=$(
+            first=true
+
             for audit in vulnerabilities signatures deprecations engines; do
               outcome="${audit^^}_OUTCOME"
 
               if [[ "${!outcome}" == "failure" ]]; then
                 jq --null-input \
+                  --argjson first "$first" \
                   --arg heading "${audit^}" \
                   --arg description "$(tail --bytes 4000 "$RUNNER_TEMP/$audit.log")" \
                   '{
                     type: "Container",
-                    showBorder: true,
+                    separator: ($first | not),
                     "items": [
                       {
                         type: "TextBlock",
@@ -109,6 +112,8 @@ jobs:
                       }
                     ]
                   }'
+
+                first=false
               fi
             done | jq --slurp '.'
           )
@@ -153,7 +158,7 @@ jobs:
                             items: [
                               {
                                 type: "Badge",
-                                text: $branch,
+                                text: ($branch | ascii_upcase),
                                 style: (if $branch == "main" then "Attention" else "Subtle" end),
                                 size: "Medium",
                                 shape: "Rounded",
