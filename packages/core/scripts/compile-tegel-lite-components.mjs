@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import sass from 'sass';
-import { SHIPPED_COMPONENTS } from '../src/tegel-lite/shipped-components.js';
+import { SHIPPED_COMPONENTS } from '../src/tegel-lite/shipped-components.mjs';
 
 // Define __dirname equivalent for ES modules
 const fileName = fileURLToPath(import.meta.url);

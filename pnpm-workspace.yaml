@@ -25,5 +25,4 @@ allowBuilds:
   lmdb: true
   msgpackr-extract: true
 
-minimumReleaseAgeExclude:
-  - aws-cdk@2.1150.0
+minimumReleaseAge: 1440 # 24 hours
