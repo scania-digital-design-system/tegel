@@ -35,7 +35,7 @@
     "build:core:docker:playwright": "docker build --file playwright.Dockerfile --target core --tag tegel-playwright:core .",
     "build:tegel-lite:docker:playwright": "docker build --file playwright.Dockerfile --target tegel-lite --tag tegel-playwright:tegel-lite .",
     "run:core:docker:playwright": "docker run --env TEST_TARGET=core --mount type=bind,source=$(pwd)/packages/core/src,target=/app/packages/core/src --init --ipc=host --rm tegel-playwright:core",
-    "run:tegel-lite:docker:playwright": "docker run --env TEST_TARGET=tegel-lite --mount type=bind,source=$(pwd)/packages/tegel-lite/tests,target=/app/packages/tegel-lite/tests --init --ipc=host --rm tegel-playwright:tegel-lite",
+    "run:tegel-lite:docker:playwright": "docker run --env TEST_TARGET=tegel-lite --mount type=bind,source=$(pwd)/packages/tegel-lite,target=/app/packages/tegel-lite --init --ipc=host --rm tegel-playwright:tegel-lite",
     "filter:core": "pnpm --filter @scania/tegel",
     "filter:angular-17": "pnpm --filter angular-17",
     "filter:react": "pnpm --filter @scania/tegel-react",
