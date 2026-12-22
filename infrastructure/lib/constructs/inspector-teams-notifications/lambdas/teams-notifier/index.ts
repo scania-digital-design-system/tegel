@@ -133,7 +133,7 @@ const buildCard = (
             wrap: true,
           },
         ],
-        actions: [{ type: 'Action.OpenUrl', title: 'View finding in AWS', url: link }],
+        actions: [{ type: 'Action.OpenUrl', title: 'View finding on AWS', url: link }],
       },
     },
   ],
