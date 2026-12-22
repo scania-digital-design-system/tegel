@@ -14,7 +14,7 @@ catalog:
   '@types/react': '19.3.3'
   '@types/react-dom': '19.3.0'
   del: '9.0.1'
-  glob: '15.0.0'
+  glob: '15.0.9'
   sass: '1.108.2'
   typescript: '6.0.3'
 
@@ -25,4 +25,14 @@ allowBuilds:
   msgpackr-extract: true
 
 overrides:
-  glob: ^15.0.9
+  # TODO: Remove this override once no installed package pulls in a deprecated glob (<15.0.9) or inflight.
+  # Currently forced onto: scss-bundle > globs (glob ^7.1.1, no newer globs/scss-bundle release)
+  # and style-dictionary > @bundled-es-modules/glob (glob 13.x).
+  # Check with `pnpm audit deprecations` after removing it.
+  glob: '^15.0.9'
+
+  # TODO: Remove this override once @angular/build depends on rolldown-plugin-dts >=0.31.0.
+  # Older versions depend on the deprecated dts-resolver (flagged by `pnpm audit deprecations`).
+  # It also causes an unmet `rolldown` peer (^1.5.0 wanted, @angular/build pins 1.3.1) in `pnpm peers check`;
+  # that goes away together with this override.
+  rolldown-plugin-dts: '^0.31.0'
