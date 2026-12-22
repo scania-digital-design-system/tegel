@@ -14,10 +14,11 @@ icons/dist
 color/dist
 grid/dist
 
+infrastructure/cdk.out
+
 *~
 *.sw[mnpcod]
 *.log
-*.lock
 *.tmp
 *.tmp.*
 log.txt
