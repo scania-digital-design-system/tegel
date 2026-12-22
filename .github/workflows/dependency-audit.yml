@@ -28,13 +28,14 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ matrix.ref }}
 
-      - name: Setup pnpm
-        uses: pnpm/setup@v3
+      - name: Setup node and pnpm
+        uses: pnpm/setup@v3.2.0
         with:
+          cache: true
           install: false
 
       - name: Node version
