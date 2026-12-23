@@ -6,7 +6,7 @@ workflows:
     '.github/workflows/accessibility-test.yml':
         - 'actions/checkout@v3.7.0'
         - 'actions/setup-node@v3.9.1'
-        - 'daun/playwright-report-summary@v3.11.0'
+        - 'daun/playwright-report-summary@v4.1.1'
         - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/auto-author-assign.yml':
         - 'toshimaru/auto-author-assign@v2.1.1'
@@ -31,7 +31,7 @@ workflows:
         - 'actions/checkout@v4.4.0'
         - 'actions/setup-node@v4.4.0'
         - 'actions/upload-artifact@v4.6.2'
-        - 'daun/playwright-report-summary@v3.11.0'
+        - 'daun/playwright-report-summary@v4.1.1'
         - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/tegel-lite-release.yml':
         - 'actions/checkout@v4.4.0'
@@ -74,9 +74,9 @@ dependencies:
         commit: 'sha1-ea165f8d65b6e75b540449e92b4886f43607fa02'
         owner_id: 44036562
         repo_id: 192625955
-    'daun/playwright-report-summary@v3.11.0':
-        ref: 'v3.11.0'
-        commit: 'sha1-1229105480a2a4bdd91598d8a146fbab41343fce'
+    'daun/playwright-report-summary@v4.1.1':
+        ref: 'v4.1.1'
+        commit: 'sha1-5359ae22f265fd2dfdb7744a0cc6614c5c3abde6'
         owner_id: 22225348
         repo_id: 688555811
     'pnpm/action-setup@v6.1.1':
