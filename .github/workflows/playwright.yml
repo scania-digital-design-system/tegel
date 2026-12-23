@@ -32,7 +32,7 @@ jobs:
         working-directory: packages/core
         run: HOME=/root pnpm exec playwright test
 
-      - uses: daun/playwright-report-summary@v3.11.0
+      - uses: daun/playwright-report-summary@v4.1.1
         env:
           FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
         if: always()
@@ -79,7 +79,7 @@ jobs:
         working-directory: packages/tegel-lite
         run: HOME=/root pnpm exec playwright test
 
-      - uses: daun/playwright-report-summary@v3.11.0
+      - uses: daun/playwright-report-summary@v4.1.1
         env:
           FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
         if: always()
