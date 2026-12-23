@@ -149,7 +149,7 @@ jobs:
           cache: true
 
       - name: Set up node
-        uses: actions/setup-node@v3.9.1
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ github.event.inputs.nodeVersion || env.NODE_VERSION }}
           registry-url: 'https://registry.npmjs.org'
@@ -247,7 +247,7 @@ jobs:
           cache: true
 
       - name: Set up node
-        uses: actions/setup-node@v3.9.1
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ github.event.inputs.nodeVersion || env.NODE_VERSION }}
           registry-url: 'https://registry.npmjs.org'
@@ -309,7 +309,7 @@ jobs:
           cache: true
 
       - name: Set up node
-        uses: actions/setup-node@v3.9.1
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ github.event.inputs.nodeVersion || env.NODE_VERSION }}
           registry-url: 'https://registry.npmjs.org'
@@ -367,7 +367,7 @@ jobs:
           cache: true
 
       - name: Set up node
-        uses: actions/setup-node@v3.9.1
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ github.event.inputs.nodeVersion || env.NODE_VERSION }}
           registry-url: 'https://registry.npmjs.org'
@@ -475,7 +475,7 @@ jobs:
           token: ${{ secrets.GH_PERSONAL_ACCESS_TOKEN }} # Use the token for authentication
 
       - name: Set up node
-        uses: actions/setup-node@v3.9.1
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ github.event.inputs.nodeVersion || env.NODE_VERSION }}
           registry-url: 'https://registry.npmjs.org'
