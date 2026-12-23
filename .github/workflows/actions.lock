@@ -4,51 +4,41 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/accessibility-test.yml':
-        - 'actions/checkout@v3.7.0'
+        - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v3.9.1'
         - 'daun/playwright-report-summary@v3.11.0'
         - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/auto-author-assign.yml':
         - 'toshimaru/auto-author-assign@v2.1.1'
     '.github/workflows/beta-release.yml':
-        - 'actions/checkout@v4.4.0'
+        - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v3.9.1'
         - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/cleanup-dry-branches.yml':
-        - 'actions/checkout@v4.4.0'
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/dependabot-rebase-check.yml':
-        - 'actions/checkout@v4.4.0'
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/dependency-audit.yml':
         - 'actions/checkout@v7.0.1'
         - 'pnpm/setup@v3.2.0'
     '.github/workflows/holy-grail.yml':
-        - 'actions/checkout@v4.4.0'
+        - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v4.3.0'
         - 'actions/setup-node@v3.9.1'
         - 'actions/upload-artifact@v4.6.2'
         - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/playwright.yml':
-        - 'actions/checkout@v4.4.0'
+        - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v4.4.0'
         - 'actions/upload-artifact@v4.6.2'
         - 'daun/playwright-report-summary@v3.11.0'
         - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/tegel-lite-release.yml':
-        - 'actions/checkout@v4.4.0'
+        - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v3.9.1'
         - 'actions/upload-artifact@v4.6.2'
         - 'pnpm/action-setup@v6.1.1'
 dependencies:
-    'actions/checkout@v3.7.0':
-        ref: 'v3.7.0'
-        commit: 'sha1-a37ce9120846195fa4ece8f58b268e6043cb2f26'
-        owner_id: 44036562
-        repo_id: 197814629
-    'actions/checkout@v4.4.0':
-        ref: 'v4.4.0'
-        commit: 'sha1-11d5960a326750d5838078e36cf38b85af677262'
-        owner_id: 44036562
-        repo_id: 197814629
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
