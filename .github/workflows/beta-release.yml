@@ -67,7 +67,7 @@ jobs:
           cache: true
 
       - name: Set up Node.js
-        uses: actions/setup-node@v3.9.1
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ inputs.nodeVersion }}
           registry-url: 'https://registry.npmjs.org/'
@@ -158,7 +158,7 @@ jobs:
           cache: true
 
       - name: Set up Node.js
-        uses: actions/setup-node@v3.9.1
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ inputs.nodeVersion }}
           registry-url: 'https://registry.npmjs.org'
@@ -251,7 +251,7 @@ jobs:
           cache: true
 
       - name: Set up Node.js
-        uses: actions/setup-node@v3.9.1
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ inputs.nodeVersion }}
           registry-url: 'https://registry.npmjs.org'
@@ -336,7 +336,7 @@ jobs:
           cache: true
 
       - name: Set up Node.js
-        uses: actions/setup-node@v3.9.1
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ inputs.nodeVersion }}
           registry-url: 'https://registry.npmjs.org'
