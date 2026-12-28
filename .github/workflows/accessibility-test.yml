@@ -1,14 +1,26 @@
 name: Accessibility Tests
+
 on:
   push:
-    branches: [main, develop]
+    branches:
+      - main
+      - develop
   pull_request:
-    branches: [main, develop]
+    branches:
+      - main
+      - develop
+
 jobs:
   playwright-axe:
     runs-on: ubuntu-22.04
+
+    permissions:
+      contents: read
+      pull-requests: write
+
     steps:
       - uses: actions/checkout@v7.0.1
+
       - uses: pnpm/action-setup@v6.1.1
         with:
           cache: true
