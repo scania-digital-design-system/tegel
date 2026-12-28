@@ -1,16 +1,29 @@
 name: Playwright
+
 on:
   push:
-    branches: [main, develop]
+    branches:
+      - main
+      - develop
   pull_request:
-    branches: [main, develop]
+    branches:
+      - main
+      - develop
+
 jobs:
   test:
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pull-requests: write
+
     container:
       image: mcr.microsoft.com/playwright:v1.66.0-jammy
+
     steps:
       - uses: actions/checkout@v7.0.1
+
       - uses: pnpm/action-setup@v6.1.1
         with:
           cache: true
@@ -32,7 +45,7 @@ jobs:
         working-directory: packages/core
         run: HOME=/root pnpm exec playwright test
 
-      - uses: daun/playwright-report-summary@v3.11.0
+      - uses: daun/playwright-report-summary@v4.1.1
         env:
           FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
         if: always()
@@ -50,10 +63,17 @@ jobs:
 
   test-lite:
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pull-requests: write
+
     container:
       image: mcr.microsoft.com/playwright:v1.66.0-jammy
+
     steps:
       - uses: actions/checkout@v7.0.1
+
       - uses: pnpm/action-setup@v6.1.1
         with:
           cache: true
@@ -79,7 +99,7 @@ jobs:
         working-directory: packages/tegel-lite
         run: HOME=/root pnpm exec playwright test
 
-      - uses: daun/playwright-report-summary@v3.11.0
+      - uses: daun/playwright-report-summary@v4.1.1
         env:
           FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
         if: always()
