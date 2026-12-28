@@ -105,7 +105,7 @@ jobs:
         run: echo "PACKAGE_VERSION=$(jq -r .version package.json)" >> $GITHUB_OUTPUT
 
       - name: Save version as artifact
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: version
           path: packages/core/package.json # assuming the version is saved here
@@ -204,7 +204,7 @@ jobs:
 
       - name: Upload Core tarball
         if: github.event.inputs.dryVersion == 'true' || github.event_name == 'schedule'
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: core-tarball
           path: ${{ env.WORKING_DIRECTORY }}/${{ steps.pack.outputs.TARBALL }}
@@ -333,7 +333,7 @@ jobs:
 
       - name: Upload Angular-17 tarball
         if: github.event.inputs.dryVersion == 'true' || github.event_name == 'schedule'
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: angular-17-tarball
           path: ${{ env.WORKING_DIRECTORY }}/dist/components/${{ steps.pack.outputs.TARBALL }}
@@ -392,7 +392,7 @@ jobs:
 
       - name: Upload React tarball
         if: github.event.inputs.dryVersion == 'true' || github.event_name == 'schedule'
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: react-tarball
           path: ${{ env.WORKING_DIRECTORY }}/${{ steps.pack.outputs.TARBALL }}
