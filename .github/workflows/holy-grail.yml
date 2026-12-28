@@ -257,7 +257,7 @@ jobs:
 
       - name: Download Core tarball
         if: github.event.inputs.dryVersion == 'true' || github.event_name == 'schedule'
-        uses: actions/download-artifact@v4.3.0
+        uses: actions/download-artifact@v8.0.2
         with:
           name: core-tarball
           path: core-tarball
@@ -415,7 +415,7 @@ jobs:
     if: github.event.inputs.dryVersion != 'true' && github.event_name != 'schedule' && (needs.create-release-branch.result == 'failure' || needs.release-core.result == 'failure' || needs.release-angular-17.result == 'failure' || needs.release-react.result == 'failure')
     steps:
       - name: Download version
-        uses: actions/download-artifact@v4.3.0
+        uses: actions/download-artifact@v8.0.2
         with:
           name: version
           path: packages/core
