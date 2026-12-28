@@ -58,7 +58,7 @@ jobs:
       WORKING_DIRECTORY: packages/core
     steps:
       - name: Check out code
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.inputs.branch }}
 
@@ -149,7 +149,7 @@ jobs:
       WORKING_DIRECTORY: packages/angular-17
     steps:
       - name: Check out code
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.inputs.branch }}
 
@@ -241,7 +241,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.inputs.branch }}
           fetch-depth: 0
@@ -326,7 +326,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.inputs.branch }}
           fetch-depth: 0
