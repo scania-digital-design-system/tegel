@@ -261,7 +261,6 @@ jobs:
         with:
           name: core-tarball
           path: core-tarball
-          extract: true
 
       - name: Angular 17 wrapper - install Core tarball (dry run)
         if: github.event.inputs.dryVersion == 'true' || github.event_name == 'schedule'
