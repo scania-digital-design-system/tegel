@@ -405,7 +405,7 @@
   },
   "dependencies": {
     "@popperjs/core": "2.11.8",
-    "@stencil/core": "^4.45.6"
+    "@stencil/core": "^4.45.8"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -432,7 +432,7 @@
     "sass": "catalog:",
     "serve": "^14.2.8",
     "storybook": "11.0.7",
-    "vite": "^8.4.2"
+    "vite": "^8.4.6"
   },
   "license": "MIT"
 }

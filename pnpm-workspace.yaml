@@ -10,12 +10,12 @@ packages:
   - 'infrastructure'
 
 catalog:
-  '@playwright/test': '1.66.0'
+  '@playwright/test': '1.66.1'
   '@types/node': '26.6.12'
   '@types/react': '19.3.4'
   '@types/react-dom': '19.3.0'
   del: '9.0.1'
-  glob: '15.0.9'
+  glob: '15.0.12'
   sass: '1.109.0'
   typescript: '6.0.3'
 
