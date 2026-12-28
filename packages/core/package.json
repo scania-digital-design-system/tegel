@@ -415,10 +415,10 @@
     "@stencil/playwright": "^0.6.2",
     "@stencil/react-output-target": "1.9.0",
     "@stencil/sass": "3.3.4",
-    "@storybook/addon-a11y": "11.0.7",
-    "@storybook/addon-docs": "11.0.7",
-    "@storybook/builder-vite": "11.0.7",
-    "@storybook/html-vite": "11.0.7",
+    "@storybook/addon-a11y": "11.0.8",
+    "@storybook/addon-docs": "11.0.8",
+    "@storybook/builder-vite": "11.0.8",
+    "@storybook/html-vite": "11.0.8",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
@@ -431,7 +431,7 @@
     "prettier": "3.10.3",
     "sass": "catalog:",
     "serve": "^14.2.8",
-    "storybook": "11.0.7",
+    "storybook": "11.0.8",
     "vite": "^8.4.2"
   },
   "license": "MIT"

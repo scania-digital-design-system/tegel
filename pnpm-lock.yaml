@@ -305,8 +305,8 @@ importers:
         specifier: ^10.1.9
         version: 10.2.0(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))
       eslint-plugin-storybook:
-        specifier: 11.0.7
-        version: 11.0.7(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(supports-color@11.0.0)(typescript@6.0.3)
+        specifier: 11.0.8
+        version: 11.0.8(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(supports-color@11.0.0)(typescript@6.0.3)
       husky:
         specifier: ^9.1.7
         version: 9.1.7
@@ -494,17 +494,17 @@ importers:
         specifier: 3.3.4
         version: 3.3.4(@stencil/core@4.45.7)
       '@storybook/addon-a11y':
-        specifier: 11.0.7
-        version: 11.0.7(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))
+        specifier: 11.0.8
+        version: 11.0.8(storybook@11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))
       '@storybook/addon-docs':
-        specifier: 11.0.7
-        version: 11.0.7(@types/react@19.3.4)(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))
+        specifier: 11.0.8
+        version: 11.0.8(@types/react@19.3.4)(storybook@11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))
       '@storybook/builder-vite':
-        specifier: 11.0.7
-        version: 11.0.7(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16)(yaml@2.9.1))
+        specifier: 11.0.8
+        version: 11.0.8(storybook@11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16)(yaml@2.9.1))
       '@storybook/html-vite':
-        specifier: 11.0.7
-        version: 11.0.7(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16)(yaml@2.9.1))
+        specifier: 11.0.8
+        version: 11.0.8(storybook@11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16)(yaml@2.9.1))
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -516,7 +516,7 @@ importers:
         version: 19.3.0(@types/react@19.3.4)
       '@vueless/storybook-dark-mode':
         specifier: ^10.0.8
-        version: 10.0.8(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))
+        version: 10.0.8(storybook@11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))
       axe-core:
         specifier: ^4.14.1
         version: 4.14.1
@@ -542,8 +542,8 @@ importers:
         specifier: ^14.2.8
         version: 14.2.8(supports-color@11.0.0)
       storybook:
-        specifier: 11.0.7
-        version: 11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
+        specifier: 11.0.8
+        version: 11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
       vite:
         specifier: ^8.4.2
         version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16)(yaml@2.9.1)
@@ -2833,39 +2833,39 @@ packages:
     peerDependencies:
       '@stencil/core': ^4.0.0 || ^5.0.0 || >=5.0.0-alpha.19 <5.0.0-next.0
 
-  '@storybook/addon-a11y@11.0.7':
-    resolution: {integrity: sha512-jIkuC/nZZA5CvjLA690KO9ynRaUO8nfb5ci8Ph/nPchPTw4grRTrO4tFieB16P/lbwL1WFLwPwxsdZgeFkJx7w==}
+  '@storybook/addon-a11y@11.0.8':
+    resolution: {integrity: sha512-0atuOFersZEceYnsPWtCF+FD0UHMlFdP35+bfz0gNCzDCYeTBIODK9lZHunCtaxeOqSjPglI0cB1TAadQXSx9A==}
     peerDependencies:
-      storybook: ^11.0.7
+      storybook: ^11.0.8
 
-  '@storybook/addon-docs@11.0.7':
-    resolution: {integrity: sha512-r+6/ww+RZRhfbQbT1BOxA8w4yLlvtqleNyNF65g3Yi7/Ih9vOoxcQmwj2Yy5ZEPVH5mNlTzxUDJKiRFQCbQD3w==}
+  '@storybook/addon-docs@11.0.8':
+    resolution: {integrity: sha512-6OoMgg/+YIRydej4/VcKX3jTJMGaVs58jLn/BgKtCNaeeWpC1huV9vi3cN+JcidT3r5TU0OVm4kdf0+7ypW0pg==}
     peerDependencies:
       '@types/react': ^18.0.0 || ^19.0.0
-      storybook: ^11.0.7
+      storybook: ^11.0.8
     peerDependenciesMeta:
       '@types/react':
         optional: true
 
-  '@storybook/builder-vite@11.0.7':
-    resolution: {integrity: sha512-rmVtr4oQTgL3M8JQBMPmyMR8ya9QdnHG52nhSHuXFT8lK+FpYwflkdgshoUPXm5JfGomsgX+UeOVaACQ0TzvHg==}
+  '@storybook/builder-vite@11.0.8':
+    resolution: {integrity: sha512-UiSxbqji18EKYCeQAqPGvxo3o1hO26sHHWI7gSk8pu1a85fz2URgrpTvvbzPg7uO6na2OTQNObvxBsOByIEsYA==}
     peerDependencies:
-      storybook: ^11.0.7
+      storybook: ^11.0.8
       vite: ^6.3.0 || ^7.0.0 || ^8.0.0
 
   '@storybook/global@5.0.0':
     resolution: {integrity: sha512-FcOqPAXACP0I3oJ/ws6/rrPT9WGhu915Cg8D02a9YxLo0DE9zI+a9A5gRGvmQ09fiWPukqI8ZAEoQEdWUKMQdQ==}
 
-  '@storybook/html-vite@11.0.7':
-    resolution: {integrity: sha512-doCy7BdTrwiJ7I6j3pD2/ibpK3Takl+r50sZB/sqPJrjFofqUMpugJ0YCoaBEcciYH+GWIayJWxtavAbbbOe5Q==}
+  '@storybook/html-vite@11.0.8':
+    resolution: {integrity: sha512-1jjbjTRG8A94qp2OSFCd+9BL1JdqGs4GH4IcI3gUGBEwRnOXMH9akpB8CVg/+h09zHVAXTrVE5gNoVbhoWqd0g==}
     peerDependencies:
-      storybook: ^11.0.7
+      storybook: ^11.0.8
       vite: ^6.3.0 || ^7.0.0 || ^8.0.0
 
-  '@storybook/html@11.0.7':
-    resolution: {integrity: sha512-p4mUdrm+4BITO9oRj7TkRRLelJ8MC8lxRxctNhH8oj/APr4LWCu2cwZ2mqhOc7NdwRNOBHqUew6HwE1OCjF86Q==}
+  '@storybook/html@11.0.8':
+    resolution: {integrity: sha512-YV9UVn1qGwOAZ7yoj+uHTmD5Ubi8tEIdqaxlokjOAtMMM23KiDzxbtaA71ALbykKhlAJ30ayOjhqb116mnoP/w==}
     peerDependencies:
-      storybook: ^11.0.7
+      storybook: ^11.0.8
 
   '@storybook/icons@2.2.0':
     resolution: {integrity: sha512-FpUB/xizIrV1ILhCIYFo+TtQNN9YEoLjfcnAW0JtOXL+BcM2aisSysI0B54JMWDnljriXySBHgN6ps4s9lb75A==}
@@ -3791,8 +3791,8 @@ packages:
     peerDependencies:
       eslint: '>=7.0.0'
 
-  eslint-plugin-storybook@11.0.7:
-    resolution: {integrity: sha512-js2DoEQcam320cERayzMyWvFtaYr+ypHydLSltYGqzR0IiF0jf245/S9yReq+SBEvN/MCIuas957KUmcnf7IAw==}
+  eslint-plugin-storybook@11.0.8:
+    resolution: {integrity: sha512-+FEVrvfRkIKF6V2e4CIAoe2Aj5aymaAX/RjiNtJAgF+UAm9VQ3xv+qGYn0HNXQzIkmf41hE/U2t9VpXHLa4pMw==}
     peerDependencies:
       eslint: '>=8'
 
@@ -5396,8 +5396,8 @@ packages:
     resolution: {integrity: sha512-eCPu1qRxPVkl5605OTWF8Wz40b4Mf45NY5LQmVPQ599knfs5QhASUm9GbJ5BDMDOXgrnh0wyEdvzmL//YMlw0A==}
     engines: {node: '>=18'}
 
-  storybook@11.0.7:
-    resolution: {integrity: sha512-3oejecD4iSB2OZEU60J9rETtvFzcUV0B9KunnAqbBDLd8sQLvESdJXNfJzqUNiFVVrpp9UhQ6Qvbj6UVTjXWIg==}
+  storybook@11.0.8:
+    resolution: {integrity: sha512-EJgzjTbKlu29dwdajdydUgneQqKX1qyfwlLdB4FzhfOhS5qfw9yF7EfpfDrrbpq9SNEYSTOsSE5twq/aOaH1zw==}
     hasBin: true
     peerDependencies:
       '@types/react': ^18.0.0 || ^19.0.0
@@ -7894,39 +7894,39 @@ snapshots:
       '@stencil/core': 4.45.7
       sass-embedded: 1.109.0
 
-  '@storybook/addon-a11y@11.0.7(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))':
+  '@storybook/addon-a11y@11.0.8(storybook@11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))':
     dependencies:
       axe-core: 4.14.1
-      storybook: 11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
+      storybook: 11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
 
-  '@storybook/addon-docs@11.0.7(@types/react@19.3.4)(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))':
+  '@storybook/addon-docs@11.0.8(@types/react@19.3.4)(storybook@11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))':
     dependencies:
       '@mdx-js/react': 3.1.1(@types/react@19.3.4)(react@19.3.1)
       '@storybook/icons': 2.2.0(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
+      storybook: 11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
       unplugin: 2.3.11
     optionalDependencies:
       '@types/react': 19.3.4
 
-  '@storybook/builder-vite@11.0.7(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16)(yaml@2.9.1))':
+  '@storybook/builder-vite@11.0.8(storybook@11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16)(yaml@2.9.1))':
     dependencies:
-      storybook: 11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
+      storybook: 11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
       vite: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16)(yaml@2.9.1)
 
   '@storybook/global@5.0.0': {}
 
-  '@storybook/html-vite@11.0.7(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16)(yaml@2.9.1))':
+  '@storybook/html-vite@11.0.8(storybook@11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16)(yaml@2.9.1))':
     dependencies:
-      '@storybook/builder-vite': 11.0.7(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16)(yaml@2.9.1))
-      '@storybook/html': 11.0.7(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))
-      storybook: 11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
+      '@storybook/builder-vite': 11.0.8(storybook@11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16)(yaml@2.9.1))
+      '@storybook/html': 11.0.8(storybook@11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))
+      storybook: 11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
       vite: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16)(yaml@2.9.1)
 
-  '@storybook/html@11.0.7(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))':
+  '@storybook/html@11.0.8(storybook@11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))':
     dependencies:
-      storybook: 11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
+      storybook: 11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
       ts-dedent: 2.3.0
 
   '@storybook/icons@2.2.0(react@19.3.1)':
@@ -8181,11 +8181,11 @@ snapshots:
 
   '@vitest/spy@5.1.2': {}
 
-  '@vueless/storybook-dark-mode@10.0.8(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))':
+  '@vueless/storybook-dark-mode@10.0.8(storybook@11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))':
     dependencies:
       '@storybook/global': 5.0.0
       lodash-es: 4.18.1
-      storybook: 11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
+      storybook: 11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
 
   '@yuku-toolchain/darwin-arm64@0.30.2':
     optional: true
@@ -8881,7 +8881,7 @@ snapshots:
     dependencies:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@11.0.0)
 
-  eslint-plugin-storybook@11.0.7(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(supports-color@11.0.0)(typescript@6.0.3):
+  eslint-plugin-storybook@11.0.8(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(supports-color@11.0.0)(typescript@6.0.3):
     dependencies:
       '@typescript-eslint/types': 8.77.0
       '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(supports-color@11.0.0)(typescript@6.0.3)
@@ -10515,7 +10515,7 @@ snapshots:
 
   stdin-discarder@0.3.2: {}
 
-  storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1):
+  storybook@11.0.8(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1):
     dependencies:
       '@storybook/global': 5.0.0
       '@storybook/icons': 2.2.0(react@19.3.1)
