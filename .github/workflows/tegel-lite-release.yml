@@ -52,7 +52,7 @@ jobs:
           cache: true
 
       - name: Set up Node.js
-        uses: actions/setup-node@v3.9.1
+        uses: actions/setup-node@v7.2.0
         env:
           FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
         with:
@@ -172,7 +172,7 @@ jobs:
           token: ${{ secrets.GH_PERSONAL_ACCESS_TOKEN }} # Use the token for authentication
 
       - name: Set up node
-        uses: actions/setup-node@v3.9.1
+        uses: actions/setup-node@v7.2.0
         env:
           FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
         with:
