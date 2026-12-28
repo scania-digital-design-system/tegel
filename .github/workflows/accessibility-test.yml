@@ -8,7 +8,7 @@ jobs:
   playwright-axe:
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v3.7.0
+      - uses: actions/checkout@v7.0.1
       - uses: pnpm/action-setup@v6.1.1
         with:
           cache: true

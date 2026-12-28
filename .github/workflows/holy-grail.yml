@@ -73,7 +73,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.inputs.branch || 'develop' }}
 
@@ -138,7 +138,7 @@ jobs:
       WORKING_DIRECTORY: packages/core
     steps:
       - name: Check out code
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.create-release-branch.outputs.branch }}
           fetch-depth: 0 # Fetch all branches
@@ -237,7 +237,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.create-release-branch.outputs.branch }}
           fetch-depth: 1 # Fetch just the release branch
@@ -299,7 +299,7 @@ jobs:
       WORKING_DIRECTORY: packages/angular-17
     steps:
       - name: Check out code
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.create-release-branch.outputs.branch }}
           fetch-depth: 1 # Fetch just the release branch
@@ -357,7 +357,7 @@ jobs:
       WORKING_DIRECTORY: packages/react
     steps:
       - name: Check out code
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.create-release-branch.outputs.branch }}
           fetch-depth: 1 # Fetch just the release branch
@@ -430,7 +430,7 @@ jobs:
     if: github.event.inputs.dryVersion != 'true' && github.event_name != 'schedule' && (needs.create-release-branch.result == 'success' && needs.release-core.result == 'success' && needs.release-angular-17.result == 'success' && needs.release-react.result == 'success')
     steps:
       - name: Check out code
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.create-release-branch.outputs.branch }}
           fetch-depth: 0 # Fetch all branches
@@ -468,7 +468,7 @@ jobs:
       WORKING_DIRECTORY: packages/core
     steps:
       - name: Check out code
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@v7.0.1
         with:
           ref: develop
           fetch-depth: 0 # Fetch all branches
@@ -501,7 +501,7 @@ jobs:
     if: github.event.inputs.dryVersion != 'true' && needs.create-git-tag.result == 'success' && needs.merge-release-branch-into-develop.result == 'success' && github.event_name != 'schedule'
     steps:
       - name: Check out code
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@v7.0.1
         with:
           ref: develop
           fetch-depth: 0 # Fetch all branches
