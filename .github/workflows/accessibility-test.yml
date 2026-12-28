@@ -32,7 +32,7 @@ jobs:
         working-directory: packages/core
         run: pnpm exec playwright test --config "playwright-axe.config.ts"
 
-      - uses: daun/playwright-report-summary@v3.11.0
+      - uses: daun/playwright-report-summary@v4.1.1
         if: always()
         with:
           report-file: ./packages/core/accessibility-results.json
