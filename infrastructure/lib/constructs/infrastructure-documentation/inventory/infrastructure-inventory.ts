@@ -5,6 +5,7 @@ import { AccountOverviewFunction } from './account-overview-function.ts';
 import { RegionsOverviewFunction } from './regions-overview-function.ts';
 import { ResourceDistributionFunction } from './resource-distribution-function.ts';
 import { ResourcesOverviewFunction } from './resources-overview-function.ts';
+import { SecurityFindingsFunction } from './security-findings-function.ts';
 
 /** Infrastructure inventory feature: a CloudWatch dashboard and the Lambda functions behind its widgets. */
 export class InfrastructureInventory extends Construct {
@@ -16,6 +17,7 @@ export class InfrastructureInventory extends Construct {
   public readonly regionsOverview: RegionsOverviewFunction;
   public readonly resourcesOverview: ResourcesOverviewFunction;
   public readonly resourceDistribution: ResourceDistributionFunction;
+  public readonly securityFindings: SecurityFindingsFunction;
 
   constructor(scope: Construct, id: string) {
     super(scope, id);
@@ -33,6 +35,10 @@ export class InfrastructureInventory extends Construct {
     });
 
     this.resourceDistribution = new ResourceDistributionFunction(this, 'ResourceDistribution', {
+      namePrefix: InfrastructureInventory.namePrefix,
+    });
+
+    this.securityFindings = new SecurityFindingsFunction(this, 'SecurityFindings', {
       namePrefix: InfrastructureInventory.namePrefix,
     });
 
@@ -74,6 +80,12 @@ export class InfrastructureInventory extends Construct {
         title: 'Resource distribution',
         width: 24,
         height: 18,
+      }),
+      new cloudwatch.CustomWidget({
+        functionArn: this.securityFindings.functionArn,
+        title: 'Security findings',
+        width: 24,
+        height: 7,
       }),
     );
 
