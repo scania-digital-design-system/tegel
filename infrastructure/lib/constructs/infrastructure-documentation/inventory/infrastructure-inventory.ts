@@ -2,6 +2,7 @@ import * as cdk from 'aws-cdk-lib/core';
 import * as cloudwatch from 'aws-cdk-lib/aws-cloudwatch';
 import { Construct } from 'constructs';
 import { AccountOverviewFunction } from './account-overview-function.ts';
+import { RegionsOverviewFunction } from './regions-overview-function.ts';
 
 /** Infrastructure inventory feature: a CloudWatch dashboard and the Lambda functions behind its widgets. */
 export class InfrastructureInventory extends Construct {
@@ -10,11 +11,16 @@ export class InfrastructureInventory extends Construct {
 
   public readonly dashboard: cloudwatch.Dashboard;
   public readonly accountOverview: AccountOverviewFunction;
+  public readonly regionsOverview: RegionsOverviewFunction;
 
   constructor(scope: Construct, id: string) {
     super(scope, id);
 
     this.accountOverview = new AccountOverviewFunction(this, 'AccountOverview', {
+      namePrefix: InfrastructureInventory.namePrefix,
+    });
+
+    this.regionsOverview = new RegionsOverviewFunction(this, 'RegionsOverview', {
       namePrefix: InfrastructureInventory.namePrefix,
     });
 
@@ -38,6 +44,12 @@ export class InfrastructureInventory extends Construct {
         title: 'Account overview',
         width: 24,
         height: 8,
+      }),
+      new cloudwatch.CustomWidget({
+        functionArn: this.regionsOverview.functionArn,
+        title: 'Regions overview',
+        width: 24,
+        height: 12,
       }),
     );
 

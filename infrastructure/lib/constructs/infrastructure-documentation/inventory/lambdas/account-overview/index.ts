@@ -82,7 +82,7 @@ const searchRegionResources = async (region: string): Promise<RegionResourcesRep
     global: 0,
     regional: 0,
     services: new Set(),
-    complete: false,
+    complete: true,
   };
   let nextToken: string | undefined;
 
@@ -91,7 +91,7 @@ const searchRegionResources = async (region: string): Promise<RegionResourcesRep
       new SearchCommand({ QueryString: '', MaxResults: 1000, NextToken: nextToken }),
     );
 
-    report.complete = response.Count?.Complete ?? false;
+    report.complete &&= response.Count?.Complete ?? false;
 
     (response.Resources ?? []).forEach(({ Region, Service }) => {
       if (Region === GLOBAL_REGION) report.global++;
