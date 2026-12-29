@@ -52,10 +52,10 @@ export class InfrastructureInventory extends Construct {
         markdown: [
           '# Infrastructure inventory',
           '',
-          'An overview of the AWS infrastructure deployed within this account, providing visibility into the resources, services and regions that make up our infrastructure.',
+          "An overview of the account's infrastructure, resource distribution and security posture.",
         ].join('\n'),
         width: 24,
-        height: 3,
+        height: 2,
       }),
       new cloudwatch.CustomWidget({
         functionArn: this.accountOverview.functionArn,

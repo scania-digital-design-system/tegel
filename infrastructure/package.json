@@ -22,7 +22,6 @@
     "@aws-sdk/client-inspector2": "^3.1197.0",
     "@aws-sdk/client-resource-explorer-2": "^3.1191.0",
     "@aws-sdk/client-secrets-manager": "^3.0.0",
-    "@scania/tegel-lite": "workspace:*",
     "@types/node": "catalog:",
     "aws-cdk": "^2.1150.0",
     "esbuild": "^0.28.2",

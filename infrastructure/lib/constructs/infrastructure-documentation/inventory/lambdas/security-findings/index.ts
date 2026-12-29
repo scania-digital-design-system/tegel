@@ -4,8 +4,6 @@ import {
   ListFindingsCommand,
   type FilterCriteria,
 } from '@aws-sdk/client-inspector2';
-import { tegelLiteStyles, tegelLiteThemed, type WidgetEvent } from '../shared/tegel-lite.ts';
-import widgetStyles from './styles.css';
 
 const accountClient = new AccountClient({});
 
@@ -21,7 +19,7 @@ type Severity = (typeof SEVERITIES)[number]['key'];
 
 interface RegionFindingsReport {
   active: Record<Severity, number>;
-  suppressed: number;
+  suppressed: Record<Severity, number>;
 }
 
 interface FindingsReport extends RegionFindingsReport {
@@ -93,14 +91,14 @@ const listFindings = async (
 
 const getRegionFindings = async (region: string): Promise<RegionFindingsReport> => {
   const client = new Inspector2Client({ region });
-  const report: RegionFindingsReport = { active: emptyCounts(), suppressed: 0 };
+  const report: RegionFindingsReport = { active: emptyCounts(), suppressed: emptyCounts() };
 
   await Promise.all([
     listFindings(client, 'ACTIVE', (severity) => {
       if (severity && severity in report.active) report.active[severity as Severity]++;
     }),
-    listFindings(client, 'SUPPRESSED', () => {
-      report.suppressed++;
+    listFindings(client, 'SUPPRESSED', (severity) => {
+      if (severity && severity in report.suppressed) report.suppressed[severity as Severity]++;
     }),
   ]);
 
@@ -113,7 +111,7 @@ const getFindings = async (): Promise<FindingsReport> => {
 
   const report: FindingsReport = {
     active: emptyCounts(),
-    suppressed: 0,
+    suppressed: emptyCounts(),
     incompleteRegions: [],
   };
 
@@ -125,31 +123,32 @@ const getFindings = async (): Promise<FindingsReport> => {
 
     SEVERITIES.forEach(({ key }) => {
       report.active[key] += result.value.active[key];
+      report.suppressed[key] += result.value.suppressed[key];
     });
-    report.suppressed += result.value.suppressed;
   });
 
   return report;
 };
 
-const severityCard = (key: Severity, label: string, value: string): string => `
-  <div class="tl-card tl-card--secondary sf-card sf-card--${key.toLowerCase()}">
-    <div class="tl-card__body">
-      <p class="sf-label">${escapeHtml(label)}</p>
-      <p class="sf-metric-value">${escapeHtml(value)}</p>
-    </div>
+const SEVERITY_COLORS: Record<Severity, string> = {
+  CRITICAL: '#d13211',
+  HIGH: '#ff9900',
+  MEDIUM: '#e8b816',
+  LOW: '#0972d3',
+  INFORMATIONAL: '#8c8c8c',
+};
+
+const severityCard = (key: Severity, label: string, value: string, suppressed: string): string => `
+  <div style="border:1px solid #d9dde3;border-top:4px solid ${SEVERITY_COLORS[key]};border-radius:6px;padding:12px">
+    <div style="font-size:12px;color:#687078">${escapeHtml(label)}</div>
+    <div style="font-size:28px;font-weight:600">${escapeHtml(value)}</div>
+    <div style="font-size:14px;color:#687078">${escapeHtml(suppressed)} suppressed</div>
   </div>`;
 
-const note = (text: string): string => `
-  <div class="tl-message tl-message--information tl-message--no-icon">
-    <div class="tl-message__wrapper">
-      <div class="tl-message__content">
-        <p class="tl-message__extended-message">${escapeHtml(text)}</p>
-      </div>
-    </div>
-  </div>`;
+const note = (text: string): string =>
+  `<p style="font-size:12px;color:#687078">${escapeHtml(text)}</p>`;
 
-export const handler = async (event?: WidgetEvent): Promise<string> => {
+export const handler = async (): Promise<string> => {
   const result = await getFindings().then(
     (value) => ({ ok: true as const, value }),
     () => ({ ok: false as const }),
@@ -161,14 +160,21 @@ export const handler = async (event?: WidgetEvent): Promise<string> => {
 
   if (result.ok) {
     const { active, suppressed, incompleteRegions } = result.value;
-    const totalActive = SEVERITIES.reduce((sum, { key }) => sum + active[key], 0);
+    const sum = (counts: Record<Severity, number>): number =>
+      SEVERITIES.reduce((total, { key }) => total + counts[key], 0);
 
-    cards = SEVERITIES.map(({ key, label }) => severityCard(key, label, format(active[key]))).join(
-      '',
-    );
+    cards = SEVERITIES.map(({ key, label }) =>
+      severityCard(key, label, format(active[key]), format(suppressed[key])),
+    ).join('');
     summary = `
-      <span>${format(totalActive)} active findings</span>
-      <span>${format(suppressed)} suppressed findings</span>`;
+      <div style="flex:1 1 200px">
+        <div style="font-size:12px;color:#687078">Total active findings</div>
+        <div style="font-size:20px;font-weight:600">${format(sum(active))}</div>
+      </div>
+      <div style="flex:1 1 200px">
+        <div style="font-size:12px;color:#687078">Total suppressed findings</div>
+        <div style="font-size:20px;font-weight:600">${format(sum(suppressed))}</div>
+      </div>`;
 
     if (incompleteRegions.length > 0) {
       partialNote = note(
@@ -176,23 +182,13 @@ export const handler = async (event?: WidgetEvent): Promise<string> => {
       );
     }
   } else {
-    cards = SEVERITIES.map(({ key, label }) => severityCard(key, label, '-')).join('');
-    summary = '<span>Security findings are unavailable.</span>';
+    cards = SEVERITIES.map(({ key, label }) => severityCard(key, label, '-', '-')).join('');
+    summary = '<p style="font-size:12px;color:#687078">Security findings are unavailable.</p>';
   }
 
-  return `${tegelLiteStyles()}<style>${widgetStyles}</style>${tegelLiteThemed(
-    event,
-    `
-      <div class="tl-card tl-card--primary">
-        <div class="tl-card__header">
-          <h3 class="sf-heading">Findings by severity</h3>
-        </div>
-        <div class="tl-card__body">
-          <div class="sf-grid">${cards}</div>
-          <p class="sf-summary">${summary}</p>
-        </div>
-      </div>
-      ${partialNote}`,
-    'sf-widget',
-  )}`;
+  return `
+    <h3 style="margin:0 0 8px">Findings by severity</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px">${cards}</div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:16px;margin-top:16px;border-top:1px solid #d9dde3">${summary}</div>
+    ${partialNote}`;
 };

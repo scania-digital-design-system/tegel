@@ -5,7 +5,6 @@ import * as lambdaNode from 'aws-cdk-lib/aws-lambda-nodejs';
 import * as logs from 'aws-cdk-lib/aws-logs';
 import type { Construct } from 'constructs';
 import { fileURLToPath } from 'node:url';
-import { tegelLiteBundling } from './tegel-lite-bundling.ts';
 
 /** Lambda function that returns the HTML for the security findings custom widget. */
 export class SecurityFindingsFunction extends lambdaNode.NodejsFunction {
@@ -37,7 +36,6 @@ export class SecurityFindingsFunction extends lambdaNode.NodejsFunction {
         target: 'node24',
         // Provided by the Lambda runtime.
         externalModules: ['@aws-sdk/*'],
-        ...tegelLiteBundling,
       },
     });
 

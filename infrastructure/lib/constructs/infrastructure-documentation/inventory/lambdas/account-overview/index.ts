@@ -4,8 +4,6 @@ import {
   ListRegionsCommand,
 } from '@aws-sdk/client-account';
 import { ResourceExplorer2Client, SearchCommand } from '@aws-sdk/client-resource-explorer-2';
-import { tegelLiteStyles, tegelLiteThemed, type WidgetEvent } from '../shared/tegel-lite.ts';
-import widgetStyles from './styles.css';
 
 const accountClient = new AccountClient({});
 
@@ -137,30 +135,79 @@ const searchAccountResources = async (): Promise<AccountResourcesReport> => {
   };
 };
 
-const metricCard = (value: string, label: string): string => `
-  <div class="tl-card tl-card--secondary">
-    <div class="tl-card__body">
-      <p class="io-metric-value">${escapeHtml(value)}</p>
-      <p class="io-label">${escapeHtml(label)}</p>
-    </div>
+const widgetStyles = `
+  .account-overview {
+    padding: 8px;
+  }
+
+  .account-overview dl,
+  .account-overview dt,
+  .account-overview dd {
+    margin: 0;
+  }
+
+  .account-overview .account-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .account-overview .account-row,
+  .account-overview .account-metrics {
+    display: flex;
+    gap: 16px;
+  }
+
+  .account-overview .account-field,
+  .account-overview .account-metric {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .account-overview dt {
+    font-size: 12px;
+    line-height: 16px;
+    margin-bottom: 4px;
+  }
+
+  .account-overview .account-field dd {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .account-overview .account-metric dd {
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .account-overview .account-divider {
+    margin: 16px 0;
+    border: 0;
+    border-top: 1px solid currentColor;
+    opacity: 0.15;
+  }
+`;
+
+const accountField = (label: string, value: string): string => `
+  <div class="account-field">
+    <dt>${escapeHtml(label)}</dt>
+    <dd>${value}</dd>
   </div>`;
 
-const field = (label: string, value: string): string => `
-  <div>
-    <p class="io-label">${escapeHtml(label)}</p>
-    <p class="io-value">${value}</p>
+const accountMetric = (label: string, value: string): string => `
+  <div class="account-metric">
+    <dt>${escapeHtml(label)}</dt>
+    <dd>${escapeHtml(value)}</dd>
   </div>`;
 
-const note = (text: string): string => `
-  <div class="tl-message tl-message--information tl-message--no-icon">
-    <div class="tl-message__wrapper">
-      <div class="tl-message__content">
-        <p class="tl-message__extended-message">${escapeHtml(text)}</p>
-      </div>
-    </div>
-  </div>`;
+const note = (text: string): string =>
+  `<p style="font-size:12px;color:#687078">${escapeHtml(text)}</p>`;
 
-export const handler = async (event?: WidgetEvent): Promise<string> => {
+export const handler = async (): Promise<string> => {
   const [accountResult, inventoryResult] = await Promise.allSettled([
     getAccountInfo(),
     searchAccountResources(),
@@ -173,21 +220,19 @@ export const handler = async (event?: WidgetEvent): Promise<string> => {
   const accountName = accountInfo.name ?? '-';
   const accountState = accountInfo.state ?? '-';
 
-  const isActive = accountState === 'ACTIVE';
-  const stateLabel = isActive ? 'Active' : accountState;
-  const pill = `<span class="io-state ${isActive ? 'io-state--active' : 'io-state--inactive'}">${escapeHtml(stateLabel)}</span>`;
+  const stateLabel = accountState === 'ACTIVE' ? 'Active' : accountState;
 
-  let summary: string;
+  let metrics: string;
   let inventoryNote = '';
 
   if (inventoryResult.status === 'fulfilled') {
     const inv = inventoryResult.value;
     const format = (n: number) => n.toLocaleString('en-US');
-    summary = [
-      metricCard(format(inv.total), 'Total resources'),
-      metricCard(format(inv.global), 'Global resources'),
-      metricCard(format(inv.regional), 'Regional resources'),
-      metricCard(format(inv.services), 'Services in use'),
+    metrics = [
+      accountMetric('Total resources', format(inv.total)),
+      accountMetric('Global resources', format(inv.global)),
+      accountMetric('Regional resources', format(inv.regional)),
+      accountMetric('Services in use', format(inv.services)),
     ].join('');
     if (inv.incompleteRegions.length > 0) {
       inventoryNote = note(
@@ -195,35 +240,29 @@ export const handler = async (event?: WidgetEvent): Promise<string> => {
       );
     }
   } else {
-    summary = ['Total resources', 'Global resources', 'Regional resources', 'Services in use']
-      .map((label) => metricCard('-', label))
+    metrics = ['Total resources', 'Global resources', 'Regional resources', 'Services in use']
+      .map((label) => accountMetric(label, '-'))
       .join('');
     inventoryNote = note('Resource inventory is unavailable.');
   }
 
-  return `${tegelLiteStyles()}<style>${widgetStyles}</style>${tegelLiteThemed(
-    event,
-    `
-      <div class="tl-card tl-card--primary">
-        <div class="tl-card__header">
-          <div class="io-header">
-            <h3 class="io-heading">Account information</h3>${pill}
-          </div>
+  return `
+    <style>${widgetStyles}</style>
+    <section class="account-overview">
+      <dl class="account-details">
+        <div class="account-row">
+          ${accountField('Account name', escapeHtml(accountName))}
+          ${accountField('Account ID', escapeHtml(accountId))}
         </div>
-        <div class="tl-card__body">
-          <div class="io-grid io-grid--fields">
-            ${field('Account name', escapeHtml(accountName))}
-            ${field('Account ID', escapeHtml(accountId))}
-            ${field('Environment', escapeHtml(getEnvironment(accountName)))}
-            ${field('Account state', pill)}
-          </div>
+        <div class="account-row">
+          ${accountField('Account state', escapeHtml(stateLabel))}
+          ${accountField('Environment', escapeHtml(getEnvironment(accountName)))}
         </div>
-      </div>
-      <section class="io-summary">
-        <h3 class="io-heading">Infrastructure summary</h3>
-        <div class="io-grid io-grid--metrics">${summary}</div>
-      </section>
-      ${inventoryNote}`,
-    'io-widget',
-  )}`;
+      </dl>
+
+      <hr class="account-divider" />
+
+      <dl class="account-metrics">${metrics}</dl>
+    </section>
+    ${inventoryNote}`;
 };
