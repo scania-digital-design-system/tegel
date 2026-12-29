@@ -26,9 +26,11 @@ With more than one stack, always name the stack to `pnpm run synth`, `diff` and 
 
 - a third Node.js Lambda function (`resources-overview-function.ts`, `lambdas/resources-overview/index.ts`) behind the **Resources overview** custom widget. It shows how resources are distributed by service (left) and by resource type (right) as bars, listing the seven largest entries of each plus an "Other services" / "Other resource types" total. It searches each enabled Region's Resource Explorer default view (same Regions and permissions as above) and counts every resource once by ARN, so global resources listed in several indexes are not double counted. Service names come from the Resource Explorer `Service` field (a small map gives friendly names such as `EC2`, `IAM`), resource types from `ResourceType` (for example `ec2:security-group` is shown as "Security groups"). The widget shows the same "partial" note when a Region's results are missing or incomplete.
 
+- a fourth Node.js Lambda function (`resource-distribution-function.ts`, `lambdas/resource-distribution/index.ts`) behind the **Resource distribution** custom widget, a count table of resources by service with their resource types nested underneath (up to eight services and five types per service, the rest folded into "Other services" / "Other <service> resources"). Columns are Global, the three Regions with the most regional resources, "Other regions" and Total, with a Total row. It uses the same Regions, Search calls, permissions, ARN de-duplication and "partial" note as the Resources overview.
+
 **Prerequisite (not managed by this stack):** enable a Resource Explorer local index with a default view in every enabled Region (for example with Systems Manager Quick Setup), otherwise counts only cover indexed Regions. Resource Explorer has no direct charge.
 
-Custom widgets invoke the function with the **viewer's** credentials, so anyone opening the dashboard needs `lambda:InvokeFunction` on `infra-inventory-account-overview`, `infra-inventory-regions-overview` and `infra-inventory-resources-overview`, besides CloudWatch dashboard read access. The dashboard is not shared publicly.
+Custom widgets invoke the function with the **viewer's** credentials, so anyone opening the dashboard needs `lambda:InvokeFunction` on `infra-inventory-account-overview`, `infra-inventory-regions-overview`, `infra-inventory-resources-overview` and `infra-inventory-resource-distribution`, besides CloudWatch dashboard read access. The dashboard is not shared publicly.
 
 ## Prerequisites
 
