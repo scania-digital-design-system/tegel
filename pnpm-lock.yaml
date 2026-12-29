@@ -400,6 +400,9 @@ importers:
       '@aws-sdk/client-secrets-manager':
         specifier: ^3.0.0
         version: 3.1188.0
+      '@scania/tegel-lite':
+        specifier: workspace:*
+        version: link:../packages/tegel-lite
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12

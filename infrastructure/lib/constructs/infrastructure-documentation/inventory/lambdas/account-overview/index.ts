@@ -4,6 +4,8 @@ import {
   ListRegionsCommand,
 } from '@aws-sdk/client-account';
 import { ResourceExplorer2Client, SearchCommand } from '@aws-sdk/client-resource-explorer-2';
+import { tegelLiteStyles, tegelLiteThemed, type WidgetEvent } from '../shared/tegel-lite.ts';
+import widgetStyles from './styles.css';
 
 const accountClient = new AccountClient({});
 
@@ -136,18 +138,29 @@ const searchAccountResources = async (): Promise<AccountResourcesReport> => {
 };
 
 const metricCard = (value: string, label: string): string => `
-  <div style="border:1px solid #d9dde3;border-radius:6px;padding:12px;text-align:center">
-    <div style="font-size:28px;font-weight:600">${escapeHtml(value)}</div>
-    <div style="font-size:12px;color:#687078">${escapeHtml(label)}</div>
+  <div class="tl-card tl-card--secondary">
+    <div class="tl-card__body">
+      <p class="io-metric-value">${escapeHtml(value)}</p>
+      <p class="io-label">${escapeHtml(label)}</p>
+    </div>
   </div>`;
 
 const field = (label: string, value: string): string => `
   <div>
-    <div style="font-size:12px;color:#687078">${escapeHtml(label)}</div>
-    <div style="font-size:14px;font-weight:600">${value}</div>
+    <p class="io-label">${escapeHtml(label)}</p>
+    <p class="io-value">${value}</p>
   </div>`;
 
-export const handler = async (): Promise<string> => {
+const note = (text: string): string => `
+  <div class="tl-message tl-message--information tl-message--no-icon">
+    <div class="tl-message__wrapper">
+      <div class="tl-message__content">
+        <p class="tl-message__extended-message">${escapeHtml(text)}</p>
+      </div>
+    </div>
+  </div>`;
+
+export const handler = async (event?: WidgetEvent): Promise<string> => {
   const [accountResult, inventoryResult] = await Promise.allSettled([
     getAccountInfo(),
     searchAccountResources(),
@@ -162,11 +175,10 @@ export const handler = async (): Promise<string> => {
 
   const isActive = accountState === 'ACTIVE';
   const stateLabel = isActive ? 'Active' : accountState;
-  const pillColor = isActive ? '#1d8102' : '#d13212';
-  const pill = `<span style="background:${pillColor};color:#fff;border-radius:10px;padding:2px 10px;font-size:12px">${escapeHtml(stateLabel)}</span>`;
+  const pill = `<span class="io-state ${isActive ? 'io-state--active' : 'io-state--inactive'}">${escapeHtml(stateLabel)}</span>`;
 
   let summary: string;
-  let note = '';
+  let inventoryNote = '';
 
   if (inventoryResult.status === 'fulfilled') {
     const inv = inventoryResult.value;
@@ -178,27 +190,40 @@ export const handler = async (): Promise<string> => {
       metricCard(format(inv.services), 'Services in use'),
     ].join('');
     if (inv.incompleteRegions.length > 0) {
-      note = `<p style="font-size:12px;color:#687078">Inventory is partial: no complete Resource Explorer results for ${escapeHtml(inv.incompleteRegions.join(', '))}.</p>`;
+      inventoryNote = note(
+        `Inventory is partial: no complete Resource Explorer results for ${inv.incompleteRegions.join(', ')}.`,
+      );
     }
   } else {
     summary = ['Total resources', 'Global resources', 'Regional resources', 'Services in use']
       .map((label) => metricCard('-', label))
       .join('');
-    note = '<p style="font-size:12px;color:#687078">Resource inventory is unavailable.</p>';
+    inventoryNote = note('Resource inventory is unavailable.');
   }
 
-  return `
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <h3 style="margin:0">Account information</h3>${pill}
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0">
-      ${field('Account name', escapeHtml(accountName))}
-      ${field('Account ID', escapeHtml(accountId))}
-      ${field('Environment', escapeHtml(getEnvironment(accountName)))}
-      ${field('Account state', pill)}
-    </div>
-    <h3 style="margin:0 0 8px">Infrastructure summary</h3>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">${summary}</div>
-    ${note}
-  `;
+  return `${tegelLiteStyles()}<style>${widgetStyles}</style>${tegelLiteThemed(
+    event,
+    `
+      <div class="tl-card tl-card--primary">
+        <div class="tl-card__header">
+          <div class="io-header">
+            <h3 class="io-heading">Account information</h3>${pill}
+          </div>
+        </div>
+        <div class="tl-card__body">
+          <div class="io-grid io-grid--fields">
+            ${field('Account name', escapeHtml(accountName))}
+            ${field('Account ID', escapeHtml(accountId))}
+            ${field('Environment', escapeHtml(getEnvironment(accountName)))}
+            ${field('Account state', pill)}
+          </div>
+        </div>
+      </div>
+      <section class="io-summary">
+        <h3 class="io-heading">Infrastructure summary</h3>
+        <div class="io-grid io-grid--metrics">${summary}</div>
+      </section>
+      ${inventoryNote}`,
+    'io-widget',
+  )}`;
 };
