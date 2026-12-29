@@ -138,11 +138,88 @@ const SEVERITY_COLORS: Record<Severity, string> = {
   INFORMATIONAL: '#8c8c8c',
 };
 
-const severityCard = (key: Severity, label: string, value: string, suppressed: string): string => `
-  <div style="border:1px solid #d9dde3;border-top:4px solid ${SEVERITY_COLORS[key]};border-radius:6px;padding:12px">
-    <div style="font-size:12px;color:#687078">${escapeHtml(label)}</div>
-    <div style="font-size:28px;font-weight:600">${escapeHtml(value)}</div>
-    <div style="font-size:14px;color:#687078">${escapeHtml(suppressed)} suppressed</div>
+const SEVERITY_CLASS: Record<Severity, string> = {
+  CRITICAL: 'severity-critical',
+  HIGH: 'severity-high',
+  MEDIUM: 'severity-medium',
+  LOW: 'severity-low',
+  INFORMATIONAL: 'severity-informational',
+};
+
+const widgetStyles = `
+  .security-findings {
+    padding: 8px;
+  }
+
+  .security-findings .severity-cards {
+    display: flex;
+    gap: 16px;
+  }
+
+  .security-findings .severity-card {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-top: 3px solid var(--severity-color);
+    border-radius: 4px;
+  }
+
+  .security-findings .severity-critical {
+    --severity-color: ${SEVERITY_COLORS.CRITICAL};
+  }
+
+  .security-findings .severity-high {
+    --severity-color: ${SEVERITY_COLORS.HIGH};
+  }
+
+  .security-findings .severity-medium {
+    --severity-color: ${SEVERITY_COLORS.MEDIUM};
+  }
+
+  .security-findings .severity-low {
+    --severity-color: ${SEVERITY_COLORS.LOW};
+  }
+
+  .security-findings .severity-informational {
+    --severity-color: ${SEVERITY_COLORS.INFORMATIONAL};
+  }
+
+  .security-findings .severity-label {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+  }
+
+  .security-findings .severity-count {
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .security-findings .severity-suppressed {
+    font-size: 12px;
+    line-height: 16px;
+    opacity: 0.8;
+  }
+
+  .security-findings .findings-summary {
+    margin: 12px 0 0;
+    font-size: 12px;
+    line-height: 16px;
+    opacity: 0.8;
+  }
+`;
+
+const severityCard = (key: Severity, label: string, active: string, suppressed: string): string => `
+  <div class="severity-card ${SEVERITY_CLASS[key]}">
+    <span class="severity-label">${escapeHtml(label)}</span>
+    <span class="severity-count">${escapeHtml(active)}</span>
+    <span class="severity-suppressed">${escapeHtml(suppressed)} suppressed</span>
   </div>`;
 
 const note = (text: string): string =>
@@ -166,15 +243,7 @@ export const handler = async (): Promise<string> => {
     cards = SEVERITIES.map(({ key, label }) =>
       severityCard(key, label, format(active[key]), format(suppressed[key])),
     ).join('');
-    summary = `
-      <div style="flex:1 1 200px">
-        <div style="font-size:12px;color:#687078">Total active findings</div>
-        <div style="font-size:20px;font-weight:600">${format(sum(active))}</div>
-      </div>
-      <div style="flex:1 1 200px">
-        <div style="font-size:12px;color:#687078">Total suppressed findings</div>
-        <div style="font-size:20px;font-weight:600">${format(sum(suppressed))}</div>
-      </div>`;
+    summary = `<p class="findings-summary">${format(sum(active))} active findings &middot; ${format(sum(suppressed))} suppressed findings</p>`;
 
     if (incompleteRegions.length > 0) {
       partialNote = note(
@@ -183,12 +252,14 @@ export const handler = async (): Promise<string> => {
     }
   } else {
     cards = SEVERITIES.map(({ key, label }) => severityCard(key, label, '-', '-')).join('');
-    summary = '<p style="font-size:12px;color:#687078">Security findings are unavailable.</p>';
+    summary = '<p class="findings-summary">Security findings are unavailable.</p>';
   }
 
   return `
-    <h3 style="margin:0 0 8px">Findings by severity</h3>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px">${cards}</div>
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:16px;margin-top:16px;border-top:1px solid #d9dde3">${summary}</div>
+    <style>${widgetStyles}</style>
+    <section class="security-findings">
+      <div class="severity-cards">${cards}</div>
+      ${summary}
+    </section>
     ${partialNote}`;
 };
