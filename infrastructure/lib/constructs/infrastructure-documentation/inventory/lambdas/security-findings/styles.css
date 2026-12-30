@@ -65,81 +65,85 @@
   opacity: 0.8;
 }
 
-.findings-divider {
-  border: none;
-  border-top: 1px solid rgba(128, 128, 128, 0.35);
-  margin: 16px 0 0;
+.security-findings .section-divider {
+  margin: 16px 0;
+  border: 0;
+  border-top: 1px solid currentColor;
+  opacity: 0.15;
 }
 
-.findings-by-region {
-  padding: 8px;
+.security-findings .section-heading {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
 }
 
-.findings-by-region .findings-table {
+.security-findings .findings-table {
   width: 100%;
   border-collapse: collapse;
 }
 
-.findings-by-region .findings-table th,
-.findings-by-region .findings-table td {
-  padding: 12px 8px;
+.security-findings .findings-table th,
+.security-findings .findings-table td {
+  padding: 10px 8px;
   vertical-align: top;
   border-bottom: 1px solid rgba(128, 128, 128, 0.2);
 }
 
-.findings-by-region .findings-table thead th {
+.security-findings .findings-table thead th {
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
 }
 
-.findings-by-region .findings-table tbody th {
+.security-findings .findings-table tbody th {
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
 }
 
-.findings-by-region .findings-table th:first-child {
+.security-findings .findings-table tbody tr:last-child th,
+.security-findings .findings-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.security-findings .findings-table th:first-child {
   text-align: left;
 }
 
-.findings-by-region .findings-table th:not(:first-child),
-.findings-by-region .findings-table td {
+.security-findings .findings-table th:not(:first-child),
+.security-findings .findings-table td {
   text-align: right;
 }
 
-.findings-by-region .finding-count {
+.security-findings .finding-count {
   display: block;
   font-size: 14px;
   line-height: 20px;
   font-variant-numeric: tabular-nums;
 }
 
-.findings-by-region .suppressed-count {
+.security-findings .suppressed-count,
+.security-findings .region-description {
   display: block;
+  margin-top: 2px;
   font-size: 12px;
   line-height: 16px;
   font-weight: normal;
   opacity: 0.8;
+}
+
+.security-findings .suppressed-count {
   white-space: nowrap;
 }
 
-.findings-by-region .empty-count {
-  opacity: 0.6;
-}
-
-.findings-by-region .region-others {
-  font-weight: normal;
-  font-style: italic;
-  opacity: 0.8;
-}
-
-.findings-by-region .total-column {
+.security-findings .total-column {
   font-weight: 500;
 }
 
-.findings-by-region .findings-summary {
-  margin: 12px 0 0;
-  font-size: 12px;
-  line-height: 16px;
-  opacity: 0.8;
+.security-findings .other-regions th {
+  font-weight: normal;
 }

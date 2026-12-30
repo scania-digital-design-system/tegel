@@ -166,36 +166,40 @@ const severityCard = (key: Severity, label: string, active: string, suppressed: 
 const note = (text: string): string =>
   `<p style="font-size:12px;color:#687078">${escapeHtml(text)}</p>`;
 
-/** Renders the active (primary) and suppressed (secondary) values for a single table cell. */
-const cellContent = (active: number, suppressed: number): string => {
-  const activeSpan =
-    active > 0
-      ? `<span class="finding-count">${format(active)}</span>`
-      : '<span class="finding-count empty-count">—</span>';
-  const suppressedSpan =
-    suppressed > 0 ? `<span class="suppressed-count">${format(suppressed)} suppressed</span>` : '';
+/** Renders a table cell with the active count and, only when above zero, the suppressed count. */
+const renderFindingCell = (active: number, suppressed: number, isTotal = false): string => `
+  <td${isTotal ? ' class="total-column"' : ''}>
+    <span class="finding-count">${format(active)}</span>${
+      suppressed > 0 ? `<span class="suppressed-count">${format(suppressed)} suppressed</span>` : ''
+    }
+  </td>`;
 
-  return `${activeSpan}${suppressedSpan}`;
-};
+interface DisplayRow extends RegionFindingsReport {
+  label: string;
+  /** Secondary text below the label. */
+  description?: string;
+  isOthers?: boolean;
+}
 
-const regionRow = (report: RegionReport, isOthers = false): string => {
-  const severityCells = SEVERITIES.map(
-    ({ key }) => `<td>${cellContent(report.active[key], report.suppressed[key])}</td>`,
+/** Renders a table row for an individual Region or the aggregated "Others" row. */
+const regionRow = ({ label, description, isOthers, active, suppressed }: DisplayRow): string => {
+  const severityCells = SEVERITIES.map(({ key }) =>
+    renderFindingCell(active[key], suppressed[key]),
   ).join('');
-  const totalActive = sumCounts(report.active);
-  const totalSuppressed = sumCounts(report.suppressed);
-  const regionClass = isOthers ? ' class="region-others"' : '';
+  const descriptionHtml = description
+    ? `<span class="region-description">${escapeHtml(description)}</span>`
+    : '';
 
   return `
-    <tr>
-      <th scope="row"${regionClass}>${escapeHtml(report.region)}</th>
+    <tr${isOthers ? ' class="other-regions"' : ''}>
+      <th scope="row"><span>${escapeHtml(label)}</span>${descriptionHtml}</th>
       ${severityCells}
-      <td class="total-column">${cellContent(totalActive, totalSuppressed)}</td>
+      ${renderFindingCell(sumCounts(active), sumCounts(suppressed), true)}
     </tr>`;
 };
 
-/** Number of individual Region rows shown before the rest are folded into one "Others" row. */
-const MAX_REGION_ROWS = 3;
+/** Number of Regions shown individually before the rest are folded into one "Others" row. */
+const MAX_DISPLAYED_REGIONS = 5;
 
 /** Combines several Regions' counts into one report, used for the "Others" row. */
 const combineRegions = (rows: RegionReport[]): RegionFindingsReport => {
@@ -223,7 +227,29 @@ const compareRegions = (a: RegionReport, b: RegionReport): number => {
   return a.region.localeCompare(b.region);
 };
 
-const findingsTable = (rows: RegionReport[], regionCount: number, hasOthers: boolean): string => `
+/** Shows the top Regions individually and folds the rest into a final "Others" row. */
+const buildDisplayRows = (regions: RegionReport[]): DisplayRow[] => {
+  const eligible = regions
+    .filter(({ active, suppressed }) => sumCounts(active) > 0 || sumCounts(suppressed) > 0)
+    .sort(compareRegions);
+  const rows: DisplayRow[] = eligible
+    .slice(0, MAX_DISPLAYED_REGIONS)
+    .map(({ region, active, suppressed }) => ({ label: region, active, suppressed }));
+  const others = eligible.slice(MAX_DISPLAYED_REGIONS);
+
+  if (others.length > 0) {
+    rows.push({
+      label: 'Others',
+      description: `${format(others.length)} region${others.length === 1 ? '' : 's'}`,
+      isOthers: true,
+      ...combineRegions(others),
+    });
+  }
+
+  return rows;
+};
+
+const findingsTable = (rows: DisplayRow[]): string => `
   <table class="findings-table">
     <thead>
       <tr>
@@ -232,58 +258,28 @@ const findingsTable = (rows: RegionReport[], regionCount: number, hasOthers: boo
         <th scope="col">Total</th>
       </tr>
     </thead>
-    <tbody>
-      ${rows.map((row, index) => regionRow(row, hasOthers && index === rows.length - 1)).join('')}
-    </tbody>
-  </table>
-  <p class="findings-summary">${format(regionCount)} region${regionCount === 1 ? '' : 's'} with findings &middot; Counts represent active findings unless otherwise indicated.</p>`;
+    <tbody>${rows.map(regionRow).join('')}</tbody>
+  </table>`;
 
-const findingsByRegionSection = (
-  result: { ok: true; value: FindingsReport } | { ok: false },
-): string => {
+const findingsByRegion = (result: { ok: true; value: FindingsReport } | { ok: false }): string => {
+  let body = '';
+
   if (!result.ok) {
-    return `
-    <hr class="findings-divider" />
-    <section class="findings-by-region">
-      <p class="findings-summary">Findings by region are unavailable.</p>
-    </section>`;
-  }
-
-  const { regions, incompleteRegions } = result.value;
-  const allRows = regions
-    .filter((r) => sumCounts(r.active) > 0 || sumCounts(r.suppressed) > 0)
-    .sort(compareRegions);
-
-  // Cap displayed rows so the widget's height is predictable regardless of how many Regions have findings.
-  const foldedRows = allRows.slice(MAX_REGION_ROWS);
-  const rows: RegionReport[] = allRows.slice(0, MAX_REGION_ROWS);
-  const hasOthers = foldedRows.length > 0;
-  if (hasOthers) {
-    rows.push({ region: 'Others', ...combineRegions(foldedRows) });
-  }
-
-  let body: string;
-  if (rows.length > 0) {
-    body = findingsTable(rows, allRows.length, hasOthers);
-  } else if (incompleteRegions.length === 0) {
-    body = '<p class="findings-summary">No active or suppressed findings.</p>';
+    body = '<p class="findings-summary">Findings by region are unavailable.</p>';
   } else {
-    body = '';
-  }
+    const rows = buildDisplayRows(result.value.regions);
 
-  const warning =
-    incompleteRegions.length > 0
-      ? note(
-          `Findings by region are partial: Amazon Inspector findings could not be read for ${incompleteRegions.join(', ')}.`,
-        )
-      : '';
+    if (rows.length > 0) {
+      body = findingsTable(rows);
+    } else if (result.value.incompleteRegions.length === 0) {
+      body = '<p class="findings-summary">No active or suppressed findings.</p>';
+    }
+  }
 
   return `
-    <hr class="findings-divider" />
-    <section class="findings-by-region">
-      ${body}
-      ${warning}
-    </section>`;
+    <hr class="section-divider" />
+    <h3 class="section-heading">Findings by region</h3>
+    ${body}`;
 };
 
 export const handler = async (): Promise<string> => {
@@ -306,7 +302,7 @@ export const handler = async (): Promise<string> => {
 
     if (incompleteRegions.length > 0) {
       partialNote = note(
-        `Findings are partial: Amazon Inspector findings could not be read for ${incompleteRegions.join(', ')}.`,
+        `Findings, including those by region, are partial: Amazon Inspector findings could not be read for ${incompleteRegions.join(', ')}.`,
       );
     }
   } else {
@@ -319,7 +315,7 @@ export const handler = async (): Promise<string> => {
     <section class="security-findings">
       <div class="severity-cards">${cards}</div>
       ${summary}
+      ${findingsByRegion(result)}
     </section>
-    ${partialNote}
-    ${findingsByRegionSection(result)}`;
+    ${partialNote}`;
 };
