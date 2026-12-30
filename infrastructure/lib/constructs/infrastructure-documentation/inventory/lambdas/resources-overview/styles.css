@@ -1,8 +1,20 @@
+/*
+ * CloudWatch styles `.cwdb-custom-inner.cwdb-v2 table`, `table th`, `table td` and headings (and their
+ * dark-theme variants) with up to three classes and two elements. The table and heading rules below repeat
+ * their classes so that they outrank them without `!important`.
+ */
+
 .resources-by-category {
   padding: 8px;
 }
 
-.resources-by-category .category-distribution {
+.resources-by-category.resources-by-category .category-distribution.category-distribution {
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  background-image: none;
+  background-color: transparent;
+  color: inherit;
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
@@ -20,30 +32,39 @@
   width: 15%;
 }
 
-.resources-by-category .category-distribution th,
-.resources-by-category .category-distribution td {
+.resources-by-category.resources-by-category .category-distribution.category-distribution th,
+.resources-by-category.resources-by-category .category-distribution.category-distribution td {
+  position: static;
+  height: auto;
+  min-height: 0;
+  border: 0;
+  background-image: none;
+  background-color: transparent;
   padding: 10px 8px;
   vertical-align: middle;
   border-bottom: 1px solid rgba(128, 128, 128, 0.2);
 }
 
-.resources-by-category .category-distribution thead th {
+.resources-by-category.resources-by-category .category-distribution.category-distribution thead th {
+  line-height: 16px;
   font-size: 12px;
   font-weight: 500;
   text-align: left;
 }
 
-.resources-by-category .category-distribution tbody th {
+.resources-by-category.resources-by-category .category-distribution.category-distribution tbody th {
+  white-space: normal;
+  line-height: 20px;
   text-align: left;
 }
 
-.resources-by-category .category-distribution tbody tr:last-child th,
-.resources-by-category .category-distribution tbody tr:last-child td {
+.resources-by-category.resources-by-category .category-distribution.category-distribution tbody tr:last-child th,
+.resources-by-category.resources-by-category .category-distribution.category-distribution tbody tr:last-child td {
   border-bottom: 0;
 }
 
-.resources-by-category .category-distribution th:last-child,
-.resources-by-category .category-distribution td:last-child {
+.resources-by-category.resources-by-category .category-distribution.category-distribution th:last-child,
+.resources-by-category.resources-by-category .category-distribution.category-distribution td:last-child {
   text-align: right;
 }
 
@@ -151,7 +172,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.key-resource-types .resource-type-row .empty-count,
 .key-resource-types .resource-type-row .unavailable-count {
   font-weight: normal;
   opacity: 0.7;
@@ -175,11 +195,20 @@
   opacity: 0.15;
 }
 
-.resources-overview .section-heading {
+.resources-overview.resources-overview .section-heading.section-heading {
+  color: inherit;
   margin: 0 0 12px;
   padding: 0;
   border: 0;
   font-size: 14px;
   line-height: 20px;
   font-weight: 500;
+}
+
+/* CloudWatch draws header separators with `table th::before`; remove them. */
+.resources-by-category.resources-by-category .category-distribution.category-distribution th::before,
+.resources-by-category.resources-by-category .category-distribution.category-distribution td::before {
+  content: none;
+  display: none;
+  border: 0;
 }

@@ -30,12 +30,11 @@ const categoryRow = ({ definition, count, percentage }: CategoryTotal): string =
     </tr>`;
 };
 
-/** Renders a key resource type; zero and unavailable counts are understated. */
+/** Renders a key resource type; unavailable counts are understated. */
 const resourceTypeRow = ({ definition, count, atLeast }: KeyResourceTypeTotal): string => {
   let value = `<dd>${format(count ?? 0)}${atLeast ? '+' : ''}</dd>`;
 
   if (count === undefined) value = '<dd class="unavailable-count">Unavailable</dd>';
-  else if (count === 0) value = '<dd class="empty-count">0</dd>';
 
   return `
       <div class="resource-type-row">

@@ -1,3 +1,9 @@
+/*
+ * CloudWatch styles `.cwdb-custom-inner.cwdb-v2 table`, `table th`, `table td` and headings (and their
+ * dark-theme variants) with up to three classes and two elements. The table and heading rules below repeat
+ * their classes so that they outrank them without `!important`.
+ */
+
 .regions-overview {
   padding: 8px;
 }
@@ -34,7 +40,8 @@
   opacity: 0.15;
 }
 
-.regions-overview .section-heading {
+.regions-overview.regions-overview .section-heading.section-heading {
+  color: inherit;
   margin: 0 0 12px;
   padding: 0;
   border: 0;
@@ -43,7 +50,13 @@
   font-weight: 500;
 }
 
-.regions-overview .region-distribution {
+.regions-overview.regions-overview .region-distribution.region-distribution {
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  background-image: none;
+  background-color: transparent;
+  color: inherit;
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
@@ -61,33 +74,41 @@
   width: 15%;
 }
 
-.regions-overview .region-distribution th,
-.regions-overview .region-distribution td {
+.regions-overview.regions-overview .region-distribution.region-distribution th,
+.regions-overview.regions-overview .region-distribution.region-distribution td {
+  position: static;
+  height: auto;
+  min-height: 0;
+  border: 0;
+  background-image: none;
+  background-color: transparent;
   padding: 10px 8px;
   vertical-align: middle;
   border-bottom: 1px solid rgba(128, 128, 128, 0.2);
 }
 
-.regions-overview .region-distribution thead th {
+.regions-overview.regions-overview .region-distribution.region-distribution thead th {
+  line-height: 16px;
   font-size: 12px;
   font-weight: 500;
   text-align: left;
 }
 
-.regions-overview .region-distribution tbody th {
+.regions-overview.regions-overview .region-distribution.region-distribution tbody th {
+  line-height: 20px;
   font-size: 14px;
   font-weight: 500;
   text-align: left;
   white-space: nowrap;
 }
 
-.regions-overview .region-distribution tbody tr:last-child th,
-.regions-overview .region-distribution tbody tr:last-child td {
+.regions-overview.regions-overview .region-distribution.region-distribution tbody tr:last-child th,
+.regions-overview.regions-overview .region-distribution.region-distribution tbody tr:last-child td {
   border-bottom: 0;
 }
 
-.regions-overview .region-distribution th:last-child,
-.regions-overview .region-distribution td:last-child {
+.regions-overview.regions-overview .region-distribution.region-distribution th:last-child,
+.regions-overview.regions-overview .region-distribution.region-distribution td:last-child {
   text-align: right;
 }
 
@@ -147,4 +168,12 @@
   font-size: 12px;
   line-height: 16px;
   opacity: 0.8;
+}
+
+/* CloudWatch draws header separators with `table th::before`; remove them. */
+.regions-overview.regions-overview .region-distribution.region-distribution th::before,
+.regions-overview.regions-overview .region-distribution.region-distribution td::before {
+  content: none;
+  display: none;
+  border: 0;
 }
