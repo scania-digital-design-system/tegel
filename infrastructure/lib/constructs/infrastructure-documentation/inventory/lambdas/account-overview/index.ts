@@ -4,6 +4,7 @@ import {
   ListRegionsCommand,
 } from '@aws-sdk/client-account';
 import { ResourceExplorer2Client, SearchCommand } from '@aws-sdk/client-resource-explorer-2';
+import styles from './styles.css';
 
 const accountClient = new AccountClient({});
 
@@ -135,63 +136,6 @@ const searchAccountResources = async (): Promise<AccountResourcesReport> => {
   };
 };
 
-const widgetStyles = `
-  .account-overview {
-    padding: 8px;
-  }
-
-  .account-overview dl,
-  .account-overview dt,
-  .account-overview dd {
-    margin: 0;
-  }
-
-  .account-overview .account-details {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .account-overview .account-row,
-  .account-overview .account-metrics {
-    display: flex;
-    gap: 16px;
-  }
-
-  .account-overview .account-field,
-  .account-overview .account-metric {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .account-overview dt {
-    font-size: 12px;
-    line-height: 16px;
-    margin-bottom: 4px;
-  }
-
-  .account-overview .account-field dd {
-    font-size: 14px;
-    line-height: 20px;
-    font-weight: 500;
-    overflow-wrap: anywhere;
-  }
-
-  .account-overview .account-metric dd {
-    font-size: 28px;
-    line-height: 36px;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .account-overview .account-divider {
-    margin: 16px 0;
-    border: 0;
-    border-top: 1px solid currentColor;
-    opacity: 0.15;
-  }
-`;
-
 const accountField = (label: string, value: string): string => `
   <div class="account-field">
     <dt>${escapeHtml(label)}</dt>
@@ -247,7 +191,7 @@ export const handler = async (): Promise<string> => {
   }
 
   return `
-    <style>${widgetStyles}</style>
+    <style>${styles}</style>
     <section class="account-overview">
       <dl class="account-details">
         <div class="account-row">

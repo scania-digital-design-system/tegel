@@ -67,7 +67,7 @@ export class InfrastructureInventory extends Construct {
         functionArn: this.regionsOverview.functionArn,
         title: 'Regions overview',
         width: 24,
-        height: 12,
+        height: 14,
       }),
       new cloudwatch.CustomWidget({
         functionArn: this.resourcesOverview.functionArn,

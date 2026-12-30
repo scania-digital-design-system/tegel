@@ -4,6 +4,7 @@ import {
   ListFindingsCommand,
   type FilterCriteria,
 } from '@aws-sdk/client-inspector2';
+import styles from './styles.css';
 
 const accountClient = new AccountClient({});
 
@@ -147,14 +148,6 @@ const getFindings = async (): Promise<FindingsReport> => {
   return report;
 };
 
-const SEVERITY_COLORS: Record<Severity, string> = {
-  CRITICAL: '#d13211',
-  HIGH: '#ff9900',
-  MEDIUM: '#e8b816',
-  LOW: '#0972d3',
-  INFORMATIONAL: '#8c8c8c',
-};
-
 const SEVERITY_CLASS: Record<Severity, string> = {
   CRITICAL: 'severity-critical',
   HIGH: 'severity-high',
@@ -162,154 +155,6 @@ const SEVERITY_CLASS: Record<Severity, string> = {
   LOW: 'severity-low',
   INFORMATIONAL: 'severity-informational',
 };
-
-const widgetStyles = `
-  .security-findings {
-    padding: 8px;
-  }
-
-  .security-findings .severity-cards {
-    display: flex;
-    gap: 16px;
-  }
-
-  .security-findings .severity-card {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-width: 0;
-    gap: 4px;
-    padding: 12px;
-    border: 1px solid rgba(128, 128, 128, 0.35);
-    border-top: 3px solid var(--severity-color);
-    border-radius: 4px;
-  }
-
-  .security-findings .severity-critical {
-    --severity-color: ${SEVERITY_COLORS.CRITICAL};
-  }
-
-  .security-findings .severity-high {
-    --severity-color: ${SEVERITY_COLORS.HIGH};
-  }
-
-  .security-findings .severity-medium {
-    --severity-color: ${SEVERITY_COLORS.MEDIUM};
-  }
-
-  .security-findings .severity-low {
-    --severity-color: ${SEVERITY_COLORS.LOW};
-  }
-
-  .security-findings .severity-informational {
-    --severity-color: ${SEVERITY_COLORS.INFORMATIONAL};
-  }
-
-  .security-findings .severity-label {
-    font-size: 14px;
-    line-height: 20px;
-    font-weight: 500;
-  }
-
-  .security-findings .severity-count {
-    font-size: 28px;
-    line-height: 36px;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .security-findings .severity-suppressed {
-    font-size: 12px;
-    line-height: 16px;
-    opacity: 0.8;
-  }
-
-  .security-findings .findings-summary {
-    margin: 12px 0 0;
-    font-size: 12px;
-    line-height: 16px;
-    opacity: 0.8;
-  }
-
-  .findings-divider {
-    border: none;
-    border-top: 1px solid rgba(128, 128, 128, 0.35);
-    margin: 16px 0 0;
-  }
-
-  .findings-by-region {
-    padding: 8px;
-  }
-
-  .findings-by-region .findings-table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-
-  .findings-by-region .findings-table th,
-  .findings-by-region .findings-table td {
-    padding: 12px 8px;
-    vertical-align: top;
-    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
-  }
-
-  .findings-by-region .findings-table thead th {
-    font-size: 12px;
-    font-weight: 500;
-    white-space: nowrap;
-  }
-
-  .findings-by-region .findings-table tbody th {
-    font-weight: 500;
-    white-space: nowrap;
-  }
-
-  .findings-by-region .findings-table th:first-child {
-    text-align: left;
-  }
-
-  .findings-by-region .findings-table th:not(:first-child),
-  .findings-by-region .findings-table td {
-    text-align: right;
-  }
-
-  .findings-by-region .finding-count {
-    display: block;
-    font-size: 14px;
-    line-height: 20px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .findings-by-region .suppressed-count {
-    display: block;
-    font-size: 12px;
-    line-height: 16px;
-    font-weight: normal;
-    opacity: 0.8;
-    white-space: nowrap;
-  }
-
-  .findings-by-region .empty-count {
-    opacity: 0.6;
-  }
-
-  .findings-by-region .region-others {
-    font-weight: normal;
-    font-style: italic;
-    opacity: 0.8;
-  }
-
-  .findings-by-region .total-column {
-    font-weight: 500;
-  }
-
-  .findings-by-region .findings-summary {
-    margin: 12px 0 0;
-    font-size: 12px;
-    line-height: 16px;
-    opacity: 0.8;
-  }
-`;
 
 const severityCard = (key: Severity, label: string, active: string, suppressed: string): string => `
   <div class="severity-card ${SEVERITY_CLASS[key]}">
@@ -470,7 +315,7 @@ export const handler = async (): Promise<string> => {
   }
 
   return `
-    <style>${widgetStyles}</style>
+    <style>${styles}</style>
     <section class="security-findings">
       <div class="severity-cards">${cards}</div>
       ${summary}

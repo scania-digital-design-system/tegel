@@ -1,0 +1,150 @@
+.regions-overview {
+  padding: 8px;
+}
+
+.regions-overview .region-metrics {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+}
+
+.regions-overview .region-metric {
+  flex: 1;
+  min-width: 0;
+}
+
+.regions-overview .region-metric dt {
+  margin: 0 0 4px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.regions-overview .region-metric dd {
+  margin: 0;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.regions-overview .section-divider {
+  margin: 16px 0;
+  border: 0;
+  border-top: 1px solid currentColor;
+  opacity: 0.15;
+}
+
+.regions-overview .section-heading {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.regions-overview .region-distribution {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.regions-overview .region-column {
+  width: 25%;
+}
+
+.regions-overview .distribution-column {
+  width: 60%;
+}
+
+.regions-overview .resources-column {
+  width: 15%;
+}
+
+.regions-overview .region-distribution th,
+.regions-overview .region-distribution td {
+  padding: 10px 8px;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.regions-overview .region-distribution thead th {
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.regions-overview .region-distribution tbody th {
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.regions-overview .region-distribution tbody tr:last-child th,
+.regions-overview .region-distribution tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.regions-overview .region-distribution th:last-child,
+.regions-overview .region-distribution td:last-child {
+  text-align: right;
+}
+
+.regions-overview .distribution {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.regions-overview .distribution-track {
+  flex: 1;
+  min-width: 0;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(128, 128, 128, 0.2);
+}
+
+.regions-overview .distribution-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #539fe5;
+}
+
+.regions-overview .distribution-percentage {
+  flex: 0 0 56px;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.regions-overview .resource-count {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.regions-overview .other-regions .distribution-fill {
+  background: #879196;
+}
+
+.regions-overview .other-regions th {
+  font-weight: normal;
+}
+
+.regions-overview .region-description {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: normal;
+  opacity: 0.8;
+}
+
+.regions-overview .distribution-summary {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  opacity: 0.8;
+}

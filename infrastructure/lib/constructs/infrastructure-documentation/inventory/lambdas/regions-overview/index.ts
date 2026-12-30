@@ -1,5 +1,6 @@
 import { AccountClient, ListRegionsCommand } from '@aws-sdk/client-account';
 import { ResourceExplorer2Client, SearchCommand } from '@aws-sdk/client-resource-explorer-2';
+import styles from './styles.css';
 
 const accountClient = new AccountClient({});
 
@@ -109,29 +110,70 @@ const getRegionUsage = async (regions: string[]): Promise<RegionUsageReport> => 
 
 const format = (n: number): string => n.toLocaleString('en-US');
 
-const metricCard = (value: string, label: string): string => `
-  <div style="border:1px solid #d9dde3;border-radius:6px;padding:12px">
-    <div style="font-size:12px;color:#687078">${escapeHtml(label)}</div>
-    <div style="font-size:28px;font-weight:600">${escapeHtml(value)}</div>
+/** Number of Regions shown individually before the rest are folded into one "Others" row. */
+const MAX_DISPLAYED_REGIONS = 5;
+
+interface DistributionRow {
+  label: string;
+  /** Secondary text below the label. */
+  description?: string;
+  resources: number;
+  isOthers?: boolean;
+}
+
+const regionMetric = (label: string, value: string): string => `
+  <div class="region-metric">
+    <dt>${escapeHtml(label)}</dt>
+    <dd>${escapeHtml(value)}</dd>
   </div>`;
 
-const regionRow = ({ region, resources }: RegionUsage, total: number): string => {
-  const percentage = total > 0 ? (resources / total) * 100 : 0;
+/** Renders a table row for an individual Region or the aggregated "Others" row. */
+const distributionRow = (
+  { label, description, resources, isOthers }: DistributionRow,
+  total: number,
+): string => {
+  const percentage = total > 0 ? Math.min(100, Math.max(0, (resources / total) * 100)) : 0;
+  const percentageText = `${percentage.toFixed(1)}%`;
+  const descriptionHtml = description
+    ? `<span class="region-description">${escapeHtml(description)}</span>`
+    : '';
 
   return `
-    <tr style="border-top:1px solid #d9dde3">
-      <td style="padding:8px 0;font-size:14px;font-weight:600">${escapeHtml(region)}</td>
-      <td style="padding:8px 12px;width:50%">
-        <div style="display:flex;align-items:center;gap:8px">
-          <div style="flex:1;height:8px;border-radius:4px;background:#e9ebed">
-            <div style="width:${percentage.toFixed(1)}%;min-width:2px;height:8px;border-radius:4px;background:#0972d3"></div>
+    <tr${isOthers ? ' class="other-regions"' : ''}>
+      <th scope="row"><span>${escapeHtml(label)}</span>${descriptionHtml}</th>
+      <td>
+        <div class="distribution">
+          <div class="distribution-track" aria-hidden="true">
+            <div class="distribution-fill" style="width:${percentageText}"></div>
           </div>
-          <span style="font-size:12px;width:44px;text-align:right">${percentage.toFixed(1)}%</span>
+          <span class="distribution-percentage">${percentageText}</span>
         </div>
       </td>
-      <td style="padding:8px 0;text-align:right">${format(resources)}</td>
+      <td class="resource-count">${format(resources)}</td>
     </tr>`;
 };
+
+/** Shows the top Regions individually and folds the rest into a final "Others" row. */
+const buildDistributionRows = (usage: RegionUsage[]): DistributionRow[] => {
+  const rows: DistributionRow[] = usage
+    .slice(0, MAX_DISPLAYED_REGIONS)
+    .map(({ region, resources }) => ({ label: region, resources }));
+  const others = usage.slice(MAX_DISPLAYED_REGIONS);
+
+  if (others.length > 0) {
+    rows.push({
+      label: 'Others',
+      description: `${format(others.length)} region${others.length === 1 ? '' : 's'}`,
+      resources: others.reduce((sum, { resources }) => sum + resources, 0),
+      isOthers: true,
+    });
+  }
+
+  return rows;
+};
+
+const note = (text: string): string =>
+  `<p style="font-size:12px;color:#687078">${escapeHtml(text)}</p>`;
 
 export const handler = async (): Promise<string> => {
   const regions = await getRegions();
@@ -141,39 +183,59 @@ export const handler = async (): Promise<string> => {
   );
 
   const usage = usageResult.ok ? usageResult.value.usage : [];
+  const incompleteRegions = usageResult.ok ? usageResult.value.incompleteRegions : [];
+  const isComplete = usageResult.ok && incompleteRegions.length === 0;
   const total = usage.reduce((sum, { resources }) => sum + resources, 0);
   const inUse = usageResult.ok ? format(usage.length) : '-';
 
-  let note = '';
+  let partialNote = '';
   if (!usageResult.ok) {
-    note = 'Resource distribution is unavailable.';
-  } else if (usageResult.value.incompleteRegions.length > 0) {
-    note = `Distribution is partial: no complete Resource Explorer results for ${usageResult.value.incompleteRegions.join(', ')}.`;
+    partialNote = note('Resource distribution is unavailable.');
+  } else if (!isComplete) {
+    partialNote = note(
+      `Distribution is partial: no complete Resource Explorer results for ${incompleteRegions.join(', ')}. Percentages are based only on the data retrieved from the other Regions.`,
+    );
   }
 
-  const table =
-    usage.length > 0
-      ? `<table style="width:100%;border-collapse:collapse">
-      <thead>
-        <tr style="color:#687078;font-size:12px;text-align:left">
-          <th style="padding:8px 0;font-weight:400">Region</th>
-          <th style="padding:8px 12px;font-weight:400">Distribution</th>
-          <th style="padding:8px 0;font-weight:400;text-align:right">Resources</th>
-        </tr>
-      </thead>
-      <tbody>${usage.map((entry) => regionRow(entry, total)).join('')}</tbody>
-    </table>`
-      : '';
+  let distribution = '';
+  if (usage.length > 0) {
+    const rows = buildDistributionRows(usage);
+    const scope = isComplete ? '' : ' in the Regions retrieved';
+
+    distribution = `
+      <table class="region-distribution">
+        <colgroup>
+          <col class="region-column" />
+          <col class="distribution-column" />
+          <col class="resources-column" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Region</th>
+            <th scope="col">Distribution</th>
+            <th scope="col">Resources</th>
+          </tr>
+        </thead>
+        <tbody>${rows.map((row) => distributionRow(row, total)).join('')}</tbody>
+      </table>
+      <p class="distribution-summary">${format(total)} regional resources across ${format(usage.length)} region${usage.length === 1 ? '' : 's'}${scope}.</p>`;
+  } else if (isComplete) {
+    distribution = '<p class="distribution-summary">No regional resources found.</p>';
+  }
 
   return `
-    <h3 style="margin:0 0 8px">Regions overview</h3>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
-      ${metricCard(inUse, 'Regions in use')}
-      ${metricCard(format(regions.enabled.length), 'Enabled regions')}
-      ${metricCard(format(regions.available), 'Available regions')}
-    </div>
-    <p style="margin:12px 0 0;font-size:14px;color:#687078">Resource distribution by region</p>
-    ${table}
-    ${note ? `<p style="font-size:12px;color:#687078">${escapeHtml(note)}</p>` : ''}
-  `;
+    <style>${styles}</style>
+    <section class="regions-overview">
+      <dl class="region-metrics">
+        ${regionMetric('Regions in use', inUse)}
+        ${regionMetric('Enabled regions', format(regions.enabled.length))}
+        ${regionMetric('Available regions', format(regions.available))}
+      </dl>
+
+      <hr class="section-divider" />
+
+      <h3 class="section-heading">Resource distribution by region</h3>
+      ${distribution}
+    </section>
+    ${partialNote}`;
 };
