@@ -4,6 +4,7 @@ import {
   ListRegionsCommand,
 } from '@aws-sdk/client-account';
 import { ResourceExplorer2Client, SearchCommand } from '@aws-sdk/client-resource-explorer-2';
+import { counterStyles, escapeHtml, renderCounterRow } from '../shared/counter.ts';
 import styles from './styles.css';
 
 const accountClient = new AccountClient({});
@@ -31,14 +32,6 @@ interface RegionResourcesReport {
   services: Set<string>;
   complete: boolean;
 }
-
-const escapeHtml = (value: string): string =>
-  value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
 
 const getEnvironment = (accountName: string): string =>
   accountName.split('-').pop()?.toLowerCase() ?? 'Unknown';
@@ -142,12 +135,6 @@ const accountField = (label: string, value: string): string => `
     <dd>${value}</dd>
   </div>`;
 
-const accountMetric = (label: string, value: string): string => `
-  <div class="account-metric">
-    <dt>${escapeHtml(label)}</dt>
-    <dd>${escapeHtml(value)}</dd>
-  </div>`;
-
 const note = (text: string): string =>
   `<p style="font-size:12px;color:#687078">${escapeHtml(text)}</p>`;
 
@@ -171,27 +158,28 @@ export const handler = async (): Promise<string> => {
 
   if (inventoryResult.status === 'fulfilled') {
     const inv = inventoryResult.value;
-    const format = (n: number) => n.toLocaleString('en-US');
-    metrics = [
-      accountMetric('Total resources', format(inv.total)),
-      accountMetric('Global resources', format(inv.global)),
-      accountMetric('Regional resources', format(inv.regional)),
-      accountMetric('Services in use', format(inv.services)),
-    ].join('');
+    metrics = renderCounterRow([
+      { label: 'Total resources', value: inv.total },
+      { label: 'Global resources', value: inv.global },
+      { label: 'Regional resources', value: inv.regional },
+      { label: 'Services in use', value: inv.services },
+    ]);
     if (inv.incompleteRegions.length > 0) {
       inventoryNote = note(
         `Inventory is partial: no complete Resource Explorer results for ${inv.incompleteRegions.join(', ')}.`,
       );
     }
   } else {
-    metrics = ['Total resources', 'Global resources', 'Regional resources', 'Services in use']
-      .map((label) => accountMetric(label, '-'))
-      .join('');
+    metrics = renderCounterRow(
+      ['Total resources', 'Global resources', 'Regional resources', 'Services in use'].map(
+        (label) => ({ label, value: '-' }),
+      ),
+    );
     inventoryNote = note('Resource inventory is unavailable.');
   }
 
   return `
-    <style>${styles}</style>
+    <style>${counterStyles}${styles}</style>
     <section class="account-overview">
       <dl class="account-details">
         <div class="account-row">
@@ -206,7 +194,7 @@ export const handler = async (): Promise<string> => {
 
       <hr class="account-divider" />
 
-      <dl class="account-metrics">${metrics}</dl>
+      ${metrics}
     </section>
     ${inventoryNote}`;
 };

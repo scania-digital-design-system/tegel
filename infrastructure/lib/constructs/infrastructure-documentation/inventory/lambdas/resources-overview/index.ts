@@ -6,6 +6,7 @@ import {
   type KeyResourceTypeTotal,
 } from '../resource-inventory/resource-categories.ts';
 import { escapeHtml, format, readResourceInventory } from '../resource-inventory/inventory.ts';
+import { counterStyles, renderCounterRow, type CounterProps } from '../shared/counter.ts';
 import styles from './styles.css';
 
 /** Renders a table row for a category. */
@@ -30,20 +31,17 @@ const categoryRow = ({ definition, count, percentage }: CategoryTotal): string =
     </tr>`;
 };
 
-/** Renders a key resource type; unavailable counts are understated. */
-const resourceTypeRow = ({ definition, count, atLeast }: KeyResourceTypeTotal): string => {
-  let value = `<dd>${format(count ?? 0)}${atLeast ? '+' : ''}</dd>`;
+/** Maps a key resource type to a counter; unavailable counts stay distinguishable from zero. */
+const resourceTypeCounter = ({
+  definition,
+  count,
+  atLeast,
+}: KeyResourceTypeTotal): CounterProps => ({
+  label: definition.label,
+  value: count === undefined ? 'Unavailable' : `${format(count)}${atLeast ? '+' : ''}`,
+});
 
-  if (count === undefined) value = '<dd class="unavailable-count">Unavailable</dd>';
-
-  return `
-      <div class="resource-type-row">
-        <dt>${escapeHtml(definition.label)}</dt>
-        ${value}
-      </div>`;
-};
-
-/** Splits the rows into two columns of equal size (the first one gets the extra row), keeping their order. */
+/** Splits the items into two rows of equal size (the first one gets the extra item), keeping their order. */
 const splitInTwo = <T>(items: T[]): [T[], T[]] => {
   const half = Math.ceil(items.length / 2);
 
@@ -57,7 +55,7 @@ export const handler = async (): Promise<string> => {
 
   if (!result.ok) {
     return `
-      <style>${styles}</style>
+      <style>${counterStyles}${styles}</style>
       <section class="resources-overview">
         ${summary('Resources overview is unavailable.')}
       </section>`;
@@ -66,10 +64,9 @@ export const handler = async (): Promise<string> => {
   const { total, typeCounts, incompleteRegions } = result.value;
   const isComplete = incompleteRegions.length === 0;
   const categories = summarizeCategories(typeCounts);
-  const [leftTypes, rightTypes] = splitInTwo(summarizeKeyResourceTypes(typeCounts, isComplete));
-  const typeList = (rows: KeyResourceTypeTotal[]): string =>
-    `<dl class="resource-type-list">${rows.map(resourceTypeRow).join('')}</dl>`;
-
+  const [firstRow, secondRow] = splitInTwo(
+    summarizeKeyResourceTypes(typeCounts, isComplete).map(resourceTypeCounter),
+  );
   const categorySummary = isComplete
     ? `Distribution of ${format(total)} resources across functional categories.`
     : `Distribution of ${format(total)} retrieved resources across functional categories.`;
@@ -79,11 +76,11 @@ export const handler = async (): Promise<string> => {
         `Distribution is partial: no complete Resource Explorer results for ${incompleteRegions.join(', ')}. Percentages are based only on the resources successfully retrieved.`,
       );
   const keyTypesSummary = isComplete
-    ? 'Selected resource types of operational interest.'
-    : 'Selected resource types of operational interest. Counts marked + may be incomplete and Unavailable means no complete results.';
+    ? ''
+    : summary('Counts marked + may be incomplete and Unavailable means no complete results.');
 
   return `
-    <style>${styles}</style>
+    <style>${counterStyles}${styles}</style>
     <div class="resources-overview">
       <section class="resources-by-category">
         <h3 class="section-heading">Resources by category</h3>
@@ -108,11 +105,10 @@ export const handler = async (): Promise<string> => {
       <hr class="section-divider" />
       <section class="key-resource-types">
         <h3 class="section-heading">Key resource types</h3>
-        <div class="resource-type-columns">
-          ${typeList(leftTypes)}
-          ${typeList(rightTypes)}
-        </div>
-        ${summary(keyTypesSummary)}
+        ${renderCounterRow(firstRow)}
+        <hr class="section-divider" />
+        ${renderCounterRow(secondRow)}
+        ${keyTypesSummary}
       </section>
     </div>`;
 };

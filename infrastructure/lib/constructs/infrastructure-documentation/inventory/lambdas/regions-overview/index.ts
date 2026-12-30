@@ -1,6 +1,7 @@
 import { AccountClient, ListRegionsCommand } from '@aws-sdk/client-account';
 import { ResourceExplorer2Client, SearchCommand } from '@aws-sdk/client-resource-explorer-2';
 import { MAX_DISPLAYED_REGIONS, rankRegions } from '../resource-inventory/regions.ts';
+import { counterStyles, escapeHtml, formatNumber, renderCounterRow } from '../shared/counter.ts';
 import styles from './styles.css';
 
 const accountClient = new AccountClient({});
@@ -28,14 +29,6 @@ interface RegionUsageReport {
   /** Regions whose index could not be searched or whose count reached the Search limit. */
   incompleteRegions: string[];
 }
-
-const escapeHtml = (value: string): string =>
-  value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
 
 const getRegions = async (): Promise<RegionsReport> => {
   const report: RegionsReport = { available: 0, enabled: [] };
@@ -107,7 +100,7 @@ const getRegionUsage = async (regions: string[]): Promise<RegionUsageReport> => 
   return { usage: rankRegions(usage), incompleteRegions };
 };
 
-const format = (n: number): string => n.toLocaleString('en-US');
+const format = formatNumber;
 
 interface DistributionRow {
   label: string;
@@ -116,12 +109,6 @@ interface DistributionRow {
   resources: number;
   isOthers?: boolean;
 }
-
-const regionMetric = (label: string, value: string): string => `
-  <div class="region-metric">
-    <dt>${escapeHtml(label)}</dt>
-    <dd>${escapeHtml(value)}</dd>
-  </div>`;
 
 /** Renders a table row for an individual Region or the aggregated "Others" row. */
 const distributionRow = (
@@ -182,7 +169,7 @@ export const handler = async (): Promise<string> => {
   const incompleteRegions = usageResult.ok ? usageResult.value.incompleteRegions : [];
   const isComplete = usageResult.ok && incompleteRegions.length === 0;
   const total = usage.reduce((sum, { resources }) => sum + resources, 0);
-  const inUse = usageResult.ok ? format(usage.length) : '-';
+  const inUse = usageResult.ok ? usage.length : '-';
 
   let partialNote = '';
   if (!usageResult.ok) {
@@ -220,13 +207,13 @@ export const handler = async (): Promise<string> => {
   }
 
   return `
-    <style>${styles}</style>
+    <style>${counterStyles}${styles}</style>
     <section class="regions-overview">
-      <dl class="region-metrics">
-        ${regionMetric('Regions in use', inUse)}
-        ${regionMetric('Enabled regions', format(regions.enabled.length))}
-        ${regionMetric('Available regions', format(regions.available))}
-      </dl>
+      ${renderCounterRow([
+        { label: 'Regions in use', value: inUse },
+        { label: 'Enabled regions', value: regions.enabled.length },
+        { label: 'Available regions', value: regions.available },
+      ])}
 
       <hr class="section-divider" />
 

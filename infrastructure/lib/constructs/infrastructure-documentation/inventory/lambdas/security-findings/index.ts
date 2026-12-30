@@ -4,6 +4,14 @@ import {
   ListFindingsCommand,
   type FilterCriteria,
 } from '@aws-sdk/client-inspector2';
+import {
+  counterStyles,
+  escapeHtml,
+  formatNumber,
+  renderCounterRow,
+  type CounterIndicator,
+  type CounterProps,
+} from '../shared/counter.ts';
 import styles from './styles.css';
 
 const accountClient = new AccountClient({});
@@ -44,15 +52,7 @@ const emptyCounts = (): Record<Severity, number> => ({
 const sumCounts = (counts: Record<Severity, number>): number =>
   SEVERITIES.reduce((total, { key }) => total + counts[key], 0);
 
-const escapeHtml = (value: string): string =>
-  value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
-
-const format = (n: number): string => n.toLocaleString('en-US');
+const format = formatNumber;
 
 const getEnabledRegions = async (): Promise<string[]> => {
   const regions: string[] = [];
@@ -148,20 +148,25 @@ const getFindings = async (): Promise<FindingsReport> => {
   return report;
 };
 
-const SEVERITY_CLASS: Record<Severity, string> = {
-  CRITICAL: 'severity-critical',
-  HIGH: 'severity-high',
-  MEDIUM: 'severity-medium',
-  LOW: 'severity-low',
-  INFORMATIONAL: 'severity-informational',
+const SEVERITY_INDICATOR: Record<Severity, CounterIndicator> = {
+  CRITICAL: 'critical',
+  HIGH: 'high',
+  MEDIUM: 'medium',
+  LOW: 'low',
+  INFORMATIONAL: 'informational',
 };
 
-const severityCard = (key: Severity, label: string, active: string, suppressed: string): string => `
-  <div class="severity-card ${SEVERITY_CLASS[key]}">
-    <span class="severity-label">${escapeHtml(label)}</span>
-    <span class="severity-count">${escapeHtml(active)}</span>
-    <span class="severity-suppressed">${escapeHtml(suppressed)} suppressed</span>
-  </div>`;
+const severityCounter = (
+  key: Severity,
+  label: string,
+  active: number | string,
+  suppressed: number | string,
+): CounterProps => ({
+  label,
+  value: active,
+  description: `${typeof suppressed === 'number' ? format(suppressed) : suppressed} suppressed`,
+  indicator: SEVERITY_INDICATOR[key],
+});
 
 const note = (text: string): string =>
   `<p style="font-size:12px;color:#687078">${escapeHtml(text)}</p>`;
@@ -295,9 +300,9 @@ export const handler = async (): Promise<string> => {
   if (result.ok) {
     const { active, suppressed, incompleteRegions } = result.value;
 
-    cards = SEVERITIES.map(({ key, label }) =>
-      severityCard(key, label, format(active[key]), format(suppressed[key])),
-    ).join('');
+    cards = renderCounterRow(
+      SEVERITIES.map(({ key, label }) => severityCounter(key, label, active[key], suppressed[key])),
+    );
     summary = `<p class="findings-summary">${format(sumCounts(active))} active findings &middot; ${format(sumCounts(suppressed))} suppressed findings</p>`;
 
     if (incompleteRegions.length > 0) {
@@ -306,14 +311,16 @@ export const handler = async (): Promise<string> => {
       );
     }
   } else {
-    cards = SEVERITIES.map(({ key, label }) => severityCard(key, label, '-', '-')).join('');
+    cards = renderCounterRow(
+      SEVERITIES.map(({ key, label }) => severityCounter(key, label, '-', '-')),
+    );
     summary = '<p class="findings-summary">Security findings are unavailable.</p>';
   }
 
   return `
-    <style>${styles}</style>
+    <style>${counterStyles}${styles}</style>
     <section class="security-findings">
-      <div class="severity-cards">${cards}</div>
+      ${cards}
       ${summary}
       ${findingsByRegion(result)}
     </section>

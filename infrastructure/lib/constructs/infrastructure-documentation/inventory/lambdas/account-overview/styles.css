@@ -14,14 +14,12 @@
   gap: 16px;
 }
 
-.account-overview .account-row,
-.account-overview .account-metrics {
+.account-overview .account-row {
   display: flex;
   gap: 16px;
 }
 
-.account-overview .account-field,
-.account-overview .account-metric {
+.account-overview .account-field {
   flex: 1;
   min-width: 0;
 }
@@ -37,13 +35,6 @@
   line-height: 20px;
   font-weight: 500;
   overflow-wrap: anywhere;
-}
-
-.account-overview .account-metric dd {
-  font-size: 28px;
-  line-height: 36px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
 }
 
 .account-overview .account-divider {

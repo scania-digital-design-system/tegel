@@ -8,31 +8,6 @@
   padding: 8px;
 }
 
-.regions-overview .region-metrics {
-  display: flex;
-  gap: 16px;
-  margin: 0;
-}
-
-.regions-overview .region-metric {
-  flex: 1;
-  min-width: 0;
-}
-
-.regions-overview .region-metric dt {
-  margin: 0 0 4px;
-  font-size: 12px;
-  line-height: 16px;
-}
-
-.regions-overview .region-metric dd {
-  margin: 0;
-  font-size: 28px;
-  line-height: 36px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
 .regions-overview .section-divider {
   margin: 16px 0;
   border: 0;

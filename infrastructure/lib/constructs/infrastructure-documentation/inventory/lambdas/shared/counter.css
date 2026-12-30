@@ -1,0 +1,76 @@
+.counter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.counter-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+}
+
+.counter-value {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter-description {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.counter-indicator {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--indicator-color);
+}
+
+.counter-row {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.counter-row > .counter {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Within a row, labels share the extra height so that the values stay aligned when a label wraps. */
+.counter-row > .counter > .counter-label {
+  flex-grow: 1;
+}
+
+.severity-critical {
+  --indicator-color: #d13211;
+}
+
+.severity-high {
+  --indicator-color: #ff9900;
+}
+
+.severity-medium {
+  --indicator-color: #e8b816;
+}
+
+.severity-low {
+  --indicator-color: #0972d3;
+}
+
+.severity-informational {
+  --indicator-color: #8c8c8c;
+}

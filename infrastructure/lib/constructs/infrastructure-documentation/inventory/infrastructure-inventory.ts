@@ -77,7 +77,7 @@ export class InfrastructureInventory extends Construct {
         functionArn: this.resourcesOverview.functionArn,
         title: 'Resources overview',
         width: 24,
-        height: 36,
+        height: 32,
         updateOnResize: false,
         updateOnTimeRangeChange: false,
       }),

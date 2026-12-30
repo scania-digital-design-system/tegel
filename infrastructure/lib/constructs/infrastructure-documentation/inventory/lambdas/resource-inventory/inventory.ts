@@ -27,15 +27,7 @@ export interface ResourceInventory {
   incompleteRegions: string[];
 }
 
-export const escapeHtml = (value: string): string =>
-  value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
-
-export const format = (n: number): string => n.toLocaleString('en-US');
+export { escapeHtml, formatNumber as format } from '../shared/counter.ts';
 
 const getEnabledRegions = async (): Promise<string[]> => {
   const regions: string[] = [];
