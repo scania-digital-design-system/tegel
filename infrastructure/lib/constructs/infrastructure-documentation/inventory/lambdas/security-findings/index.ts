@@ -22,8 +22,13 @@ interface RegionFindingsReport {
   suppressed: Record<Severity, number>;
 }
 
+interface RegionReport extends RegionFindingsReport {
+  region: string;
+}
+
 interface FindingsReport extends RegionFindingsReport {
-  /** Regions whose findings could not be listed (for example Inspector is not enabled there). */
+  regions: RegionReport[];
+  /** Regions whose findings could not be listed, for example because Inspector is not enabled there. */
   incompleteRegions: string[];
 }
 
@@ -34,6 +39,9 @@ const emptyCounts = (): Record<Severity, number> => ({
   LOW: 0,
   INFORMATIONAL: 0,
 });
+
+const sumCounts = (counts: Record<Severity, number>): number =>
+  SEVERITIES.reduce((total, { key }) => total + counts[key], 0);
 
 const escapeHtml = (value: string): string =>
   value
@@ -112,18 +120,27 @@ const getFindings = async (): Promise<FindingsReport> => {
   const report: FindingsReport = {
     active: emptyCounts(),
     suppressed: emptyCounts(),
+    regions: [],
     incompleteRegions: [],
   };
 
   results.forEach((result, index) => {
+    const region = regions[index];
+
     if (result.status === 'rejected') {
-      report.incompleteRegions.push(regions[index]);
+      // Findings could not be listed for this Region, for example because Inspector is not enabled there.
+      report.incompleteRegions.push(region);
       return;
     }
 
     SEVERITIES.forEach(({ key }) => {
       report.active[key] += result.value.active[key];
       report.suppressed[key] += result.value.suppressed[key];
+    });
+    report.regions.push({
+      region,
+      active: result.value.active,
+      suppressed: result.value.suppressed,
     });
   });
 
@@ -213,6 +230,85 @@ const widgetStyles = `
     line-height: 16px;
     opacity: 0.8;
   }
+
+  .findings-divider {
+    border: none;
+    border-top: 1px solid rgba(128, 128, 128, 0.35);
+    margin: 16px 0 0;
+  }
+
+  .findings-by-region {
+    padding: 8px;
+  }
+
+  .findings-by-region .findings-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .findings-by-region .findings-table th,
+  .findings-by-region .findings-table td {
+    padding: 12px 8px;
+    vertical-align: top;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  }
+
+  .findings-by-region .findings-table thead th {
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .findings-by-region .findings-table tbody th {
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .findings-by-region .findings-table th:first-child {
+    text-align: left;
+  }
+
+  .findings-by-region .findings-table th:not(:first-child),
+  .findings-by-region .findings-table td {
+    text-align: right;
+  }
+
+  .findings-by-region .finding-count {
+    display: block;
+    font-size: 14px;
+    line-height: 20px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .findings-by-region .suppressed-count {
+    display: block;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: normal;
+    opacity: 0.8;
+    white-space: nowrap;
+  }
+
+  .findings-by-region .empty-count {
+    opacity: 0.6;
+  }
+
+  .findings-by-region .region-others {
+    font-weight: normal;
+    font-style: italic;
+    opacity: 0.8;
+  }
+
+  .findings-by-region .total-column {
+    font-weight: 500;
+  }
+
+  .findings-by-region .findings-summary {
+    margin: 12px 0 0;
+    font-size: 12px;
+    line-height: 16px;
+    opacity: 0.8;
+  }
 `;
 
 const severityCard = (key: Severity, label: string, active: string, suppressed: string): string => `
@@ -224,6 +320,126 @@ const severityCard = (key: Severity, label: string, active: string, suppressed: 
 
 const note = (text: string): string =>
   `<p style="font-size:12px;color:#687078">${escapeHtml(text)}</p>`;
+
+/** Renders the active (primary) and suppressed (secondary) values for a single table cell. */
+const cellContent = (active: number, suppressed: number): string => {
+  const activeSpan =
+    active > 0
+      ? `<span class="finding-count">${format(active)}</span>`
+      : '<span class="finding-count empty-count">—</span>';
+  const suppressedSpan =
+    suppressed > 0 ? `<span class="suppressed-count">${format(suppressed)} suppressed</span>` : '';
+
+  return `${activeSpan}${suppressedSpan}`;
+};
+
+const regionRow = (report: RegionReport, isOthers = false): string => {
+  const severityCells = SEVERITIES.map(
+    ({ key }) => `<td>${cellContent(report.active[key], report.suppressed[key])}</td>`,
+  ).join('');
+  const totalActive = sumCounts(report.active);
+  const totalSuppressed = sumCounts(report.suppressed);
+  const regionClass = isOthers ? ' class="region-others"' : '';
+
+  return `
+    <tr>
+      <th scope="row"${regionClass}>${escapeHtml(report.region)}</th>
+      ${severityCells}
+      <td class="total-column">${cellContent(totalActive, totalSuppressed)}</td>
+    </tr>`;
+};
+
+/** Number of individual Region rows shown before the rest are folded into one "Others" row. */
+const MAX_REGION_ROWS = 3;
+
+/** Combines several Regions' counts into one report, used for the "Others" row. */
+const combineRegions = (rows: RegionReport[]): RegionFindingsReport => {
+  const active = emptyCounts();
+  const suppressed = emptyCounts();
+
+  rows.forEach((row) => {
+    SEVERITIES.forEach(({ key }) => {
+      active[key] += row.active[key];
+      suppressed[key] += row.suppressed[key];
+    });
+  });
+
+  return { active, suppressed };
+};
+
+/**
+ * Sorts regions so the ones needing the most urgent attention come first: by descending active
+ * findings for each severity in turn (critical, then high, ...), then by region name.
+ */
+const compareRegions = (a: RegionReport, b: RegionReport): number => {
+  for (const { key } of SEVERITIES) {
+    if (a.active[key] !== b.active[key]) return b.active[key] - a.active[key];
+  }
+  return a.region.localeCompare(b.region);
+};
+
+const findingsTable = (rows: RegionReport[], regionCount: number, hasOthers: boolean): string => `
+  <table class="findings-table">
+    <thead>
+      <tr>
+        <th scope="col">Region</th>
+        ${SEVERITIES.map(({ label }) => `<th scope="col">${escapeHtml(label)}</th>`).join('')}
+        <th scope="col">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${rows.map((row, index) => regionRow(row, hasOthers && index === rows.length - 1)).join('')}
+    </tbody>
+  </table>
+  <p class="findings-summary">${format(regionCount)} region${regionCount === 1 ? '' : 's'} with findings &middot; Counts represent active findings unless otherwise indicated.</p>`;
+
+const findingsByRegionSection = (
+  result: { ok: true; value: FindingsReport } | { ok: false },
+): string => {
+  if (!result.ok) {
+    return `
+    <hr class="findings-divider" />
+    <section class="findings-by-region">
+      <p class="findings-summary">Findings by region are unavailable.</p>
+    </section>`;
+  }
+
+  const { regions, incompleteRegions } = result.value;
+  const allRows = regions
+    .filter((r) => sumCounts(r.active) > 0 || sumCounts(r.suppressed) > 0)
+    .sort(compareRegions);
+
+  // Cap displayed rows so the widget's height is predictable regardless of how many Regions have findings.
+  const foldedRows = allRows.slice(MAX_REGION_ROWS);
+  const rows: RegionReport[] = allRows.slice(0, MAX_REGION_ROWS);
+  const hasOthers = foldedRows.length > 0;
+  if (hasOthers) {
+    rows.push({ region: 'Others', ...combineRegions(foldedRows) });
+  }
+
+  let body: string;
+  if (rows.length > 0) {
+    body = findingsTable(rows, allRows.length, hasOthers);
+  } else if (incompleteRegions.length === 0) {
+    body = '<p class="findings-summary">No active or suppressed findings.</p>';
+  } else {
+    body = '';
+  }
+
+  const warning =
+    incompleteRegions.length > 0
+      ? note(
+          `Findings by region are partial: Amazon Inspector findings could not be read for ${incompleteRegions.join(', ')}.`,
+        )
+      : '';
+
+  return `
+    <hr class="findings-divider" />
+    <section class="findings-by-region">
+      ${body}
+      ${warning}
+    </section>`;
+};
 
 export const handler = async (): Promise<string> => {
   const result = await getFindings().then(
@@ -237,13 +453,11 @@ export const handler = async (): Promise<string> => {
 
   if (result.ok) {
     const { active, suppressed, incompleteRegions } = result.value;
-    const sum = (counts: Record<Severity, number>): number =>
-      SEVERITIES.reduce((total, { key }) => total + counts[key], 0);
 
     cards = SEVERITIES.map(({ key, label }) =>
       severityCard(key, label, format(active[key]), format(suppressed[key])),
     ).join('');
-    summary = `<p class="findings-summary">${format(sum(active))} active findings &middot; ${format(sum(suppressed))} suppressed findings</p>`;
+    summary = `<p class="findings-summary">${format(sumCounts(active))} active findings &middot; ${format(sumCounts(suppressed))} suppressed findings</p>`;
 
     if (incompleteRegions.length > 0) {
       partialNote = note(
@@ -261,5 +475,6 @@ export const handler = async (): Promise<string> => {
       <div class="severity-cards">${cards}</div>
       ${summary}
     </section>
-    ${partialNote}`;
+    ${partialNote}
+    ${findingsByRegionSection(result)}`;
 };

@@ -85,7 +85,7 @@ export class InfrastructureInventory extends Construct {
         functionArn: this.securityFindings.functionArn,
         title: 'Security findings',
         width: 24,
-        height: 7,
+        height: 13,
       }),
     );
 
