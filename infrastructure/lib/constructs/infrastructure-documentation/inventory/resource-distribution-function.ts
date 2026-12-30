@@ -36,6 +36,8 @@ export class ResourceDistributionFunction extends lambdaNode.NodejsFunction {
         target: 'node24',
         // Provided by the Lambda runtime.
         externalModules: ['@aws-sdk/*'],
+        // Widget styles live in styles.css and are bundled as a string.
+        loader: { '.css': 'text' },
       },
     });
 

@@ -1,0 +1,103 @@
+.resource-distribution {
+  padding: 8px;
+}
+
+.resource-distribution .distribution-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.resource-distribution .label-column {
+  width: 26%;
+}
+
+.resource-distribution .distribution-table th,
+.resource-distribution .distribution-table td {
+  padding: 8px;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.resource-distribution .distribution-table thead th {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* The repeated classes outrank CloudWatch's `.cwdb-custom-inner.cwdb-dark.cwdb-v2 table th` and `table td` rules, which set header and cell backgrounds and a header border. */
+.resource-distribution.resource-distribution .distribution-table.distribution-table th,
+.resource-distribution.resource-distribution .distribution-table.distribution-table td {
+  background-image: none;
+  background-color: transparent;
+}
+
+.resource-distribution.resource-distribution .distribution-table.distribution-table th {
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.resource-distribution .distribution-table th:first-child {
+  text-align: left;
+}
+
+.resource-distribution .distribution-table thead th:not(:first-child),
+.resource-distribution .distribution-table td {
+  text-align: right;
+}
+
+/* Functional category headings */
+
+.resource-distribution .category-heading th {
+  padding-top: 16px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.resource-distribution .category-group:last-of-type tr:last-child th,
+.resource-distribution .category-group:last-of-type tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Individual resource type rows */
+
+.resource-distribution .resource-type-row th {
+  padding-left: 24px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: normal;
+  text-align: left;
+}
+
+.resource-distribution .resource-type-row td {
+  font-size: 14px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Aggregated resource types */
+
+.resource-distribution .other-resources th {
+  opacity: 0.8;
+}
+
+.resource-distribution .resource-type-row .unavailable-count {
+  opacity: 0.7;
+}
+
+/* Total column */
+
+.resource-distribution .resource-type-row .total-column {
+  font-weight: 500;
+}
+
+/* Supporting information */
+
+.resource-distribution .distribution-summary {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  opacity: 0.8;
+}

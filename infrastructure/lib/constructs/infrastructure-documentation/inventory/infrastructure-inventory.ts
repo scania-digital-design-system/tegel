@@ -79,7 +79,7 @@ export class InfrastructureInventory extends Construct {
         functionArn: this.resourceDistribution.functionArn,
         title: 'Resource distribution',
         width: 24,
-        height: 18,
+        height: 36,
       }),
       new cloudwatch.CustomWidget({
         functionArn: this.securityFindings.functionArn,

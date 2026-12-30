@@ -1,5 +1,6 @@
 import { AccountClient, ListRegionsCommand } from '@aws-sdk/client-account';
 import { ResourceExplorer2Client, SearchCommand } from '@aws-sdk/client-resource-explorer-2';
+import { MAX_DISPLAYED_REGIONS, rankRegions } from '../resource-inventory/regions.ts';
 import styles from './styles.css';
 
 const accountClient = new AccountClient({});
@@ -103,15 +104,10 @@ const getRegionUsage = async (regions: string[]): Promise<RegionUsageReport> => 
     }
   });
 
-  usage.sort((a, b) => b.resources - a.resources || a.region.localeCompare(b.region));
-
-  return { usage, incompleteRegions };
+  return { usage: rankRegions(usage), incompleteRegions };
 };
 
 const format = (n: number): string => n.toLocaleString('en-US');
-
-/** Number of Regions shown individually before the rest are folded into one "Others" row. */
-const MAX_DISPLAYED_REGIONS = 5;
 
 interface DistributionRow {
   label: string;

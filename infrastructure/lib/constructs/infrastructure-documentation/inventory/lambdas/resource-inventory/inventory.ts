@@ -3,9 +3,17 @@ import { ResourceExplorer2Client, SearchCommand } from '@aws-sdk/client-resource
 
 const accountClient = new AccountClient({});
 
+export const GLOBAL_REGION = 'global';
+
+export interface DiscoveredResource {
+  type: string;
+  /** Region reported by Resource Explorer, or `global` for globally scoped resources. */
+  region: string;
+}
+
 interface RegionResourcesReport {
-  /** Resource type by ARN; global resources are listed by every index, so ARNs let us count them once. */
-  resources: Map<string, string>;
+  /** Resources by ARN; global resources are listed by every index, so ARNs let us count them once. */
+  resources: Map<string, DiscoveredResource>;
   complete: boolean;
 }
 
@@ -13,6 +21,8 @@ export interface ResourceInventory {
   total: number;
   /** Number of resources per Resource Explorer resource type. */
   typeCounts: Map<string, number>;
+  /** Every resource once, with its type and region. */
+  resources: DiscoveredResource[];
   /** Regions whose index could not be searched or whose count reached the Search limit. */
   incompleteRegions: string[];
 }
@@ -61,9 +71,12 @@ const searchRegionResources = async (region: string): Promise<RegionResourcesRep
 
     report.complete &&= response.Count?.Complete ?? false;
 
-    (response.Resources ?? []).forEach(({ Arn, ResourceType, CfnResourceType }) => {
+    (response.Resources ?? []).forEach(({ Arn, ResourceType, CfnResourceType, Region }) => {
       if (!Arn) return;
-      report.resources.set(Arn, ResourceType ?? CfnResourceType ?? 'unknown');
+      report.resources.set(Arn, {
+        type: ResourceType ?? CfnResourceType ?? 'unknown',
+        region: Region ?? region,
+      });
     });
 
     nextToken = response.NextToken;
@@ -77,7 +90,7 @@ export const getResourceInventory = async (): Promise<ResourceInventory> => {
   const regions = await getEnabledRegions();
   const results = await Promise.allSettled(regions.map(searchRegionResources));
 
-  const resources = new Map<string, string>();
+  const resources = new Map<string, DiscoveredResource>();
   const incompleteRegions: string[] = [];
 
   results.forEach((result, index) => {
@@ -86,13 +99,18 @@ export const getResourceInventory = async (): Promise<ResourceInventory> => {
     }
     if (result.status === 'rejected') return;
 
-    result.value.resources.forEach((type, arn) => resources.set(arn, type));
+    result.value.resources.forEach((resource, arn) => resources.set(arn, resource));
   });
 
   const typeCounts = new Map<string, number>();
-  resources.forEach((type) => typeCounts.set(type, (typeCounts.get(type) ?? 0) + 1));
+  resources.forEach(({ type }) => typeCounts.set(type, (typeCounts.get(type) ?? 0) + 1));
 
-  return { total: resources.size, typeCounts, incompleteRegions };
+  return {
+    total: resources.size,
+    typeCounts,
+    resources: [...resources.values()],
+    incompleteRegions,
+  };
 };
 
 /** Result of reading the inventory, where a failure is shown as unavailable instead of failing the widget. */

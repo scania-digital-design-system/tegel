@@ -269,23 +269,67 @@ export const RESOURCE_CATEGORIES: readonly ResourceCategoryDefinition[] = [
   },
 ];
 
-/** Displayed in this order, split into two balanced columns. */
-export const KEY_RESOURCE_TYPES: readonly KeyResourceTypeDefinition[] = [
-  { id: 's3-buckets', label: 'S3 buckets', resourceTypes: ['s3:bucket'] },
-  { id: 'lambda-functions', label: 'Lambda functions', resourceTypes: ['lambda:function'] },
+/**
+ * Resource types that widgets show individually. The category is derived from the classification above.
+ * Listed in the distribution order: by category, then in this order within a category.
+ */
+interface ResourceTypeConfig extends KeyResourceTypeDefinition {
+  /** Position in the Key resource types widget; omitted types only appear in the distribution. */
+  overviewPosition?: number;
+}
+
+const RESOURCE_TYPE_CONFIGS: readonly ResourceTypeConfig[] = [
+  {
+    id: 'ec2-instances',
+    label: 'EC2 instances',
+    resourceTypes: ['ec2:instance'],
+    overviewPosition: 5,
+  },
+  {
+    id: 'lambda-functions',
+    label: 'Lambda functions',
+    resourceTypes: ['lambda:function'],
+    overviewPosition: 2,
+  },
+  { id: 'ecs-services', label: 'ECS services', resourceTypes: ['ecs:service'] },
+  { id: 's3-buckets', label: 'S3 buckets', resourceTypes: ['s3:bucket'], overviewPosition: 1 },
+  { id: 'ebs-volumes', label: 'EBS volumes', resourceTypes: ['ec2:volume'] },
+  {
+    id: 'efs-file-systems',
+    label: 'EFS file systems',
+    resourceTypes: ['elasticfilesystem:file-system'],
+  },
+  {
+    id: 'amplify-applications',
+    label: 'Amplify applications',
+    resourceTypes: ['amplify:apps'],
+    overviewPosition: 4,
+  },
   {
     id: 'cloudfront-distributions',
     label: 'CloudFront distributions',
     resourceTypes: ['cloudfront:distribution'],
+    overviewPosition: 3,
   },
-  { id: 'amplify-applications', label: 'Amplify applications', resourceTypes: ['amplify:apps'] },
-  { id: 'ec2-instances', label: 'EC2 instances', resourceTypes: ['ec2:instance'] },
-  { id: 'ecr-repositories', label: 'ECR repositories', resourceTypes: ['ecr:repository'] },
-  { id: 'vpcs', label: 'VPCs', resourceTypes: ['ec2:vpc'] },
+  {
+    id: 'api-gateway-apis',
+    label: 'API Gateway APIs',
+    resourceTypes: ['apigateway:restapis', 'apigateway:apis'],
+  },
+  {
+    id: 'ecr-repositories',
+    label: 'ECR repositories',
+    resourceTypes: ['ecr:repository'],
+    overviewPosition: 6,
+  },
+  { id: 'ecs-clusters', label: 'ECS clusters', resourceTypes: ['ecs:cluster'] },
+  { id: 'eks-clusters', label: 'EKS clusters', resourceTypes: ['eks:cluster'] },
+  { id: 'vpcs', label: 'VPCs', resourceTypes: ['ec2:vpc'], overviewPosition: 7 },
   {
     id: 'route53-hosted-zones',
     label: 'Route 53 hosted zones',
     resourceTypes: ['route53:hostedzone'],
+    overviewPosition: 8,
   },
   {
     id: 'load-balancers',
@@ -297,34 +341,63 @@ export const KEY_RESOURCE_TYPES: readonly KeyResourceTypeDefinition[] = [
       'elasticloadbalancing:loadbalancer/net',
       'elasticloadbalancing:loadbalancer/gwy',
     ],
+    overviewPosition: 9,
   },
   // Resource Explorer reports Amazon DocumentDB and Neptune instances as `rds:db` too.
-  { id: 'rds-instances', label: 'RDS instances', resourceTypes: ['rds:db'] },
-  { id: 'dynamodb-tables', label: 'DynamoDB tables', resourceTypes: ['dynamodb:table'] },
-  { id: 'memorydb-clusters', label: 'MemoryDB clusters', resourceTypes: ['memorydb:cluster'] },
+  { id: 'rds-instances', label: 'RDS instances', resourceTypes: ['rds:db'], overviewPosition: 10 },
+  {
+    id: 'dynamodb-tables',
+    label: 'DynamoDB tables',
+    resourceTypes: ['dynamodb:table'],
+    overviewPosition: 11,
+  },
+  {
+    id: 'memorydb-clusters',
+    label: 'MemoryDB clusters',
+    resourceTypes: ['memorydb:cluster'],
+    overviewPosition: 12,
+  },
+  {
+    id: 'elasticache-clusters',
+    label: 'ElastiCache clusters',
+    resourceTypes: ['elasticache:cluster', 'elasticache:serverlesscache'],
+  },
+  { id: 'kms-keys', label: 'KMS keys', resourceTypes: ['kms:key'] },
+  {
+    id: 'secrets-manager-secrets',
+    label: 'Secrets Manager secrets',
+    resourceTypes: ['secretsmanager:secret'],
+  },
+  { id: 'acm-certificates', label: 'ACM certificates', resourceTypes: ['acm:certificate'] },
+  { id: 'waf-web-acls', label: 'WAF web ACLs', resourceTypes: ['wafv2:webacl'] },
+  {
+    id: 'cloudformation-stacks',
+    label: 'CloudFormation stacks',
+    resourceTypes: ['cloudformation:stack'],
+  },
+  {
+    id: 'eventbridge-event-buses',
+    label: 'EventBridge event buses',
+    resourceTypes: ['events:event-bus'],
+  },
+  {
+    id: 'cloudwatch-dashboards',
+    label: 'CloudWatch dashboards',
+    resourceTypes: ['cloudwatch:dashboard'],
+  },
+  { id: 'cloudwatch-alarms', label: 'CloudWatch alarms', resourceTypes: ['cloudwatch:alarm'] },
+  { id: 'cloudtrail-trails', label: 'CloudTrail trails', resourceTypes: ['cloudtrail:trail'] },
 ];
 
 /**
- * Resource-type identifiers verified as discoverable by Resource Explorer. A key resource type
- * is only shown as zero when at least one of its identifiers is listed here; otherwise it is "Unavailable".
+ * Resource-type identifiers verified as discoverable by Resource Explorer
+ * (https://docs.aws.amazon.com/resource-explorer/latest/userguide/supported-resource-types.html).
+ * A configured resource type is only shown as zero when at least one of its identifiers is listed here;
+ * otherwise it is "Unavailable". Every identifier of RESOURCE_TYPE_CONFIGS has been verified.
  */
-export const VERIFIED_RESOURCE_TYPES: ReadonlySet<string> = new Set([
-  's3:bucket',
-  'lambda:function',
-  'cloudfront:distribution',
-  'amplify:apps',
-  'ec2:instance',
-  'ecr:repository',
-  'ec2:vpc',
-  'route53:hostedzone',
-  'elasticloadbalancing:loadbalancer',
-  'elasticloadbalancing:loadbalancer/app',
-  'elasticloadbalancing:loadbalancer/net',
-  'elasticloadbalancing:loadbalancer/gwy',
-  'rds:db',
-  'dynamodb:table',
-  'memorydb:cluster',
-]);
+export const VERIFIED_RESOURCE_TYPES: ReadonlySet<string> = new Set(
+  RESOURCE_TYPE_CONFIGS.flatMap(({ resourceTypes }) => resourceTypes),
+);
 
 const buildLookups = (
   categories: readonly ResourceCategoryDefinition[],
@@ -353,6 +426,36 @@ const lookups = buildLookups(RESOURCE_CATEGORIES);
 /** Returns the id of the single category a resource type belongs to. */
 export const classifyResourceType = (type: string): string =>
   lookups.byType.get(type) ?? lookups.byService.get(type.split(':')[0]) ?? OTHER_CATEGORY_ID;
+
+export interface ResourceTypeDefinition extends KeyResourceTypeDefinition {
+  categoryId: string;
+}
+
+/** Individually displayed resource types in distribution order, with their derived category. */
+export const RESOURCE_TYPE_DEFINITIONS: readonly ResourceTypeDefinition[] = (() => {
+  const owners = new Map<string, string>();
+
+  return RESOURCE_TYPE_CONFIGS.map(({ id, label, resourceTypes }) => {
+    const categories = new Set(resourceTypes.map(classifyResourceType));
+    if (categories.size !== 1) {
+      throw new Error(`"${id}" must have identifiers in exactly one category.`);
+    }
+
+    resourceTypes.forEach((type) => {
+      const owner = owners.get(type);
+      if (owner !== undefined) throw new Error(`"${type}" is used by both "${owner}" and "${id}".`);
+      owners.set(type, id);
+    });
+
+    return { id, label, resourceTypes, categoryId: [...categories][0] };
+  });
+})();
+
+/** Displayed in this order, split into two balanced columns. */
+export const KEY_RESOURCE_TYPES: readonly KeyResourceTypeDefinition[] =
+  RESOURCE_TYPE_CONFIGS.filter(({ overviewPosition }) => overviewPosition !== undefined)
+    .sort((a, b) => a.overviewPosition! - b.overviewPosition!)
+    .map(({ id, label, resourceTypes }) => ({ id, label, resourceTypes }));
 
 export interface CategoryTotal {
   definition: ResourceCategoryDefinition;
