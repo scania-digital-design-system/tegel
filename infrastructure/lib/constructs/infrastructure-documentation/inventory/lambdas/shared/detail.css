@@ -1,0 +1,41 @@
+.detail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.detail-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+}
+
+.detail-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.detail-description {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.detail-row > .detail {
+  flex: 1;
+  min-width: 0;
+}

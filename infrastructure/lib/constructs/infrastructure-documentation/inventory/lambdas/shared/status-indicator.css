@@ -1,0 +1,44 @@
+.status-indicator {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--indicator-color);
+}
+
+.status-success {
+  --indicator-color: #1d8102;
+}
+
+.status-warning {
+  --indicator-color: #ff9900;
+}
+
+.status-error {
+  --indicator-color: #d13211;
+}
+
+.status-neutral {
+  --indicator-color: #8c8c8c;
+}
+
+.status-critical {
+  --indicator-color: #d13211;
+}
+
+.status-high {
+  --indicator-color: #ff9900;
+}
+
+.status-medium {
+  --indicator-color: #e8b816;
+}
+
+.status-low {
+  --indicator-color: #0972d3;
+}
+
+.status-informational {
+  --indicator-color: #8c8c8c;
+}

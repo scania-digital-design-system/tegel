@@ -5,6 +5,9 @@ import {
 } from '@aws-sdk/client-account';
 import { ResourceExplorer2Client, SearchCommand } from '@aws-sdk/client-resource-explorer-2';
 import { counterStyles, escapeHtml, renderCounterRow } from '../shared/counter.ts';
+import { detailStyles, renderDetailRow } from '../shared/detail.ts';
+import type { StatusIndicator } from '../shared/status-indicator.ts';
+import { sectionStyles } from '../shared/section.ts';
 import styles from './styles.css';
 
 const accountClient = new AccountClient({});
@@ -33,8 +36,24 @@ interface RegionResourcesReport {
   complete: boolean;
 }
 
-const getEnvironment = (accountName: string): string =>
-  accountName.split('-').pop()?.toLowerCase() ?? 'Unknown';
+const ENVIRONMENT_LABELS: Record<string, string> = {
+  dev: 'Development',
+  prod: 'Production',
+};
+
+const getEnvironment = (accountName: string): string => {
+  const suffix = accountName.split('-').pop()?.toLowerCase() ?? 'Unknown';
+
+  return ENVIRONMENT_LABELS[suffix] ?? suffix;
+};
+
+/** AWS account states with their label and indicator; unknown states get no indicator. */
+const ACCOUNT_STATES: Record<string, { label: string; indicator: StatusIndicator }> = {
+  ACTIVE: { label: 'Active', indicator: 'success' },
+  PENDING_ACTIVATION: { label: 'Pending activation', indicator: 'warning' },
+  SUSPENDED: { label: 'Suspended', indicator: 'error' },
+  CLOSED: { label: 'Closed', indicator: 'neutral' },
+};
 
 const getAccountInfo = async (): Promise<AccountInfo> => {
   const { AccountId, AccountName, AccountState } = await accountClient.send(
@@ -129,12 +148,6 @@ const searchAccountResources = async (): Promise<AccountResourcesReport> => {
   };
 };
 
-const accountField = (label: string, value: string): string => `
-  <div class="account-field">
-    <dt>${escapeHtml(label)}</dt>
-    <dd>${value}</dd>
-  </div>`;
-
 const note = (text: string): string =>
   `<p style="font-size:12px;color:#687078">${escapeHtml(text)}</p>`;
 
@@ -151,7 +164,7 @@ export const handler = async (): Promise<string> => {
   const accountName = accountInfo.name ?? '-';
   const accountState = accountInfo.state ?? '-';
 
-  const stateLabel = accountState === 'ACTIVE' ? 'Active' : accountState;
+  const state = ACCOUNT_STATES[accountState];
 
   let metrics: string;
   let inventoryNote = '';
@@ -179,18 +192,22 @@ export const handler = async (): Promise<string> => {
   }
 
   return `
-    <style>${counterStyles}${styles}</style>
-    <section class="account-overview">
-      <dl class="account-details">
-        <div class="account-row">
-          ${accountField('Account name', escapeHtml(accountName))}
-          ${accountField('Account ID', escapeHtml(accountId))}
-        </div>
-        <div class="account-row">
-          ${accountField('Account state', escapeHtml(stateLabel))}
-          ${accountField('Environment', escapeHtml(getEnvironment(accountName)))}
-        </div>
-      </dl>
+    <style>${sectionStyles}${counterStyles}${detailStyles}${styles}</style>
+    <section class="widget-section account-overview">
+      <div class="account-details">
+        ${renderDetailRow([
+          { label: 'Account name', value: accountName },
+          { label: 'Account ID', value: accountId },
+        ])}
+        ${renderDetailRow([
+          {
+            label: 'Account state',
+            value: state?.label ?? accountState,
+            indicator: state?.indicator,
+          },
+          { label: 'Environment', value: getEnvironment(accountName) },
+        ])}
+      </div>
 
       <hr class="account-divider" />
 

@@ -1,7 +1,3 @@
-.resource-distribution {
-  padding: 8px;
-}
-
 /*
  * CloudWatch styles `.cwdb-custom-inner.cwdb-v2 table`, `table th` and `table td` (and their dark-theme
  * variants) with up to three classes and two elements. Every table rule below repeats the widget classes

@@ -1,5 +1,6 @@
 import { readResourceInventory } from '../resource-inventory/inventory.ts';
 import { buildDistribution, renderDistribution } from './distribution.ts';
+import { sectionStyles } from '../shared/section.ts';
 import styles from './styles.css';
 
 export const handler = async (): Promise<string> => {
@@ -7,8 +8,8 @@ export const handler = async (): Promise<string> => {
 
   if (!result.ok) {
     return `
-      <style>${styles}</style>
-      <section class="resource-distribution">
+      <style>${sectionStyles}${styles}</style>
+      <section class="widget-section resource-distribution">
         <p class="distribution-summary">Resource distribution is unavailable.</p>
       </section>`;
   }
@@ -17,6 +18,6 @@ export const handler = async (): Promise<string> => {
   const distribution = buildDistribution(resources, incompleteRegions.length === 0);
 
   return `
-    <style>${styles}</style>
+    <style>${sectionStyles}${styles}</style>
     ${renderDistribution(distribution, incompleteRegions)}`;
 };

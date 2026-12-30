@@ -9,9 +9,10 @@ import {
   escapeHtml,
   formatNumber,
   renderCounterRow,
-  type CounterIndicator,
   type CounterProps,
 } from '../shared/counter.ts';
+import type { StatusIndicator } from '../shared/status-indicator.ts';
+import { sectionStyles } from '../shared/section.ts';
 import styles from './styles.css';
 
 const accountClient = new AccountClient({});
@@ -148,7 +149,7 @@ const getFindings = async (): Promise<FindingsReport> => {
   return report;
 };
 
-const SEVERITY_INDICATOR: Record<Severity, CounterIndicator> = {
+const SEVERITY_INDICATOR: Record<Severity, StatusIndicator> = {
   CRITICAL: 'critical',
   HIGH: 'high',
   MEDIUM: 'medium',
@@ -318,8 +319,8 @@ export const handler = async (): Promise<string> => {
   }
 
   return `
-    <style>${counterStyles}${styles}</style>
-    <section class="security-findings">
+    <style>${sectionStyles}${counterStyles}${styles}</style>
+    <section class="widget-section security-findings">
       ${cards}
       ${summary}
       ${findingsByRegion(result)}

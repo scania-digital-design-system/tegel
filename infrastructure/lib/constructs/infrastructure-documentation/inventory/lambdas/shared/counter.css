@@ -29,14 +29,9 @@
   opacity: 0.8;
 }
 
-.counter-indicator {
-  display: inline-block;
-  flex-shrink: 0;
-  width: 8px;
-  height: 8px;
+/* Aligns the dot with the first line of a label that may wrap. */
+.counter-label > .status-indicator {
   margin-top: 4px;
-  border-radius: 50%;
-  background: var(--indicator-color);
 }
 
 .counter-row {
@@ -53,24 +48,4 @@
 /* Within a row, labels share the extra height so that the values stay aligned when a label wraps. */
 .counter-row > .counter > .counter-label {
   flex-grow: 1;
-}
-
-.severity-critical {
-  --indicator-color: #d13211;
-}
-
-.severity-high {
-  --indicator-color: #ff9900;
-}
-
-.severity-medium {
-  --indicator-color: #e8b816;
-}
-
-.severity-low {
-  --indicator-color: #0972d3;
-}
-
-.severity-informational {
-  --indicator-color: #8c8c8c;
 }

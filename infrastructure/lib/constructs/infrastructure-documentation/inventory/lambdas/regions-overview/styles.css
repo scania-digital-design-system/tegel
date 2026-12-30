@@ -4,10 +4,6 @@
  * their classes so that they outrank them without `!important`.
  */
 
-.regions-overview {
-  padding: 8px;
-}
-
 .regions-overview .section-divider {
   margin: 16px 0;
   border: 0;

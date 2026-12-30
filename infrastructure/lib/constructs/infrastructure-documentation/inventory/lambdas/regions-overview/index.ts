@@ -2,6 +2,7 @@ import { AccountClient, ListRegionsCommand } from '@aws-sdk/client-account';
 import { ResourceExplorer2Client, SearchCommand } from '@aws-sdk/client-resource-explorer-2';
 import { MAX_DISPLAYED_REGIONS, rankRegions } from '../resource-inventory/regions.ts';
 import { counterStyles, escapeHtml, formatNumber, renderCounterRow } from '../shared/counter.ts';
+import { sectionStyles } from '../shared/section.ts';
 import styles from './styles.css';
 
 const accountClient = new AccountClient({});
@@ -207,8 +208,8 @@ export const handler = async (): Promise<string> => {
   }
 
   return `
-    <style>${counterStyles}${styles}</style>
-    <section class="regions-overview">
+    <style>${sectionStyles}${counterStyles}${styles}</style>
+    <section class="widget-section regions-overview">
       ${renderCounterRow([
         { label: 'Regions in use', value: inUse },
         { label: 'Enabled regions', value: regions.enabled.length },

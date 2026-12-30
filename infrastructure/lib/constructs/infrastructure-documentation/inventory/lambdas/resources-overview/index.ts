@@ -7,6 +7,7 @@ import {
 } from '../resource-inventory/resource-categories.ts';
 import { escapeHtml, format, readResourceInventory } from '../resource-inventory/inventory.ts';
 import { counterStyles, renderCounterRow, type CounterProps } from '../shared/counter.ts';
+import { sectionStyles } from '../shared/section.ts';
 import styles from './styles.css';
 
 /** Renders a table row for a category. */
@@ -55,8 +56,8 @@ export const handler = async (): Promise<string> => {
 
   if (!result.ok) {
     return `
-      <style>${counterStyles}${styles}</style>
-      <section class="resources-overview">
+      <style>${sectionStyles}${counterStyles}${styles}</style>
+      <section class="widget-section resources-overview">
         ${summary('Resources overview is unavailable.')}
       </section>`;
   }
@@ -80,9 +81,9 @@ export const handler = async (): Promise<string> => {
     : summary('Counts marked + may be incomplete and Unavailable means no complete results.');
 
   return `
-    <style>${counterStyles}${styles}</style>
+    <style>${sectionStyles}${counterStyles}${styles}</style>
     <div class="resources-overview">
-      <section class="resources-by-category">
+      <section class="widget-section resources-by-category">
         <h3 class="section-heading">Resources by category</h3>
         <table class="category-distribution">
           <colgroup>
@@ -103,7 +104,7 @@ export const handler = async (): Promise<string> => {
         ${partialNote}
       </section>
       <hr class="section-divider" />
-      <section class="key-resource-types">
+      <section class="widget-section key-resource-types">
         <h3 class="section-heading">Key resource types</h3>
         ${renderCounterRow(firstRow)}
         <hr class="section-divider" />

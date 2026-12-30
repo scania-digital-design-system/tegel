@@ -4,10 +4,6 @@
  * their classes so that they outrank them without `!important`.
  */
 
-.resources-by-category {
-  padding: 8px;
-}
-
 .resources-by-category.resources-by-category .category-distribution.category-distribution {
   margin: 0;
   border: 0;
@@ -132,10 +128,6 @@
   line-height: 16px;
   opacity: 0.8;
 }
-.key-resource-types {
-  padding: 8px;
-}
-
 /* Supporting information */
 
 .key-resource-types .section-summary {

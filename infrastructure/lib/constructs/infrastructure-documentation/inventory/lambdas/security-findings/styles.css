@@ -4,10 +4,6 @@
  * their classes so that they outrank them without `!important`.
  */
 
-.security-findings {
-  padding: 8px;
-}
-
 .security-findings .findings-summary {
   margin: 12px 0 0;
   font-size: 12px;

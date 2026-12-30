@@ -1,8 +1,9 @@
 import styles from './counter.css';
-
-export const COUNTER_INDICATORS = ['critical', 'high', 'medium', 'low', 'informational'] as const;
-
-export type CounterIndicator = (typeof COUNTER_INDICATORS)[number];
+import {
+  renderStatusIndicator,
+  statusIndicatorStyles,
+  type StatusIndicator,
+} from './status-indicator.ts';
 
 export interface CounterProps {
   label: string;
@@ -11,11 +12,11 @@ export interface CounterProps {
   /** Secondary text below the value. */
   description?: string;
   /** Coloured dot shown immediately before the label. */
-  indicator?: CounterIndicator;
+  indicator?: StatusIndicator;
 }
 
 /** Stylesheet of the counters; include it in the widget's `<style>` element. */
-export const counterStyles = styles;
+export const counterStyles = statusIndicatorStyles + styles;
 
 export const escapeHtml = (value: string): string =>
   value
@@ -29,10 +30,7 @@ export const formatNumber = (n: number): string => n.toLocaleString('en-US');
 
 /** Renders a counter with a label, a prominent value and optionally a description and indicator. */
 export const renderCounter = ({ label, value, description, indicator }: CounterProps): string => {
-  const indicatorHtml =
-    indicator && COUNTER_INDICATORS.includes(indicator)
-      ? `<span class="counter-indicator severity-${indicator}" aria-hidden="true"></span>`
-      : '';
+  const indicatorHtml = indicator ? renderStatusIndicator(indicator) : '';
   const descriptionHtml = description
     ? `<span class="counter-description">${escapeHtml(description)}</span>`
     : '';
