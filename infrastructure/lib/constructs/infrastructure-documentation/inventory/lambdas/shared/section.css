@@ -1,3 +1,8 @@
 .widget-section {
   padding: 8px 0 0;
 }
+
+/* Drops the extra dark-theme background that CloudWatch applies to the custom widget; the rule outranks it by one selector. */
+.cwdb-custom-inner.cwdb-custom-inner-v2.cwdb-dark.cwdb-theme-dark:has(.widget-section) {
+  background-color: transparent;
+}

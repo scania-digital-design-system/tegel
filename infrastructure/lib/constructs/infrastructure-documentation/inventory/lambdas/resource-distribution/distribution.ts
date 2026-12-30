@@ -158,7 +158,7 @@ export const renderDistribution = (
     : `Distribution is partial: no complete Resource Explorer results for ${incompleteRegions.join(', ')}. Counts are based only on the resources successfully retrieved, and Unavailable means no complete results.`;
 
   return `
-    <section class="resource-distribution">
+    <section class="widget-section resource-distribution">
       <table class="distribution-table">
         <colgroup>
           <col class="label-column" />
